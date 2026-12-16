@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """SEO head fidelity: compare every recovered page's archived <head> with the built page.
+(Recovered pages = sitemap.json "ok" records + the extra pages in scripts/extra_pages.py, whose archived
+HTML is in archive-extra/.)
 
     python3 scripts/head_diff.py            # print report, exit 1 on any unexplained difference
     python3 scripts/head_diff.py --write    # also write HEAD-DIFF.md
@@ -11,13 +13,18 @@ JSON), in document order, plus the text of every <h1> in the body. The sequences
 same tags, same attribute values, same count, same order.
 
 Normalized (and only this):
-  a. the self-referencing <link rel="canonical"> build.py adds when the original had none is ignored;
+  a. canonical: if the archived page has no <link rel="canonical">, the built page must have exactly one,
+     exactly <link rel="canonical" href="https://milestonechurch.com<path>"> (the one build.py adds); only
+     that one tag is ignored. A missing, wrong or duplicate canonical is a difference. If the archived page
+     has a canonical, canonicals are compared as-is like any other <link>;
   b. Wayback artifacts (web.archive.org/web/<ts>/ prefixes, archive.org toolbar <link>s) are removed from
-     the archived side (there are none in the id_ captures);
+     the ARCHIVED side only (there are none in the id_ captures);
   c. in <link href> only (never in <meta content>, og:*, twitter:* or JSON-LD): absolute
-     http(s)://(www.)milestonechurch.com/X == /X; a Wayback fallback asset URL
-     https://web.archive.org/web/<ts>id_/https://milestonechurch.com/X == /X; //host == https://host;
-     http://host == https://host for the embed hosts build.py upgrades (README "Mixed content");
+     http(s)://(www.)milestonechurch.com/X == /X; //host == https://host; http://host == https://host for
+     the embed hosts build.py upgrades (README "Mixed content"); and, on the built side, the Wayback
+     fallback URL https://web.archive.org/web/<digits>id_/https://milestonechurch.com/X[?q] == /X[?q] ONLY
+     when /X is a same-origin asset listed in ASSETS-MISSING.md as served from the Wayback fallback. Any
+     other web.archive.org URL in a built head tag is left as is, i.e. reported as a difference;
   d. runs of whitespace in attribute values and text collapse to one space and are trimmed.
 """
 import argparse
@@ -31,12 +38,46 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 import build as B  # noqa: E402
+import extra_pages as EP  # noqa: E402
 
 from bs4 import BeautifulSoup  # noqa: E402
 
 WS = re.compile(r"\s+")
 ABS_SELF = re.compile(r"^(?:https?:)?//(?:www\.)?milestonechurch\.com(?=[/?#]|$)", re.I)
-WB_FALLBACK = re.compile(r"^https://web\.archive\.org/web/\d+id_/(?=https://milestonechurch\.com)", re.I)
+WB_FALLBACK = re.compile(r"^https://web\.archive\.org/web/\d+id_/https://milestonechurch\.com(/[^?#\s]*)([?#]\S*)?$")
+_FALLBACK_ASSETS = None
+
+
+def fallback_assets():
+    """Same-origin asset paths ASSETS-MISSING.md lists as served from the Wayback fallback."""
+    global _FALLBACK_ASSETS
+    if _FALLBACK_ASSETS is None:
+        out = set()
+        try:
+            for line in open(os.path.join(C.REPO, "ASSETS-MISSING.md"), encoding="utf-8"):
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if len(cells) >= 3 and cells[0].startswith("/") and \
+                        cells[2].startswith("currently served from the Wayback fallback URL "):
+                    out.add(cells[0])
+        except OSError:
+            pass
+        _FALLBACK_ASSETS = out
+    return _FALLBACK_ASSETS
+
+
+def wb_fallback_path(u):
+    """'/X?q' if u is a documented Wayback fallback URL for a listed missing asset, else None."""
+    from urllib.parse import unquote
+    m = WB_FALLBACK.match(u or "")
+    if not m:
+        return None
+    path = m.group(1)
+    if not C.is_asset_path(path):
+        return None
+    fa = fallback_assets()
+    if path not in fa and unquote(path) not in fa:
+        return None
+    return path + (m.group(2) or "")
 WB_STATIC = re.compile(r"web-static\.archive\.org|archive\.org/_static", re.I)
 
 
@@ -44,9 +85,14 @@ def ws(s):
     return WS.sub(" ", s or "").strip()
 
 
-def norm_url(u):
+def norm_url(u, archived):
     u = ws(u)
-    u = B.WB_PREFIX_RE.sub("", u) if not WB_FALLBACK.match(u) else WB_FALLBACK.sub("", u)
+    if archived:
+        u = B.WB_PREFIX_RE.sub("", u)  # (b) archived side only
+    else:
+        fp = wb_fallback_path(u)  # (c) documented asset fallback only
+        if fp is not None:
+            u = fp
     u = ABS_SELF.sub("", u)
     if u == "" or u[0] in "?#":
         u = "/" + u
@@ -67,11 +113,11 @@ def split_doc(h):
     return h[:m.start()], h[m.start():]
 
 
-def attrs_of(el, url_attrs=()):
+def attrs_of(el, url_attrs=(), archived=False):
     out = []
     for k, v in el.attrs.items():
         v = " ".join(v) if isinstance(v, list) else (v or "")
-        out.append((k.lower(), norm_url(v) if k.lower() in url_attrs else ws(v)))
+        out.append((k.lower(), norm_url(v, archived) if k.lower() in url_attrs else ws(v)))
     return tuple(sorted(out))
 
 
@@ -83,11 +129,11 @@ def extract(h, archived):
         if el.name == "title":
             items.append(("title", ws(el.get_text())))
         elif el.name == "meta":
-            items.append(("meta", attrs_of(el)))
+            items.append(("meta", attrs_of(el, archived=archived)))
         elif el.name == "link":
             if archived and WB_STATIC.search(el.get("href") or ""):
                 continue  # (b) Wayback toolbar asset
-            items.append(("link", attrs_of(el, url_attrs=("href",))))
+            items.append(("link", attrs_of(el, url_attrs=("href",), archived=archived)))
             raw_hrefs.append((len(items) - 1, el.get("href")))
         elif (el.get("type") or "").strip().lower() == "application/ld+json":
             txt = el.string if el.string is not None else el.get_text()
@@ -103,7 +149,7 @@ def extract(h, archived):
 
 def rule(a, b):
     """Which documented normalization made archived <link href> a equal to built b."""
-    if b and WB_FALLBACK.match(b):
+    if b and wb_fallback_path(b.strip()) is not None:
         return "Wayback fallback asset URL (asset missing from site/, ASSETS-MISSING.md)"
     if a and ABS_SELF.match(a.strip()):
         return "absolute milestonechurch.com -> root-relative"
@@ -165,10 +211,34 @@ NORMALIZED = Counter()
 NORMALIZED_EX = {}
 
 
+def records():
+    """sitemap.json "ok" records + extra pages (scripts/extra_pages.py)."""
+    return C.ok_records() + EP.records()
+
+
+def drop_added_canonical(p, bi, braw, built_html):
+    """(a) Archive has no canonical: remove exactly one built canonical equal to
+    <link rel="canonical" href="https://milestonechurch.com<path>">; report a missing one. Any other
+    canonical (duplicate, wrong href, extra attributes) stays in bi and shows up as a difference."""
+    want = C.ORIGIN + p
+    rawmap = dict(braw)
+    keep_idx = None
+    for i, x in enumerate(bi):
+        if is_canonical(x) and {k for k, _ in x[1]} == {"rel", "href"} and (rawmap.get(i) or "").strip() == want:
+            keep_idx = i
+            break
+    if keep_idx is None:
+        return bi, braw, [("link[rel=canonical] missing in built",
+                           f'expected exactly one <link rel="canonical" href="{want}">')]
+    bi = bi[:keep_idx] + bi[keep_idx + 1:]
+    braw = [(i - (1 if i > keep_idx else 0), v) for i, v in braw if i != keep_idx]
+    return bi, braw, []
+
+
 def run():
     results = {}
     NORMALIZED.clear()
-    for rec in sorted(C.ok_records(), key=lambda r: r["path"]):
+    for rec in sorted(records(), key=lambda r: r["path"]):
         p = rec["path"]
         fp = page_file(p)
         if not os.path.exists(fp):
@@ -179,11 +249,10 @@ def run():
         built = open(fp, encoding="utf-8").read()
         oi, oh, oraw = extract(orig, True)
         bi, bh, braw = extract(built, False)
+        canon_diffs = []
         if not any(is_canonical(x) for x in oi):
-            canon = {i for i, x in enumerate(bi) if is_canonical(x)}
-            braw = [(i - sum(1 for c in canon if c < i), v) for i, v in braw if i not in canon]
-            bi = [x for x in bi if not is_canonical(x)]  # (a)
-        results[p] = compare(oi, bi) + compare(oh, bh)
+            bi, braw, canon_diffs = drop_added_canonical(p, bi, braw, built)  # (a)
+        results[p] = canon_diffs + compare(oi, bi) + compare(oh, bh)
         if oi == bi:  # tally the <link href> rewrites the normalizations hid
             bmap = dict(braw)
             for i, a in oraw:
@@ -210,11 +279,20 @@ def report(results):
              "Generated by `scripts/head_diff.py --write` (also run by `scripts/check.py`). For every recovered page,",
              "the archived HTML's `<title>`, `<meta>`, `<link>` and JSON-LD in `<head>` and the `<h1>`s in the body",
              "are compared with the built page: same tags, same attribute values, same count, same order.",
-             "Normalizations (see the script's docstring): the canonical build.py adds is ignored; Wayback",
-             "artifacts are ignored; in `<link href>` only, `https://milestonechurch.com/X` == `/X`, a Wayback",
-             "fallback asset URL == the original asset URL, `//host` and `http://host` (upgraded embed hosts) ==",
-             "`https://host`; whitespace in values/text collapsed. `<meta content>`, og:*, twitter:* and JSON-LD are",
-             "compared exactly (no URL normalization).", "",
+             "Pages: every sitemap.json \"ok\" page that was built, plus the extra pages in `scripts/extra_pages.py`",
+             "(compared with their archived file in `archive-extra/`).", "",
+             "Normalizations (see the script's docstring):",
+             "- canonical: when the archived page has none, the built page must have exactly one,",
+             "  `<link rel=\"canonical\" href=\"https://milestonechurch.com<path>\">`, and only that tag is ignored;",
+             "  a missing, wrong or duplicate canonical is a difference. If the archive has one, it is compared as-is;",
+             "- Wayback artifacts are stripped from the archived side only;",
+             "- in `<link href>` only: `https://milestonechurch.com/X` == `/X`; `//host` and `http://host` (upgraded",
+             "  embed hosts) == `https://host`; on the built side",
+             "  `https://web.archive.org/web/<digits>id_/https://milestonechurch.com/X` == `/X` only when `/X` is a",
+             "  same-origin asset listed in `ASSETS-MISSING.md` as served from the Wayback fallback. Any other",
+             "  web.archive.org URL in a built head tag is a difference;",
+             "- whitespace in values/text collapsed. `<meta content>`, og:*, twitter:* and JSON-LD are compared",
+             "  exactly (no URL normalization).", "",
              "## Totals", "",
              f"- pages compared: {n}",
              f"- pages identical: {ident}",

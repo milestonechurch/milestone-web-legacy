@@ -15,6 +15,7 @@ import common as C  # noqa: E402
 import legacy_redirects as LR  # noqa: E402
 import build as B  # noqa: E402
 import head_diff as HD  # noqa: E402
+import extra_pages as EP  # noqa: E402
 
 failures, notes = [], []
 XMAS = "https://christmas.milestonechurch.com/"
@@ -154,8 +155,17 @@ def wayback_fallback_ok(data, fp):
     return paths, probs
 
 
+def archived_expect(rec):
+    """Title / description / robots of an extra page, read from its archived file (archive-extra/)."""
+    h = B.read_page(rec) or ""
+    m = re.search(r"<title[^>]*>(.*?)</title>", h, re.I | re.S)
+    return {"title": m.group(1) if m else None, "meta_description": meta_content(h, "description"),
+            "robots": meta_content(h, "robots")}
+
+
 def main():
-    recs = C.ok_records()
+    extras = EP.records()
+    recs = C.ok_records() + extras  # same as head_diff.records()
     built = {}
     info = {}
     try:
@@ -188,6 +198,10 @@ def main():
         title = norm_text(m.group(1)) if m else None
         if p in by_path:
             rec = by_path[p]
+            if rec.get("extra"):  # extra page: expectations come from its archived file, not sitemap.json
+                rec = dict(rec, **archived_expect(rec))
+                if rec["title"] is None:
+                    fail(f"{p}: extra page's archived file has no <title>")
             if rec.get("title") is None:
                 notes.append(f"{p}: sitemap.json has no title (built page title: {title!r})")
             elif title != norm_text(rec["title"]):
@@ -296,6 +310,27 @@ def main():
         if f"| {norm} |" in broken_md:
             fail(f"BROKEN-LINKS.md lists {norm}, which is a redirect source")
 
+    # 6b. extra pages (scripts/extra_pages.py): archived file inside the repo, built, no redirect on the path
+    #     (6. already fails on any redirect source shadowing a built page), not listed as a broken link
+    inv_paths = {r["path"] for r in C.load_sitemap() if r["status"] in ("ok", "none")}
+    for r in extras:
+        p = r["path"]
+        if not os.path.abspath(r["html_file"]).startswith(os.path.join(C.REPO, "archive-extra") + os.sep):
+            fail(f"extra page {p}: archived file {r['html_file']} is not under archive-extra/ in the repo")
+        if not os.path.exists(r["html_file"]):
+            fail(f"extra page {p}: archived file {r['repo_html_file']} missing")
+        if p not in built:
+            fail(f"extra page {p} not built")
+        if p in inv_paths:
+            fail(f"extra page {p} is also an ok/none record in sitemap.json")
+        for a, _, _ in redirects:
+            if a.rstrip("/") + "/" == p:
+                fail(f"extra page {p} shadowed by redirect source {a}")
+        if re.search(r"^\| %s \|" % re.escape(p), broken_md, re.M):
+            fail(f"BROKEN-LINKS.md lists extra page {p} as a broken target")
+    if sorted(info.get("extra_pages") or []) != sorted(r["path"] for r in extras):
+        fail(f".last-build.json extra_pages {info.get('extra_pages')} != scripts/extra_pages.py")
+
     # 7. sitemap == indexable built pages
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     tree = ET.parse(os.path.join(C.SITE, "sitemap.xml"))
@@ -308,10 +343,20 @@ def main():
     for p in noindex:
         if C.ORIGIN + p in locs:
             fail(f"noindex page {p} in sitemap")
+    lastmods = {}
     for u in tree.getroot().findall("s:url", ns):
         lm = u.find("s:lastmod", ns)
+        lastmods[u.find("s:loc", ns).text] = lm.text if lm is not None else None
         if lm is None or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm.text or ""):
             fail(f"bad lastmod for {u.find('s:loc', ns).text}")
+    for r in extras:
+        loc = C.ORIGIN + r["path"]
+        if r["path"] in noindex:
+            continue
+        if loc not in lastmods:
+            fail(f"extra page {r['path']} missing from sitemap.xml")
+        elif lastmods[loc] != r["capture_date"]:
+            fail(f"extra page {r['path']}: sitemap lastmod {lastmods[loc]} != capture date {r['capture_date']}")
     robots = open(os.path.join(C.SITE, "robots.txt")).read()
     if robots != "User-agent: *\nAllow: /\n\nSitemap: https://milestonechurch.com/sitemap.xml\n":
         fail("robots.txt content differs from spec")
@@ -444,6 +489,9 @@ def main():
           f"{shim_at_head} first in <head>); node shim test: "
           + ("ok (URL matching, XHR error completion, fetch 204)" if shim_ok else "FAILED"))
     print(f"campus list static on {', '.join(info.get('campus_list_pages') or [])}")
+    print(f"extra pages (scripts/extra_pages.py): " + ", ".join(
+        f"{r['path']} ({r['capture_date']}, {r['sources'][0]}, "
+        f"{'noindex' if r['path'] in noindex else 'in sitemap'})" for r in extras))
     print(f"pages built: {len(built)} recovered of {len(recs)} expected; 404.html present; "
           f"/christmas/ -> {XMAS} (301)")
     print("analytics IDs, pages carrying each (count equal to the archived page on every page): "

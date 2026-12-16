@@ -3,7 +3,7 @@
 Internal links in the built pages whose target is neither a recovered page, a redirect
 (missing-page or known legacy redirect), nor an asset present in site/. They will 404 (the 404 page links home). Sorted by number of linking pages.
 
-179 distinct paths.
+184 distinct paths.
 
 | path | pages linking | example pages |
 |---|---|---|
@@ -73,8 +73,12 @@ Internal links in the built pages whose target is neither a recovered page, a re
 | /ministries/internships-residency/ | 3 | /connect/small-groups/new-leaders-gathering/ /live-well-2019/ /resources/water-baptism-sign-up-mckinney/ |
 | /sermon/how-to-be-generous-with-your-finances-principles-for-biblical-stewardship/ | 3 | /sermon/god-has-more-for-you/ /sermon/navigating-your-finances-where-do-i-start/ /sermon/what-does-it-mean-to-be-blessed/ |
 | /event/1830546-2026-07-13-back-to-school-drive/ | 2 | /keller-campus-events/ /ministries/men/mens-development-groups/ |
+| /event/1983671-2026-08-16-step-3-grow-in-faith-and-relationships/ | 2 | /keller-campus-events/ /keller-campus-events/list/ |
+| /event/23679943-2026-08-22-baby-dedication/ | 2 | /keller-campus-events/ /keller-campus-events/list/ |
 | /event/24335608-2026-07-22-high-school-camp/ | 2 | /keller-campus-events/ /ministries/youth/camps-retreats/ |
 | /event/24387678-2026-07-31-mya-conference/ | 2 | /argyle-campus-events/ /keller-campus-events/ |
+| /keller-campus-events/calendar/ | 2 | /keller-campus-events/ /keller-campus-events/list/ |
+| /keller-campus-events/featured/ | 2 | /keller-campus-events/ /keller-campus-events/list/ |
 | /sermon/3-convictions-that-can-change-your-life/ | 2 | /sermon/how-jesus-responded-to-pain/ /sermon/how-to-grow-through-any-trial/ |
 | /sermon/find-hope-in-every-situation/ | 2 | /sermon/become-a-2nd-miler/ /sermon/dont-waste-this-season-how-to-grow-this-summer/ |
 | /sermon/gods-heart-for-people/ | 2 | /sermon/being-an-inviting-church/ /sermon/how-to-discover-our-purpose-find-fulfillment/ |
@@ -106,14 +110,14 @@ Internal links in the built pages whose target is neither a recovered page, a re
 | /event/1955990-2025-09-28-water-baptism-weekend/ | 1 | /mckinney-campus/mckinney-events/ |
 | /event/1955990-2026-08-16-water-baptism-weekend/ | 1 | /mckinney-campus-events/ |
 | /event/1956046-2025-09-21-water-baptism-class/ | 1 | /mckinney-campus/mckinney-events/ |
+| /event/1969326-2026-09-13-step-1-discover-milestone-church/ | 1 | /keller-campus-events/list/ |
 | /event/1972805-2026-08-16-step-3-grow-in-faith-and-relationships/ | 1 | /haslet-campus-events/ |
-| /event/1983671-2026-08-16-step-3-grow-in-faith-and-relationships/ | 1 | /keller-campus-events/ |
 | /event/21334077-2026-01-18-serve-team-201/ | 1 | /connect/serve-team/ |
 | /event/21334077-2026-07-19-step-2-find-your-purpose/ | 1 | /keller-campus-events/ |
 | /event/22849638-2025-06-21-peru-mission-trip/ | 1 | /ministries/missions/serve-day-2019/ |
+| /event/22927228-2026-08-19-elevate/ | 1 | /keller-campus-events/list/ |
 | /event/23080824-2025-10-26-serve-team-201/ | 1 | /mckinney-campus/mckinney-events/ |
 | /event/23102683-2026-06-18-forty5-summer-blast/ | 1 | /argyle-campus-events/ |
-| /event/23679943-2026-08-22-baby-dedication/ | 1 | /keller-campus-events/ |
 | /event/23688697-2025-08-24-values-301/ | 1 | /mckinney-campus/mckinney-events/ |
 | /event/23688697-2026-08-16-step-3-grow-in-faith-and-relationships/ | 1 | /mckinney-campus-events/ |
 | /event/23691135-2025-09-29-financial-foundations/ | 1 | /mckinney-campus/mckinney-events/ |
@@ -126,11 +130,14 @@ Internal links in the built pages whose target is neither a recovered page, a re
 | /event/24119003-2025-08-24-vision-night/ | 1 | /mckinney-campus/mckinney-events/ |
 | /event/24124743-2026-07-12-milestone-kids-next-steps-class/ | 1 | /argyle-campus-events/ |
 | /event/24231166-2026-01-05-prepare/ | 1 | /connect/serve-team/ |
+| /event/24250945-2026-09-12-2nd-saturday-serve/ | 1 | /keller-campus-events/list/ |
 | /event/24335354-2026-06-23-vbs/ | 1 | /argyle-campus-events/ |
 | /event/24335414-2026-06-05-middle-school-camp/ | 1 | /ministries/youth/camps-retreats/ |
 | /event/24335565-2026-07-22-high-school-camp/ | 1 | /argyle-campus-events/ |
 | /event/24431561-2026-08-26-heaven-x-earth/ | 1 | /haslet-campus-events/ |
+| /event/24431562-2026-08-26-heaven-x-earth/ | 1 | /keller-campus-events/list/ |
 | /event/24431563-2026-08-26-heaven-x-earth/ | 1 | /mckinney-campus-events/ |
+| /event/2624057-2026-09-12-milestone-kids-next-steps-class/ | 1 | /keller-campus-events/list/ |
 | /event/3413340-2026-08-23-baby-dedication/ | 1 | /haslet-campus-events/ |
 | /event/3596941-2026-09-13-milestone-kids-next-steps-class/ | 1 | /haslet-campus-events/ |
 | /event/3605456-2026-07-18-water-baptism-class/ | 1 | /keller-campus-events/ |
@@ -138,12 +145,10 @@ Internal links in the built pages whose target is neither a recovered page, a re
 | /event/7032376-2026-09-12-2nd-saturday-serve/ | 1 | /haslet-campus-events/ |
 | /event/7667734-2025-09-14-milestone-kids-next-steps-class/ | 1 | /mckinney-campus/mckinney-events/ |
 | /event/8103528-2026-07-25-water-baptism-weekend/ | 1 | /keller-campus-events/ |
+| /event/8103528-2026-08-15-water-baptism-weekend/ | 1 | /keller-campus-events/list/ |
 | /haslet-campus-events/calendar/ | 1 | /haslet-campus-events/ |
 | /haslet-campus-events/featured/ | 1 | /haslet-campus-events/ |
 | /haslet-campus-events/list/ | 1 | /haslet-campus-events/ |
-| /keller-campus-events/calendar/ | 1 | /keller-campus-events/ |
-| /keller-campus-events/featured/ | 1 | /keller-campus-events/ |
-| /keller-campus-events/list/ | 1 | /keller-campus-events/ |
 | /legacy/ | 1 | /give/ |
 | /mckinney-campus-events/calendar/ | 1 | /mckinney-campus-events/ |
 | /mckinney-campus-events/featured/ | 1 | /mckinney-campus-events/ |

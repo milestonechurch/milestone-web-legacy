@@ -6,7 +6,9 @@ Christmas lives on its own site, `https://christmas.milestonechurch.com/` (`/chr
 
 - **Source:** public Wayback Machine captures only (raw `id_` HTML, 283 recovered pages, newest
   capture per path, mostly 2025–2026). Inventory and raw HTML live one directory up
-  (`../sitemap.json`, `../archive/html/`); see `../README.md` there. No content was written by hand
+  (`../sitemap.json`, `../archive/html/`); see `../README.md` there. Plus 1 extra page found in Google's
+  index but not in the inventory, whose raw capture is kept in this repo (`archive-extra/`, see
+  [Extra pages](#extra-pages)). No content was written by hand
   except the small notices listed below.
 - **Output:** `site/` is the deployable static site and is committed, so the repo deploys as-is.
 
@@ -14,7 +16,8 @@ Christmas lives on its own site, `https://christmas.milestonechurch.com/` (`/chr
 
 | path | what |
 |---|---|
-| `site/index.html`, `site/<path>/index.html` | the 283 recovered pages (paths as in `sitemap.json`, trailing slash) |
+| `site/index.html`, `site/<path>/index.html` | the recovered pages (paths as in `sitemap.json`, trailing slash): 281 of the 283 inventory pages (2 corrupt captures are redirected) + 1 extra page = 282 |
+| `archive-extra/` | raw archived HTML of the extra pages (`scripts/extra_pages.py`), so the build needs nothing outside `sitemap.json` + the caches |
 | `site/_assets/`, `site/am-site/`, `site/am-core/` | theme CSS/JS/fonts/images fetched from Wayback |
 | `site/404.html` | "Page not found" in the old site's header/footer (noindex) |
 | `site/_redirects` | 301s for the inventory paths with no usable capture, plus the known legacy redirects (Cloudflare Pages format) |
@@ -26,7 +29,7 @@ Christmas lives on its own site, `https://christmas.milestonechurch.com/` (`/chr
 | `BROKEN-LINKS.md` | internal links that will 404 (target never recovered) |
 | `ASSETS-MISSING.md` | same-origin assets that could not be fetched from Wayback |
 | `HEAD-DIFF.md` | SEO head fidelity report: title/meta/link/JSON-LD/H1 of every page vs. the archived page (`scripts/head_diff.py`) |
-| `scripts/` | the pipeline (below); `scripts/legacy_redirects.py` is the list of known legacy redirects |
+| `scripts/` | the pipeline (below); `scripts/legacy_redirects.py` is the list of known legacy redirects; `scripts/extra_pages.py` the list of extra pages |
 
 ## Rebuild
 
@@ -92,7 +95,7 @@ Starting from the raw archived HTML:
 5. Homepage only: a small banner above the old header, one link: "Christmas at Milestone — service
    times & info" → `https://christmas.milestonechurch.com/`.
 6. Old-CMS runtime calls (details and per-page list in `DYNAMIC.md`): a small inline `<script>` + `<style>`
-   is inserted **right after `<meta charset="utf-8">`** (the first tag in `<head>` on 275 of the 281 pages;
+   is inserted **right after `<meta charset="utf-8">`** (the first tag in `<head>` on 276 of the 282 pages;
    on the 6 old pages without a `<meta charset>` it goes right after `<head>`). Every original head tag
    keeps its order; the shim just precedes everything after the charset, so it is in place before
    `monkcms-dev.js`, `main.js` and the analytics tags load.
@@ -138,14 +141,44 @@ Known limits of a static copy: parts of a few pages were loaded by the CMS at ru
 
 `scripts/head_diff.py` compares, for every built page, the archived `<head>`'s `<title>`, `<meta>` (all
 attributes), `<link>` (all attributes) and `<script type="application/ld+json">` (as parsed JSON), in
-order, plus every body `<h1>`, with the built page. It normalizes only: the canonical build.py adds; Wayback
-artifacts; in `<link href>` only, absolute milestonechurch.com == root-relative, Wayback fallback asset URL
-== original asset URL, `//host` / `http://` upgraded embed hosts == `https://`; whitespace. `<meta content>`
+order, plus every body `<h1>`, with the built page (inventory pages and extra pages alike). It normalizes only:
+- canonical: when the archived page has none, the built page must have **exactly one** canonical,
+  `<link rel="canonical" href="https://milestonechurch.com<path>">`, and only that one is ignored; a missing,
+  wrong or duplicate canonical is a difference (when the archive has a canonical it is compared as-is);
+- Wayback artifacts, on the archived side only;
+- in `<link href>` only: absolute milestonechurch.com == root-relative; `//host` / `http://` upgraded embed
+  hosts == `https://`; and the Wayback fallback
+  `https://web.archive.org/web/<digits>id_/https://milestonechurch.com/<path>` == `/<path>` **only** when
+  `<path>` is a same-origin asset listed in `ASSETS-MISSING.md` as served from the Wayback fallback. Any other
+  web.archive.org URL in a built head tag (another host, a non-listed asset, a page) is a difference;
+- whitespace.
+
+`<meta content>`
 (og:*, twitter:*, description, keywords, robots, msapplication-*) and JSON-LD URLs are never rewritten
-by build.py and are compared exactly. Current result: 281 of 281 pages identical; the only rewrites the
+by build.py and are compared exactly. Verified by planting, in a throwaway copy of site/, a duplicate
+canonical, a wrong canonical, an external stylesheet rewritten to a Wayback URL and a present asset
+rewritten to a Wayback URL: each is reported (the previous version hid all four). Current result: 282 of
+282 pages identical; the only rewrites the
 normalizations hide are 19 `<link href>`s on old 2016–2017 pages (6 `am-site` favicons, 13 stylesheets)
 pointing at the Wayback fallback because the asset is missing from site/ (kept deliberately, see
 `ASSETS-MISSING.md`). `check.py` runs the same comparison and fails on any difference.
+
+### Extra pages
+
+Pages found later (e.g. in Google's index) that are not `ok` records in `../sitemap.json`. They are listed in
+`scripts/extra_pages.py` (path, HTML file, capture date, source, note) with their raw archived HTML copied
+into `archive-extra/`. `build.py` processes each exactly like a recovered page: same Wayback cleaning, URL
+rewriting, forms handling, old-CMS shim, asset fallback, analytics kept as archived, self-referencing
+canonical, and a `sitemap.xml` entry with lastmod = capture date (unless the page is noindex).
+`build.py` aborts if an extra page is unreadable or is already an ok/none record in `sitemap.json`, and
+asserts no legacy redirect uses its path; missing-page redirects only come from `none` records.
+`check.py` compares the built title, meta description and robots with the archived file, runs the
+analytics and head-diff comparisons on it, and fails if its file is not under `archive-extra/`, if a
+redirect source shadows it, if its sitemap lastmod is not the capture date, or if `BROKEN-LINKS.md` lists it.
+
+| path | archived HTML | capture | source | notes |
+|---|---|---|---|---|
+| `/keller-campus-events/list/` | `archive-extra/keller-campus-events__list.html` | 2026-08-13 (Wayback, `id_`) | google index | inventory status "not fetched"; indexable (in `sitemap.xml`, lastmod 2026-08-13); its two Monk CMS forms (`event_categories` filter, `module-search`) get the "temporarily unavailable" note like on `/keller-campus-events/`; header search / F1 login as on every page |
 
 ### /christmas
 

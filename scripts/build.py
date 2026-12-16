@@ -12,6 +12,7 @@ Inputs (read-only, under the parent directory, override with MILESTONE_SRC):
     sitemap.json, archive/html/*.html,
     asset-cache/files/ (filled by scripts/fetch_assets.py)
 Known legacy redirects (verified destinations): scripts/legacy_redirects.py
+Extra pages (not in sitemap.json's "ok" set, raw HTML in archive-extra/): scripts/extra_pages.py
 Outputs (in the repo): site/, vercel.json, MISSING.md, FORMS.md, DYNAMIC.md, BROKEN-LINKS.md, ASSETS-MISSING.md
 """
 import argparse
@@ -26,6 +27,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 import legacy_redirects as LR  # noqa: E402
+import extra_pages as EP  # noqa: E402
 
 CONTACT_NOTE = ('<p class="form-unavailable">This form is temporarily unavailable. Please email '
                 '<a href="mailto:info@milestonechurch.com">info@milestonechurch.com</a>.</p>')
@@ -673,9 +675,14 @@ def main():
                          "default off, the committed site/ keeps analytics)")
     args = ap.parse_args()
 
-    recs = C.ok_records()
-    live = {r["path"] for r in recs}
+    inv_ok = C.ok_records()
     none = C.none_records()
+    extras = EP.records()
+    clash = EP.paths() & ({r["path"] for r in inv_ok} | {r["path"] for r in none})
+    assert not clash, f"extra pages already in sitemap.json as ok/none: {clash}"
+    # extra pages (scripts/extra_pages.py) are processed exactly like recovered pages
+    recs = inv_ok + extras
+    live = {r["path"] for r in recs}
 
     if os.path.isdir(C.SITE):
         shutil.rmtree(C.SITE)
@@ -707,6 +714,8 @@ def main():
     for rec in sorted(recs, key=lambda r: r["path"]):
         p = rec["path"]
         h = read_page(rec)
+        if h is None and rec.get("extra"):
+            raise SystemExit(f"extra page {p}: archived HTML {rec['html_file']} is unreadable/corrupt")
         if h is None:
             print(f"WARNING: {p}: archived HTML is corrupt (gzip body saved after a lossy UTF-8 decode) and "
                   f"not re-fetched; page skipped and redirected like a missing page")
@@ -906,9 +915,12 @@ def main():
                    "assets_local": len(present), "assets_wayback_fallback": len(fb.used),
                    "css_files_with_fallback": n_css_fb,
                    "campus_list_pages": campus_pages_replaced,
-                   "getscript_fallback": [p for _, p, _ in js_patched]}, f, indent=1)
+                   "getscript_fallback": [p for _, p, _ in js_patched],
+                   "extra_pages": sorted(r["path"] for r in extras if r["path"] in built),
+                   "wayback_fallback_assets": sorted(fb.used)}, f, indent=1)
 
-    print(f"pages built: {len(built) - 1} of {len(recs)} ok records (+ 404.html); noindex: {len(noindex)}")
+    print(f"pages built: {len(built) - 1} of {len(recs)} records ({len(inv_ok)} sitemap.json ok + {len(extras)} extra) "
+          f"(+ 404.html); noindex: {len(noindex)}")
     print(f"redirects: {len(redirects)} missing paths + {len(LR.LEGACY_REDIRECTS)} known legacy paths "
           f"-> {len(lines)} _redirects lines")
     print(f"sitemap entries: {len(indexable)}")
