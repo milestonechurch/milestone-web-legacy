@@ -19,6 +19,9 @@ LEGACY_REDIRECTS = [
      "old 'Watch Live' path; live.milestonechurch.com verified live by the operator (2026-12)"),
     ("/mckinney/", "/campuses/mckinney/",
      "old McKinney campus short path; recovered page /campuses/mckinney/, verified by the operator (2026-12)"),
+    ("/christmas/", "https://christmas.milestonechurch.com/",
+     "Christmas 2026 lives on its own subdomain; the rebuilt /christmas/ page was dropped at the operator's "
+     "request (2026-12-15)"),
 ]
 
 

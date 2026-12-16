@@ -1,10 +1,10 @@
 {
- "strip_analytics": true,
+ "strip_analytics": false,
  "pages": 281,
  "redirect_paths": 125,
- "redirect_lines": 254,
- "legacy_redirect_lines": 4,
- "sitemap_entries": 275,
+ "redirect_lines": 256,
+ "legacy_redirect_lines": 6,
+ "sitemap_entries": 274,
  "noindex": [
   "/careers/",
   "/ministries/freedom/freedom-videos/",

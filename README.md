@@ -1,8 +1,8 @@
 # milestone-web-legacy
 
 A static rebuild of the old **milestonechurch.com** (Milestone Church, Ekklesia 360 / Monk CMS),
-served from the archived HTML as-is. It is a stop-gap so the full old site is back online
-while the temporary Christmas one-pager stays reachable at `/christmas/`.
+served from the archived HTML as-is. It is a stop-gap so the full old site is back online;
+Christmas lives on its own site, `https://christmas.milestonechurch.com/` (`/christmas` redirects there).
 
 - **Source:** public Wayback Machine captures only (raw `id_` HTML, 283 recovered pages, newest
   capture per path, mostly 2025–2026). Inventory and raw HTML live one directory up
@@ -15,7 +15,6 @@ while the temporary Christmas one-pager stays reachable at `/christmas/`.
 | path | what |
 |---|---|
 | `site/index.html`, `site/<path>/index.html` | the 283 recovered pages (paths as in `sitemap.json`, trailing slash) |
-| `site/christmas/` + `site/_christmas/` | Christmas 2026 page built from the temporary one-page site, with its images/fonts |
 | `site/_assets/`, `site/am-site/`, `site/am-core/` | theme CSS/JS/fonts/images fetched from Wayback |
 | `site/404.html` | "Page not found" in the old site's header/footer (noindex) |
 | `site/_redirects` | 301s for the inventory paths with no usable capture, plus the known legacy redirects (Cloudflare Pages format) |
@@ -26,6 +25,7 @@ while the temporary Christmas one-pager stays reachable at `/christmas/`.
 | `DYNAMIC.md` | old-CMS AJAX / `monkcms.php` calls and what the static build does with each |
 | `BROKEN-LINKS.md` | internal links that will 404 (target never recovered) |
 | `ASSETS-MISSING.md` | same-origin assets that could not be fetched from Wayback |
+| `HEAD-DIFF.md` | SEO head fidelity report: title/meta/link/JSON-LD/H1 of every page vs. the archived page (`scripts/head_diff.py`) |
 | `scripts/` | the pipeline (below); `scripts/legacy_redirects.py` is the list of known legacy redirects |
 
 ## Rebuild
@@ -38,17 +38,16 @@ Python 3 with `beautifulsoup4` + `lxml`; `curl` for fetching. Run from the repo 
 #    Cache: ../asset-cache/files/ (state in ../asset-cache/state.json). Takes a while.
 nice -n 10 python3 scripts/fetch_assets.py            # add --retry-failed to retry given-up assets
 nice -n 10 python3 scripts/fetch_assets.py --pages    # re-fetch the 2 archived pages whose saved HTML is corrupt
-python3 scripts/fetch_christmas.py                    # images/fonts of the temp Christmas site
 
-# 2. regenerate site/ and the reports (one command)
-python3 scripts/build.py --strip-analytics           # preview build (what is committed)
-python3 scripts/build.py                             # production build (analytics kept)
+# 2. regenerate site/ and the reports (one command); this is the go-live build that is committed
+python3 scripts/build.py
 
-# 3. offline checks (non-zero exit on failure)
+# 3. offline checks (non-zero exit on failure); includes the head diff and a node test of the shim
 python3 scripts/check.py
+python3 scripts/head_diff.py --write                 # regenerate HEAD-DIFF.md (check.py runs the same comparison)
 
 # 4. (optional) headless render check, fully offline (off-host requests are aborted and counted)
-python3 scripts/render_check.py / /visit-milestone/ /about/our-staff/ /messages/ /christmas/
+python3 scripts/render_check.py / /visit-milestone/ /about/our-staff/ /messages/
 ```
 
 `build.py` deletes and regenerates `site/` entirely from the sources and the caches, so the
@@ -57,14 +56,20 @@ already cached). Override source/cache locations with `MILESTONE_SRC` / `MILESTO
 
 ### Analytics flag
 
-The archived pages contain Google Tag Manager (GTM-WWSL285, GTM-TSR4422), Google Analytics
-(UA-96093644-1, G-TV3RHDH95L, AW-1000227686) and the Facebook pixel. By default `build.py` keeps
-them untouched. `--strip-analytics` removes those loader scripts and their `<noscript>` beacons
-so preview traffic does not pollute the church's analytics.
+The archived pages carry Google Tag Manager (GTM-TSR4422, GTM-WWSL285, GTM-P5CHB9P5), Google
+Analytics 4 (G-TV3RHDH95L), Universal Analytics (UA-96093644-1; UA-1718923-52 on 6 old pages),
+Google Ads (AW-1000227686 on 5 pages) and the Meta/Facebook pixel (176595329586839). **The committed
+`site/` is the go-live build: `build.py` runs without `--strip-analytics` by default and leaves every
+tracking tag exactly as it is in each page's archived HTML** (same scripts, same IDs, same position and
+order, including the `<noscript>` iframes/img and tags the old site had commented out).
 
-**The committed `site/` is a preview build (`--strip-analytics`). Before going live on
-milestonechurch.com, rebuild without the flag (`python3 scripts/build.py`), run `check.py`, and
-commit.** `check.py` prints which mode the last build used.
+`check.py` fails if the build was made with `--strip-analytics`, if any analytics ID found in an
+archived page appears a different number of times in the built page, or if any tracking block
+(`<script>`, `<noscript>` or comment containing a tracking ID/host) is not byte-identical and at the
+same index among the page's script/noscript/comment blocks.
+
+`--strip-analytics` (default off) still exists for a throwaway preview that should not send traffic to
+the church's analytics; never commit a build made with it.
 
 ## What build.py changes in each page
 
@@ -84,16 +89,29 @@ Starting from the raw archived HTML:
    `https://www.google.com/search?q=site%3Amilestonechurch.com+<terms>`; the hidden Fellowship One
    login modal becomes a link to Fellowship One's login; the 12 Monk CMS forms become
    "This form is temporarily unavailable. Please email info@milestonechurch.com."
-5. Homepage only: a small banner above the old header linking to `/christmas/` and
-   `https://christmas.milestonechurch.com/`.
-
-6. Old-CMS runtime calls (details and per-page list in `DYNAMIC.md`): a small inline script + style is
-   inserted as the first thing in every archived page's `<head>`. It drops XHR/fetch requests to
-   `/monkcms.php` (the `?monkPopupNotification` / `?monkPwaConfiguration` calls come from the external
-   `my.ekklesia360.com/Clients/monkcms-dev.js`, which we cannot patch) and `/_components/ajax/*` (from
-   `main.js` and `layouts/*.js`): they are never sent and never complete, so there are no 404s or console
-   errors. The loaders of the widgets those calls fed (`#feat-events-rotator`, `#managedmissions-filter`, …)
-   are hidden.
+5. Homepage only: a small banner above the old header, one link: "Christmas at Milestone — service
+   times & info" → `https://christmas.milestonechurch.com/`.
+6. Old-CMS runtime calls (details and per-page list in `DYNAMIC.md`): a small inline `<script>` + `<style>`
+   is inserted **right after `<meta charset="utf-8">`** (the first tag in `<head>` on 275 of the 281 pages;
+   on the 6 old pages without a `<meta charset>` it goes right after `<head>`). Every original head tag
+   keeps its order; the shim just precedes everything after the charset, so it is in place before
+   `monkcms-dev.js`, `main.js` and the analytics tags load.
+   - It matches **only same-origin** URLs (resolved against the page URL) whose pathname is exactly
+     `/monkcms.php` or starts with `/_components/ajax/`. Any other origin (googletagmanager.com,
+     google-analytics.com, analytics.google.com, connect.facebook.net, facebook.com, doubleclick.net, CDNs,
+     even `www.milestonechurch.com`) and any other path is passed through untouched; something that does
+     not parse as a URL is passed through too. The callers are the external
+     `my.ekklesia360.com/Clients/monkcms-dev.js` (`?monkPopupNotification`, `?monkPwaConfiguration`; not ours
+     to patch) and `main.js` / `layouts/*.js` (`/_components/ajax/*`).
+   - Matching requests are never sent but **complete at once**: an XHR ends as a network error
+     (`readyState` 4, `status` 0; `readystatechange`, `error`, `loadend` fire), so jQuery's
+     error/complete/`ajaxComplete`/`ajaxStop` handlers run; `fetch()` resolves an empty `204 No Content`
+     response. No 404s, nothing left pending.
+   - `check.py` runs the exact shim under node against ~35 URLs (all old-CMS forms; GTM, GA, GA4 collect,
+     Facebook, DoubleClick, look-alike paths on other origins and other paths) and checks the XHR/fetch
+     completion; `render_check.py` repeats it in Chromium with jQuery (`complete` + `ajaxStop`).
+   - The style rule hides the loaders of the widgets those calls fed (`#feat-events-rotator`,
+     `#managedmissions-filter`, …).
 7. Campus list: the empty `<div class="widget-campuses-load">` on `/visit-milestone/`, `/visit/` and
    `/campuses/` (filled by `ajax-campuses.php`, never archived) is replaced by the campus widget contents
    copied verbatim from the four archived campus pages' billboards (name linking to the campus page,
@@ -116,16 +134,24 @@ Iframes (YouTube, Vimeo, maps, Subsplash, …) and external CDN assets (`cdn.mon
 Known limits of a static copy: parts of a few pages were loaded by the CMS at runtime via AJAX
 (e.g. the staff directory filter, some sermon/event lists) and will be empty or partial.
 
-### /christmas/
+### SEO head fidelity (HEAD-DIFF.md)
 
-Built from the temporary one-page site (`../from-milestone-dev/inv/temp-home.html`, live at
-milestonechurch.com in Dec 2026): same text, links, inline styles and scripts. Its images,
-fonts and favicon were downloaded from `https://milestone-onepage.vercel.app/` into
-`site/_christmas/`. Changes: title "Christmas at Milestone Church", canonical
-`https://milestonechurch.com/christmas/`, `og:image` points at the local copy
-(`https://milestonechurch.com/_christmas/img/share-christmas.jpg`), `/give` → `/give/`, and the
-call to the temp site's `/api/latest` endpoint (which does not exist here) is disabled, so the
-message already on the page is shown. Links to `https://www.christmas.milestonechurch.com/` are kept.
+`scripts/head_diff.py` compares, for every built page, the archived `<head>`'s `<title>`, `<meta>` (all
+attributes), `<link>` (all attributes) and `<script type="application/ld+json">` (as parsed JSON), in
+order, plus every body `<h1>`, with the built page. It normalizes only: the canonical build.py adds; Wayback
+artifacts; in `<link href>` only, absolute milestonechurch.com == root-relative, Wayback fallback asset URL
+== original asset URL, `//host` / `http://` upgraded embed hosts == `https://`; whitespace. `<meta content>`
+(og:*, twitter:*, description, keywords, robots, msapplication-*) and JSON-LD URLs are never rewritten
+by build.py and are compared exactly. Current result: 281 of 281 pages identical; the only rewrites the
+normalizations hide are 19 `<link href>`s on old 2016–2017 pages (6 `am-site` favicons, 13 stylesheets)
+pointing at the Wayback fallback because the asset is missing from site/ (kept deliberately, see
+`ASSETS-MISSING.md`). `check.py` runs the same comparison and fails on any difference.
+
+### /christmas
+
+There is no Christmas page in this site any more: `/christmas` and `/christmas/` are 301s to
+`https://christmas.milestonechurch.com/` (known legacy redirect list below), and the homepage banner
+links there directly.
 
 ### Redirects
 
@@ -146,11 +172,14 @@ slash, at the end of `site/_redirects` (under its own comment) and in `vercel.js
 |---|---|---|
 | `/live`, `/live/` | `https://live.milestonechurch.com/` | live site confirmed up by the operator |
 | `/mckinney`, `/mckinney/` | `/campuses/mckinney/` | recovered page |
+| `/christmas`, `/christmas/` | `https://christmas.milestonechurch.com/` | operator request, 2026-12-15 (Christmas lives on its own subdomain) |
 
 `check.py` enforces: an external (absolute URL) redirect target is allowed only for an entry in
 that list; every internal target must be a built page; no redirect source may shadow a built
 page; every listed legacy redirect must be present; none is listed in `MISSING.md`; and
-`BROKEN-LINKS.md` lists no redirect source (links to a redirected path are not broken).
+`BROKEN-LINKS.md` lists no redirect source (links to a redirected path are not broken); and there is
+no `site/christmas/` or `site/_christmas/`, `/christmas` is not in `sitemap.xml`, and the homepage banner
+links only to `https://christmas.milestonechurch.com/`.
 To add one, append it to `LEGACY_REDIRECTS` with a note on who verified it, add a row here,
 rebuild, and run `check.py`.
 

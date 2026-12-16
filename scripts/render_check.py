@@ -16,7 +16,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 
-DEFAULT_PATHS = ["/", "/visit-milestone/", "/about/our-staff/", "/messages/", "/christmas/", "/nonexistent-page/"]
+DEFAULT_PATHS = ["/", "/visit-milestone/", "/about/our-staff/", "/messages/", "/nonexistent-page/"]
 
 
 def free_port():
@@ -89,12 +89,29 @@ def main():
                             bodyFont: getComputedStyle(document.body).fontFamily.slice(0, 60),
                             h1: (document.querySelector('h1') || {}).innerText || null};
                 }""")
-                # shim self-test: what monkcms-dev.js / main.js would request must never reach the server
-                if path != "/christmas/":  # the Christmas page is not an old-CMS page (no shim, no CMS calls)
-                    page.evaluate("""() => { const x = new XMLHttpRequest(); x.open('GET', '/monkcms.php?monkPopupNotification');
-                        x.send(); if (window.fetch) fetch('/monkcms.php?monkPwaConfiguration');
-                        if (window.jQuery) jQuery.get('/_components/ajax/ajax-campuses.php'); }""")
-                page.wait_for_timeout(500)
+                # shim self-test: what monkcms-dev.js / main.js would request must never reach the server, must
+                # complete (XHR error, fetch 204, jQuery complete + ajaxStop), and tracker URLs must not match
+                shim = page.evaluate("""() => new Promise(done => {
+                    const r = {xhr: [], fetch: null, jq: [], stop: 0, matchedTrackers: []};
+                    if (!window.__msCmsBlocked) { done({missing: true}); return; }
+                    ['https://www.googletagmanager.com/gtm.js?id=GTM-TSR4422', 'https://www.google-analytics.com/analytics.js',
+                     'https://analytics.google.com/g/collect', 'https://connect.facebook.net/en_US/fbevents.js',
+                     'https://www.facebook.com/tr?id=176595329586839', 'https://stats.g.doubleclick.net/j/collect']
+                        .forEach(u => { if (window.__msCmsBlocked(u)) r.matchedTrackers.push(u); });
+                    const x = new XMLHttpRequest(); x.open('GET', '/monkcms.php?monkPopupNotification');
+                    x.onreadystatechange = () => r.xhr.push('rs' + x.readyState); x.onerror = () => r.xhr.push('error');
+                    x.onloadend = () => r.xhr.push('loadend:' + x.status); x.send();
+                    fetch('/monkcms.php?monkPwaConfiguration').then(res => { r.fetch = res.status; }, e => { r.fetch = 'rejected'; });
+                    if (window.jQuery) {
+                        jQuery(document).one('ajaxStop', () => { r.stop++; });
+                        jQuery.ajax({url: '/_components/ajax/ajax-campuses.php', complete: (j, st) => r.jq.push(st)});
+                    }
+                    setTimeout(() => done(r), 400);
+                })""")
+                shim_ok = (not shim.get("missing") and shim["xhr"][-2:] == ["error", "loadend:0"] and shim["fetch"] == 204
+                           and not shim["matchedTrackers"] and (shim["jq"] == ["error"] and shim["stop"] == 1
+                                                                  or path == "/nonexistent-page/"))
+                page.wait_for_timeout(200)
                 spinners = page.evaluate("""() => [...document.querySelectorAll('.loading')].filter(e => {
                     const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map(e => e.id || e.className)""")
                 shot = os.path.join(args.out, (path.strip("/").replace("/", "_") or "home") + ".png")
@@ -107,6 +124,7 @@ def main():
                 for b in bad:
                     print(f"   local {b}")
                 print(f"   old-CMS requests that reached the server: {len(cms_reqs)}; visible .loading elements: {spinners}")
+                print(f"   shim self-test {'ok' if shim_ok else 'FAILED'}: {shim}")
                 for b in failed:
                     print(f"   local request failed: {b}")
                 if wb_blocked:
@@ -118,7 +136,7 @@ def main():
                     print(f"   js error: {e}")
                 for e in [c for c in console_err if 'net::ERR_FAILED' not in c][:8]:
                     print(f"   console error: {e}")
-                if bad or failed or cms_reqs or spinners:
+                if bad or failed or cms_reqs or spinners or not shim_ok:
                     problems += 1
                 page.close()
             browser.close()

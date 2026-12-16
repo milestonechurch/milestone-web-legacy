@@ -1,6 +1,6 @@
 # Broken internal links
 
-Internal links in the built pages whose target is neither a recovered page, /christmas/, a redirect
+Internal links in the built pages whose target is neither a recovered page, a redirect
 (missing-page or known legacy redirect), nor an asset present in site/. They will 404 (the 404 page links home). Sorted by number of linking pages.
 
 179 distinct paths.

@@ -1,22 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" xml:lang="en" class="no-js">
 <head>
+<meta charset="utf-8">
 <script>
-/* Static site: old-CMS endpoints (/monkcms.php?..., /_components/ajax/*) do not exist here. Requests to
-   them are dropped (never sent, never complete); see README "Old-CMS runtime calls". */
-(function(){function dead(u){try{var p=new URL(u,location.href);return p.origin===location.origin&&
-(p.pathname==='/monkcms.php'||p.pathname.indexOf('/_components/ajax/')===0);}catch(e){return false;}}
-var X=window.XMLHttpRequest&&XMLHttpRequest.prototype;if(X){var o=X.open,s=X.send;
-X.open=function(m,u){this.__msDead=dead(String(u));return o.apply(this,arguments);};
-X.send=function(){if(this.__msDead){return;}return s.apply(this,arguments);};}
-if(window.fetch){var f=window.fetch;window.fetch=function(i){var u=typeof i==='string'?i:(i&&i.url)||String(i);
-if(dead(u)){return new Promise(function(){});}return f.apply(this,arguments);};}})();
+/* Static site: old-CMS endpoints (/monkcms.php, /_components/ajax/*) do not exist here. Same-origin requests to exactly those paths complete at once without being sent (XHR: network error, status 0; fetch: empty 204). Nothing else is touched. See README "Old-CMS runtime calls". */
+(function(){
+function msBlocked(u){var p;try{p=new URL(String(u),location.href);}catch(e){return false;}
+if(p.origin!==location.origin)return false;
+return p.pathname==='/monkcms.php'||p.pathname.indexOf('/_components/ajax/')===0;}
+window.__msCmsBlocked=msBlocked;
+var X=window.XMLHttpRequest&&XMLHttpRequest.prototype;
+if(X){var o=X.open,s=X.send;
+X.open=function(m,u){this.__msDead=msBlocked(u);return o.apply(this,arguments);};
+X.send=function(){if(!this.__msDead){return s.apply(this,arguments);}var x=this;
+setTimeout(function(){var d=function(k,v){try{Object.defineProperty(x,k,{value:v,configurable:true});}catch(e){}};
+d('readyState',4);d('status',0);d('statusText','');d('responseText','');d('response','');
+['readystatechange','error','loadend'].forEach(function(t){try{x.dispatchEvent(new Event(t));}catch(e){}});},0);};}
+if(window.fetch){var f=window.fetch;window.fetch=function(i){
+var u=(typeof Request!=='undefined'&&i instanceof Request)?i.url:i;
+if(msBlocked(u)){return Promise.resolve(new Response(null,{status:204,statusText:'No Content'}));}
+return f.apply(this,arguments);};}
+})();
 </script>
 <style>/* loaders of AJAX widgets whose /_components/ajax/ source is gone (see DYNAMIC.md) */
 #feat-events-rotator.loading,#managedmissions-filter.loading,#managedprofiles.loading,
 .widget-campuses-load.loading,#campuses-load.loading,#e4-featured-events-results.loading{display:none!important}</style>
-
-<meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 
 <title>Argyle Campus | Milestone Church</title>
@@ -185,18 +193,38 @@ a:hover .icon-twitter-x {
   <script src="https://my.ekklesia360.com/Clients/monkcms-dev.js"></script> -->
 
 <!-- Facebook Pixel Code -->
-
-
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '176595329586839');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=176595329586839&ev=PageView&noscript=1"
+/></noscript>
 
 <!-- Google Tag Manager -->
-
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P5CHB9P5');</script>
 
 
 <!-- End Google Tag Manager -->
 <!-- End Facebook Pixel Code -->
 
 <!-- Google Tag Manager -->
-<!--  -->
+<!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TSR4422');</script> -->
 <!-- End Google Tag Manager -->
 <!-- Argyle Campus Schema - Primary Node -->
 <script type="application/ld+json">
@@ -348,10 +376,12 @@ a:hover .icon-twitter-x {
 
 <body class="campuspage">
 <!-- Google Tag Manager (noscript) -->
-
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWSL285"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <!-- Google Tag Manager (noscript) -->
-
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSR4422"
+height=0 width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div id="wrap">
 <header id="header">
@@ -712,15 +742,34 @@ document.addEventListener('DOMContentLoaded', function() {
     };
   };
 }, false);
+</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-96093644-1', 'auto');
+  ga('send', 'pageview');
+
 </script>
 
 <!-- Google Tag Manager -->
-
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WWSL285');</script>
 <!-- End Google Tag Manager -->
 
 <!-- Global site tag (gtag.js) - Google Analytics -->
-
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TV3RHDH95L"></script>
 <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TV3RHDH95L');
+</script><script>
 /* Static site: site search goes to Google, restricted to milestonechurch.com. */
 function msSiteSearch(f){var i=f&&f.querySelector('input[name=q]');var t=i?i.value.replace(/^\s+|\s+$/g,''):'';
 if(i&&t===(i.getAttribute('rel')||'')){t='';}

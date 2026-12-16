@@ -13,8 +13,96 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 import legacy_redirects as LR  # noqa: E402
+import build as B  # noqa: E402
+import head_diff as HD  # noqa: E402
 
 failures, notes = [], []
+XMAS = "https://christmas.milestonechurch.com/"
+ANALYTICS_IDS = ["G-TV3RHDH95L", "GTM-TSR4422", "GTM-WWSL285", "GTM-P5CHB9P5", "UA-96093644-1",
+                 "176595329586839", "AW-1000227686", "UA-1718923-52"]
+ANALYTICS_ID_RE = re.compile(r"\b(?:G-[A-Z0-9]{6,}|GTM-[A-Z0-9]{4,}|UA-\d{4,}-\d+|AW-\d{6,})\b|176595329586839")
+ANALYTICS_MARK = re.compile(r"G-[A-Z0-9]{6,}|GTM-|UA-\d|AW-\d|176595329586839|googletagmanager|google-analytics|"
+                            r"analytics\.google|connect\.facebook\.net|facebook\.com/tr|doubleclick", re.I)
+BLOCK_TOK = re.compile(r"<!--.*?-->|<script\b[^>]*>.*?</script\s*>|<noscript\b[^>]*>.*?</noscript\s*>", re.S | re.I)
+
+
+def analytics_blocks(h):
+    """[(index among script/noscript/comment blocks, verbatim text)] of blocks that carry tracking,
+    ignoring the two blocks build.py adds (old-CMS shim, site-search helper)."""
+    toks = [m.group(0) for m in BLOCK_TOK.finditer(h)]
+    toks = [t for t in toks if "__msCmsBlocked" not in t and "msSiteSearch" not in t]
+    return [(i, t) for i, t in enumerate(toks) if ANALYTICS_MARK.search(t)]
+
+
+SHIM_TEST_JS = r"""
+const base = 'https://milestonechurch.com';
+globalThis.location = new URL(base + '/visit-milestone/');
+globalThis.window = globalThis;
+const sent = [], fetched = [];
+class FakeXHR extends EventTarget {
+  get readyState() { return this._rs || 0; } get status() { return this._st || 0; }
+  open(m, u) { this._u = u; this._rs = 1; }
+  send() { sent.push(String(this._u)); }
+}
+globalThis.XMLHttpRequest = FakeXHR;
+globalThis.fetch = function (u) { fetched.push(String(u && u.url || u)); return Promise.resolve('real'); };
+eval(SHIM);
+const BLOCK = ['/monkcms.php', '/monkcms.php?monkPopupNotification', '/monkcms.php?monkPwaConfiguration',
+  base + '/monkcms.php?x=1', '/_components/ajax/ajax-campuses.php', '/_components/ajax/events_4/a.php?x=1',
+  '//milestonechurch.com/_components/ajax/x.php'];
+const PASS = ['https://www.googletagmanager.com/gtm.js?id=GTM-TSR4422', 'https://www.googletagmanager.com/gtag/js?id=G-TV3RHDH95L',
+  'https://www.googletagmanager.com/ns.html?id=GTM-WWSL285', 'https://www.google-analytics.com/analytics.js',
+  'https://www.google-analytics.com/g/collect?v=2&tid=G-TV3RHDH95L', 'https://region1.google-analytics.com/g/collect',
+  'https://analytics.google.com/g/collect?tid=G-TV3RHDH95L', 'https://connect.facebook.net/en_US/fbevents.js',
+  'https://www.facebook.com/tr?id=176595329586839&ev=PageView', 'https://stats.g.doubleclick.net/j/collect',
+  'https://googleads.g.doubleclick.net/pagead/viewthroughconversion/1000227686/', 'https://my.ekklesia360.com/Clients/monkcms-dev.js',
+  'https://www.googletagmanager.com/monkcms.php', 'https://connect.facebook.net/_components/ajax/x',
+  'https://doubleclick.net/_components/ajax/x', 'https://www.milestonechurch.com/monkcms.php', 'http://milestonechurch.com/monkcms.php',
+  '/monkcms.php.bak', '/monkcms.phpx', '/x/monkcms.php', '/_components/ajax', '/_components/ajaxx/a.php',
+  '/x/_components/ajax/a.php', '/?u=/monkcms.php', '/#/monkcms.php', '/_assets/js/main.js', '/', 'http://[bad', ''];
+const out = {wrongBlock: [], wrongPass: [], xhr: null, fetchBlocked: null, fetchPassed: null};
+for (const u of BLOCK) if (!window.__msCmsBlocked(u)) out.wrongPass.push(u);
+for (const u of PASS) if (window.__msCmsBlocked(u)) out.wrongBlock.push(u);
+const x = new XMLHttpRequest(); const ev = [];
+['readystatechange', 'error', 'loadend'].forEach(t => x.addEventListener(t, () => ev.push(t + ':' + x.readyState + ':' + x.status)));
+x.open('GET', '/monkcms.php?monkPopupNotification'); x.send();
+const y = new XMLHttpRequest(); y.open('GET', 'https://www.google-analytics.com/analytics.js'); y.send();
+Promise.all([fetch('/_components/ajax/ajax-campuses.php'), fetch('https://connect.facebook.net/en_US/fbevents.js'),
+             fetch(new Request(base + '/monkcms.php?monkPwaConfiguration'))])
+  .then(([a, b, c]) => setTimeout(() => {
+    out.xhr = ev; out.sent = sent; out.fetched = fetched;
+    out.fetchBlocked = [a.status, c.status]; out.fetchPassed = b;
+    console.log(JSON.stringify(out));
+  }, 20));
+"""
+
+
+def shim_node_test():
+    """Run build.CMS_SHIM_JS under node: exact URL matching, clean XHR/fetch completion."""
+    import shutil
+    import subprocess
+    node = shutil.which("node") or shutil.which("nodejs")
+    if not node:
+        fail("node not found: cannot run the old-CMS shim test")
+        return None
+    js = "const SHIM = " + json.dumps(B.CMS_SHIM_JS) + ";\n" + SHIM_TEST_JS
+    r = subprocess.run([node, "-"], input=js, capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        fail(f"shim node test crashed: {r.stderr[-400:]}")
+        return None
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    if out["wrongBlock"]:
+        fail(f"shim would block non-CMS URLs: {out['wrongBlock']}")
+    if out["wrongPass"]:
+        fail(f"shim would let old-CMS URLs through: {out['wrongPass']}")
+    if out["xhr"] != ["readystatechange:4:0", "error:4:0", "loadend:4:0"]:
+        fail(f"blocked XHR did not complete cleanly: {out['xhr']}")
+    if out["sent"] != ["https://www.google-analytics.com/analytics.js"]:
+        fail(f"XHR pass-through wrong (sent: {out['sent']})")
+    if out["fetchBlocked"] != [204, 204] or out["fetchPassed"] != "real" or \
+            out["fetched"] != ["https://connect.facebook.net/en_US/fbevents.js"]:
+        fail(f"fetch shim wrong: blocked {out['fetchBlocked']}, passed {out['fetchPassed']}, fetched {out['fetched']}")
+    return out
 
 
 def fail(msg):
@@ -85,11 +173,10 @@ def main():
             fail(f"missing page file for {r['path']}")
             continue
         built[r["path"]] = open(f, encoding="utf-8").read()
-    xmas = os.path.join(C.SITE, "christmas", "index.html")
-    if not os.path.exists(xmas):
-        fail("missing /christmas/")
-    else:
-        built["/christmas/"] = open(xmas, encoding="utf-8").read()
+    # /christmas is a redirect to the subdomain now: no rebuilt page, no assets
+    for gone in ("christmas", "_christmas"):
+        if os.path.exists(os.path.join(C.SITE, gone)):
+            fail(f"site/{gone}/ exists; /christmas/ must be a redirect to {XMAS}, not a page")
     if not os.path.exists(os.path.join(C.SITE, "404.html")):
         fail("missing 404.html")
 
@@ -266,15 +353,25 @@ def main():
                              r"cdn\.monkplatform\.com|[\w.-]+\.rackcdn\.com|maps\.google\.com", re.I)
     embed_http = re.compile(r"<(?:script|img|iframe|source|embed|video|audio)\b[^>]*?\s(?:src|srcset|data-src|poster)\s*=\s*"
                             r"[\"']?http://([\w.-]+)", re.I | re.S)
+    shim_after_charset = shim_at_head = 0
     for p, h in all_html.items():
-        if p == "/christmas/":
-            continue
         if re.search(r"""<div class=["']widget-campuses-load""", h):
             fail(f"{p}: AJAX campus loader (widget-campuses-load) still present")
-        if "/monkcms.php'" in h and "__msDead" in h:
+        if h.count(B.CMS_SHIM_JS) == 1:
             n_shim += 1
+            # placement: right after <meta charset> (when it opens <head>), else right after <head>
+            mh = re.search(r"<head\b[^>]*>", h, re.I)
+            rest = h[mh.end():] if mh else ""
+            mc = re.match(r"\s*<meta\s+charset\s*=[^>]*>", rest, re.I)
+            after = rest[mc.end():] if mc else rest
+            if not after.startswith("\n<script>\n/* Static site: old-CMS endpoints"):
+                fail(f"{p}: old-CMS shim is not right after <meta charset>/<head>")
+            elif mc:
+                shim_after_charset += 1
+            else:
+                shim_at_head += 1
         else:
-            fail(f"{p}: old-CMS request shim missing")
+            fail(f"{p}: old-CMS request shim missing or not the current version")
         for m in embed_http.finditer(h):
             if https_hosts.fullmatch(m.group(1)):
                 fail(f"{p}: http:// embedded resource on https host {m.group(1)}")
@@ -286,9 +383,73 @@ def main():
                     if not os.path.exists(os.path.join(C.SITE, m.group(1).lstrip("/"))):
                         fail(f"{fn}: $.getScript({m.group(1)}) not in site/ and not rewritten to Wayback")
 
+    shim_out = shim_node_test()
+
+    # 10. analytics ON: built without --strip-analytics; every tracking ID of each archived page present the
+    #     same number of times, and every tracking block (script/noscript/commented-out tag) verbatim at the
+    #     same position among the page's script/noscript/comment blocks
+    if info.get("strip_analytics") is not False:
+        fail(f"site/ was built with --strip-analytics={info.get('strip_analytics')!r}; "
+             "the committed build must keep analytics")
+    id_pages, n_blocks = {}, 0
+    for r in recs:
+        p = r["path"]
+        if p not in built:
+            continue
+        orig = B.read_page(r)
+        if orig is None:
+            continue
+        bh = open(page_file(p), encoding="utf-8", newline="").read()
+        ids = set(ANALYTICS_ID_RE.findall(orig)) | set(ANALYTICS_IDS)
+        for i in ids:
+            k, got = orig.count(i), bh.count(i)
+            if got != k:
+                fail(f"{p}: analytics ID {i} appears {got}x in the build, {k}x in the archived page")
+            if k:
+                id_pages[i] = id_pages.get(i, 0) + 1
+        ob, nb = analytics_blocks(orig), analytics_blocks(bh)
+        n_blocks += len(ob)
+        if ob != nb:
+            first_bad = next(((x, y) for x, y in zip(ob, nb) if x != y), "count differs")
+            fail(f"{p}: tracking blocks differ from the archived page ({len(ob)} vs {len(nb)}; "
+                 f"first: {str(first_bad)[:200]})")
+
+    # 11. /christmas -> christmas.milestonechurch.com (301), not in the sitemap, homepage banner links there
+    for src in ("/christmas", "/christmas/"):
+        if [src, XMAS, "301"] not in redirects:
+            fail(f"redirect {src} -> {XMAS} 301 missing from _redirects")
+        if {"source": src, "destination": XMAS, "statusCode": 301} not in vercel["redirects"]:
+            fail(f"redirect {src} -> {XMAS} 301 missing from vercel.json")
+    if any(loc.rstrip("/") == C.ORIGIN + "/christmas" for loc in locs):
+        fail("sitemap.xml lists /christmas/")
+    mb = re.search(r'<div id="christmas-banner"[^>]*>(.*?)</div>', built.get("/", ""), re.S)
+    if not mb:
+        fail("homepage Christmas banner missing")
+    else:
+        hrefs = re.findall(r'href="([^"]*)"', mb.group(1))
+        if not hrefs or any(x != XMAS for x in hrefs):
+            fail(f"homepage Christmas banner links {hrefs}, expected only {XMAS}")
+
+    # 12. SEO head fidelity (scripts/head_diff.py): title/meta/link/JSON-LD/H1 identical to the archive
+    hd = HD.run()
+    hd_bad = {p: d for p, d in hd.items() if d}
+    for p, d in sorted(hd_bad.items()):
+        fail(f"{p}: head differs from the archived page: {d[0][0]}: {d[0][1][:160]}")
+    if len(hd) != len(built):
+        fail(f"head_diff compared {len(hd)} pages, {len(built)} built")
+
     print("== check.py summary ==")
-    print(f"old-CMS request shim on {n_shim} pages; campus list static on {', '.join(info.get('campus_list_pages') or [])}")
-    print(f"pages built: {len(built) - 1} recovered (+ /christmas/) of {len(recs)} expected; 404.html present")
+    shim_ok = shim_out is not None and not any("shim" in f for f in failures)
+    print(f"old-CMS request shim on {n_shim} pages ({shim_after_charset} right after <meta charset>, "
+          f"{shim_at_head} first in <head>); node shim test: "
+          + ("ok (URL matching, XHR error completion, fetch 204)" if shim_ok else "FAILED"))
+    print(f"campus list static on {', '.join(info.get('campus_list_pages') or [])}")
+    print(f"pages built: {len(built)} recovered of {len(recs)} expected; 404.html present; "
+          f"/christmas/ -> {XMAS} (301)")
+    print("analytics IDs, pages carrying each (count equal to the archived page on every page): "
+          + ", ".join(f"{i} {n}" for i, n in sorted(id_pages.items(), key=lambda x: -x[1])))
+    print(f"tracking blocks verbatim and in place: {n_blocks} on {len(built)} pages")
+    print(f"head_diff: {len(hd)} pages compared, {len(hd) - len(hd_bad)} identical, {len(hd_bad)} with differences")
     print(f"noindex pages: {len(noindex)} ({', '.join(sorted(noindex))})")
     print(f"redirect lines: {len(redirects)} covering {len(missing_paths)} missing paths + "
           f"{len(LR.LEGACY_REDIRECTS)} known legacy paths ({len(known)} lines: "

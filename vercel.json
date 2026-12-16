@@ -1271,6 +1271,16 @@
       "source": "/mckinney/",
       "destination": "/campuses/mckinney/",
       "statusCode": 301
+    },
+    {
+      "source": "/christmas",
+      "destination": "https://christmas.milestonechurch.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmas/",
+      "destination": "https://christmas.milestonechurch.com/",
+      "statusCode": 301
     }
   ]
 }
