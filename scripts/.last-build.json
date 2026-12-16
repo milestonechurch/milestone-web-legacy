@@ -1,0 +1,23 @@
+{
+ "strip_analytics": true,
+ "pages": 281,
+ "redirect_paths": 125,
+ "redirect_lines": 250,
+ "sitemap_entries": 275,
+ "noindex": [
+  "/careers/",
+  "/ministries/freedom/freedom-videos/",
+  "/resources/water-baptism-sign-up-mckinney/",
+  "/sermon/dont-underestimate-your-mission/",
+  "/sermon/how-to-respond-when-life-hurts/",
+  "/sgcoach/",
+  "/visit/"
+ ],
+ "unusable_redirected": [
+  "/about/our-staff/member/435365/",
+  "/closer/"
+ ],
+ "assets_local": 53,
+ "assets_wayback_fallback": 34,
+ "css_files_with_fallback": 1
+}

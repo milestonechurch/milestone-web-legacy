@@ -1,0 +1,1256 @@
+{
+  "outputDirectory": "site",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about/our-staff/member/435365",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/our-staff/member/435365/",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/arc",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/arc/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/baptism-videos-next-steps",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/baptism-videos-next-steps/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/biblical-coaching",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/biblical-coaching/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/built-to-last-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/built-to-last-thank-you/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/built-to-last",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/built-to-last/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/campus-playback-saturday",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/campus-playback-saturday/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ccc-2025-wednesday",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ccc-2025-wednesday/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/central-live",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/central-live/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/champions-archive",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/champions-archive/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/chapel-playback",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/chapel-playback/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmas-candlelight-celebration-shareables-2022",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmas-candlelight-celebration-shareables-2022/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmasoutreach",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmasoutreach/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/closer-kids-resources",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/closer-kids-resources/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/closer",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/closer/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/college",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/college/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/meet-jesus/faith-decisions",
+      "destination": "/connect/meet-jesus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/meet-jesus/faith-decisions/",
+      "destination": "/connect/meet-jesus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/leader-next-steps",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/leader-next-steps/",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/thank-you-interest",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/thank-you-interest/",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/thank-you-leaders",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/thank-you-leaders/",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/thank-you-who-am-i-story",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/thank-you-who-am-i-story/",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/training-videos",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/training-videos/",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/united-leader",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect/small-groups/united-leader/",
+      "destination": "/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/daily-word-with-pastor-jeff/archive",
+      "destination": "/daily-word-with-pastor-jeff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/daily-word-with-pastor-jeff/archive/",
+      "destination": "/daily-word-with-pastor-jeff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/downloads",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/downloads/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ds",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ds/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/easter-serve-team",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/easter-serve-team/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/easter-with-milestone-kids",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/easter-with-milestone-kids/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/elevate-message-archive",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/elevate-message-archive/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/emotions-kids-resources",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/emotions-kids-resources/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/24193189-2026-12-19-christmas-candlelight-celebration",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/24193189-2026-12-19-christmas-candlelight-celebration/",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/24250945-2026-12-12-2nd-saturday-serve",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/event/24250945-2026-12-12-2nd-saturday-serve/",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/thank-you-event",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/thank-you-event/",
+      "destination": "/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faith-decisions-haslet",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faith-decisions-haslet/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faith-decisions-mckinney",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faith-decisions-mckinney/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fh-new-homepage",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fh-new-homepage/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/freebook",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/freebook/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fruitopia-kids-resources",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fruitopia-kids-resources/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gt-playback",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gt-playback/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/haslet-campus/newcomers-gathering-signup",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/haslet-campus/newcomers-gathering-signup/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/holidaydashboard",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/holidaydashboard/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/https/milesministries/children/kids-resources/be-great-kids-archive",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/https/milesministries/children/kids-resources/be-great-kids-archive/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jump-link-from-page",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jump-link-from-page/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jump-link-to-page",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jump-link-to-page/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kids-playback",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kids-playback/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lead",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lead/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lets-talk-family",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lets-talk-family/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lg-playback",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lg-playback/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-backup",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-backup/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-well-story/live-well-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/live-well-story/live-well-thank-you/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mckinney-campus/mckinney-summer-splash-volunteer",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mckinney-campus/mckinney-summer-splash-volunteer/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mckinney-campus/small-groups-leader-gathering-mckinney",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mckinney-campus/small-groups-leader-gathering-mckinney/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/memorial",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/memorial/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/freedom/freedom-interest-thank-you",
+      "destination": "/ministries/freedom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/freedom/freedom-interest-thank-you/",
+      "destination": "/ministries/freedom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/freedom/thank-you-freedom",
+      "destination": "/ministries/freedom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/freedom/thank-you-freedom/",
+      "destination": "/ministries/freedom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/local-outreach-mission-trips-fh-copy",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/local-outreach-mission-trips-fh-copy/",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/local-outreach-mission-trips/back-to-school-drive",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/local-outreach-mission-trips/back-to-school-drive/",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/local-outreach-mission-trips/disaster-relief",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/local-outreach-mission-trips/disaster-relief/",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/missions/dallas-tornado-relief",
+      "destination": "/ministries/missions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/missions/dallas-tornado-relief/",
+      "destination": "/ministries/missions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/restore/every-mans-battle-thank-you",
+      "destination": "/ministries/restore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/restore/every-mans-battle-thank-you/",
+      "destination": "/ministries/restore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/restore/warrior-group/thank-you-warrior-group",
+      "destination": "/ministries/restore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/restore/warrior-group/thank-you-warrior-group/",
+      "destination": "/ministries/restore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/stewardship/thank-you-fpu",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/stewardship/thank-you-fpu/",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/student-small-groups",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/student-small-groups/",
+      "destination": "/ministries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/students/student-plan-your-visit/student-plan-your-visit-thank-you",
+      "destination": "/ministries/students/student-plan-your-visit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/students/student-plan-your-visit/student-plan-your-visit-thank-you/",
+      "destination": "/ministries/students/student-plan-your-visit/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/women/summer-splash/summer-splash-volunteer-2019",
+      "destination": "/ministries/women/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ministries/women/summer-splash/summer-splash-volunteer-2019/",
+      "destination": "/ministries/women/",
+      "statusCode": 301
+    },
+    {
+      "source": "/missions/hurricane-michael-relief",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/missions/hurricane-michael-relief/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mya-playback",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mya-playback/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oru-admission-process",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oru-admission-process/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prayer-wall",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prayer-wall/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/production-campuses-stream",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/production-campuses-stream/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/production-weekly-band-practice",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/production-weekly-band-practice/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resi-live",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resi-live/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/residency-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/residency-thank-you/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/connect-online",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/connect-online/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/employment/thank-you-employment",
+      "destination": "/resources/employment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/employment/thank-you-employment/",
+      "destination": "/resources/employment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/event-promotion",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/event-promotion/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/print--graphics--video-request",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/print--graphics--video-request/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/share-story",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/share-story/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/web-update",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/media-requests/web-update/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/social-shareables",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/social-shareables/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/the-living-word",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/the-living-word/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/water-baptism-class-thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/water-baptism-class-thank-you/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/water-baptism-sign-up/thank-you-water-baptism",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/water-baptism-sign-up/thank-you-water-baptism/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/website-event-request",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/website-event-request/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roundtable-sessions",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roundtable-sessions/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sermon/from-barrenness-to-breakthrough",
+      "destination": "/messages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sermon/from-barrenness-to-breakthrough/",
+      "destination": "/messages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sermon/hearing-god-in-your-circumstances",
+      "destination": "/messages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sermon/hearing-god-in-your-circumstances/",
+      "destination": "/messages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sermon/make-the-most-of-every-opportunity",
+      "destination": "/messages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sermon/make-the-most-of-every-opportunity/",
+      "destination": "/messages/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/church-online-team-sign-up",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/church-online-team-sign-up/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/communion",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/communion/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/first-responders",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/first-responders/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/greeters",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/greeters/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/hospitality",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/hospitality/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/parking",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/parking/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/safety",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/safety/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/serve-team-hosts",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/serve-team-hosts/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/team-leads-and-directors",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/team-leads-and-directors/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/worship-center-prep",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/first-impressions-team/worship-center-prep/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/production-team",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/production-team/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/restore-leaders",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve-team-university/restore-leaders/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/serve/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/share-your-story",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/share-your-story/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/single-mom-widow-story",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/single-mom-widow-story/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/special-hosting",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/special-hosting/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/staff-updates",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/staff-updates/",
+      "destination": "/about/our-staff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stock-transfer-donations",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stock-transfer-donations/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stu/small-group/leader",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stu/small-group/leader/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/students-playback",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/students-playback/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/summer-events",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/summer-events/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/summer-splash-social-feed",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/summer-splash-social-feed/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-for-registering",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-for-registering/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-freedom-weekend",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-freedom-weekend/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-small-groups-leader-training",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-small-groups-leader-training/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/unite714",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/unite714/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/united-guide-onl",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/united-guide-onl/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/united-series",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/united-series/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/unitedserve",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/unitedserve/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-baptism-class-sign-up-mckinney",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-baptism-class-sign-up-mckinney/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-baptism-information",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-baptism-information/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/who-we-are-video",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/who-we-are-video/",
+      "destination": "/",
+      "statusCode": 301
+    }
+  ]
+}

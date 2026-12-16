@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas at Milestone Church</title>
+<link rel="canonical" href="https://milestonechurch.com/christmas/" />
+<meta name="description" content="Milestone Church. Reaching People. Building Lives. Service times, the latest message, and the Legacy Offering.">
+<meta name="theme-color" content="#0a1118">
+<meta property="og:site_name" content="Milestone Church">
+<meta property="og:title" content="Milestone Church">
+<meta property="og:description" content="Reaching People. Building Lives.">
+<meta property="og:image" content="https://milestonechurch.com/_christmas/img/share-christmas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christmas Candlelight Celebration 2026 at Milestone Church.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://milestonechurch.com/_christmas/img/share-christmas.jpg">
+<link rel="icon" href="/_christmas/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/_christmas/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/_christmas/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/ttf" href="/_christmas/fonts/Enkel-SemiBold.ttf" crossorigin>
+<link rel="preload" as="image" href="/_christmas/img/hero-900.webp" media="(max-width: 700px)">
+<link rel="preload" as="image" href="/_christmas/img/hero-1920.webp" media="(min-width: 701px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+@font-face { font-family: "Enkel"; src: url("/_christmas/fonts/Enkel-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Enkel"; src: url("/_christmas/fonts/Enkel-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Enkel"; src: url("/_christmas/fonts/Enkel-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  --night: #0a1118; --night-2: #070c12; --panel: #111b26; --line: rgba(255,255,255,.12);
+  --ink: #f2f5f7; --ink-2: #c9d2da; --ink-3: #97a5b3;
+  --sky: #8fbbe0; --blue: #356186; --blue-deep: #1e394f;
+  --cream: #f4f0eb; --copper: #8f4f2f; --legacy-ink: #1c2a38; --legacy-ink-2: #4a5866;
+  --display: "Enkel", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --wide: 1160px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.015em; line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: var(--wide); margin: 0 auto; padding-left: var(--gutter); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--sky); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid transparent; white-space: nowrap; transition: transform .15s ease, background .15s ease; }
+.btn:active { transform: scale(.98); }
+.btn.white { background: #fff; color: #0a1118; }
+.btn.white:hover { background: var(--sky); }
+.hero.is-xmas .xhero .btn.white:hover { background: #e6c988; }
+.btn.glass { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn.glass:hover { background: rgba(255,255,255,.2); }
+.btn.blue { background: var(--blue); color: #fff; }
+.btn.blue:hover { background: var(--blue-deep); }
+.btn.outline { border-color: rgba(28,42,56,.35); color: var(--legacy-ink); }
+.btn.outline:hover { background: rgba(28,42,56,.07); }
+.btn.small { min-height: 40px; padding: 0 18px; font-size: 14.5px; }
+.arrow::after { content: "→"; font-weight: 500; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(10,17,24,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { display: flex; align-items: center; gap: 18px; min-height: 64px; }
+.top .logo img { height: 22px; width: auto; }
+.top nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.top nav a.link { padding: 8px 12px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink-2); }
+.top nav a.link:hover { color: #fff; background: rgba(255,255,255,.08); }
+@media (max-width: 760px) { .top nav a.link { display: none; } .top .logo img { height: 19px; } }
+
+/* hero */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,17,24,.55) 0, rgba(10,17,24,.35) 35%, rgba(10,17,24,.8) 78%, var(--night) 100%); }
+.hero .wrap { display: grid; gap: 28px; padding-block: clamp(56px, 10vw, 120px) clamp(40px, 6vw, 72px); }
+.hero h1 { font-size: clamp(44px, 8.2vw, 96px); font-weight: 600; }
+.legacy-chip { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; background: var(--cream); color: var(--legacy-ink); border-radius: 20px; padding: 16px 18px 16px 22px; text-decoration: none; max-width: 640px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.legacy-chip img { height: 44px; width: auto; }
+.legacy-chip b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.15; }
+.legacy-chip span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); }
+.legacy-chip i { font-style: normal; background: var(--blue); color: #fff; font-weight: 700; border-radius: 999px; padding: 10px 18px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 520px) { .legacy-chip { grid-template-columns: 1fr auto; } .legacy-chip img { display: none; } }
+@media (max-width: 620px) {
+  .hero .wrap { min-height: 560px; min-height: clamp(420px, calc(100svh - 120px), 700px); align-content: end; gap: 22px; padding-block: 40px 30px; }
+  .hero h1 { margin-bottom: 10px; }
+  .hero h1, .hero .eyebrow { text-shadow: 0 1px 14px rgba(10,17,24,.65); }
+  .hero picture img { object-position: 46% 50%; }
+  .hero::after { background: linear-gradient(180deg, rgba(10,17,24,.5) 0, rgba(10,17,24,.1) 20%, rgba(10,17,24,.18) 42%, rgba(10,17,24,.74) 66%, rgba(10,17,24,.94) 88%, var(--night) 100%); }
+}
+
+/* sections */
+section { scroll-margin-top: 76px; }
+.sec { padding-block: clamp(40px, 6vw, 72px); }
+.sec-head { display: grid; gap: 8px; margin-bottom: clamp(18px, 2.4vw, 26px); }
+.sec-head h2 { font-size: clamp(30px, 4vw, 44px); }
+
+/* service times */
+.campuses { display: grid; gap: 12px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1080px) { .campuses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.campus { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.campus img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.campus .body { padding: 14px 16px 16px; display: grid; gap: 4px; flex: 1; align-content: start; }
+.campus h3 { font-size: 20px; }
+.campus .addr { color: var(--ink-3); font-size: 13.5px; line-height: 1.35; }
+.times { display: grid; gap: 1px; margin-top: 6px; }
+.times div { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: baseline; }
+.times .d { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
+.times .t { font-weight: 600; font-size: 15.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+.campus .go { margin-top: 8px; color: var(--sky); font-weight: 600; font-size: 14px; text-decoration: none; justify-self: start; }
+.campus .go:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .campuses { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .campus { flex-direction: row; align-items: flex-start; gap: 14px; padding: 14px 16px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+  .campus:first-child { border-top: 0; }
+  .campus img { width: 60px; height: 60px; aspect-ratio: 1 / 1; flex: 0 0 60px; border-radius: 12px; }
+  .campus .body { padding: 0; gap: 2px; }
+  .campus h3 { font-size: 19px; }
+  .times { margin-top: 4px; }
+  .campus .go { margin-top: 6px; }
+}
+
+/* live takeover of the hero */
+.hero .live { display: none; }
+.hero.is-live .live { display: grid; gap: 16px; }
+.hero.is-live .eyebrow, .hero.is-live h1 { display: none; }
+.hero.is-live .wrap { min-height: 0; padding-block: clamp(22px, 3.2vw, 44px) clamp(28px, 4vw, 52px); gap: 22px; align-content: start; }
+.hero.is-live::after { background: linear-gradient(180deg, rgba(10,17,24,.86) 0, rgba(10,17,24,.8) 60%, var(--night) 100%); }
+.live-tag { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.live-tag::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 0 rgba(229,72,77,.6); animation: livepulse 1.8s infinite; }
+@keyframes livepulse { 70% { box-shadow: 0 0 0 9px rgba(229,72,77,0); } 100% { box-shadow: 0 0 0 0 rgba(229,72,77,0); } }
+@media (prefers-reduced-motion: reduce) { .live-tag::before { animation: none; } }
+.live-frame { position: relative; width: 100%; max-width: 1040px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+.live-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hero.is-live .legacy-chip { max-width: 1040px; }
+@media (max-width: 620px) { .live-frame { border-radius: 10px; width: calc(100% + 24px); margin-inline: -12px; } }
+
+/* christmas — a short band in the church's own Christmas Candlelight art that links out */
+.xmas { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #3e0505; }
+.xmas > img.bg { filter: grayscale(.3) blur(5px); transform: scale(1.04); position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; z-index: -2; }
+.xmas::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(62,5,5,.93) 0, rgba(66,6,6,.88) 55%, rgba(72,7,7,.5) 82%, rgba(76,8,8,.36) 100%), linear-gradient(180deg, rgba(30,0,0,.45) 0, rgba(30,0,0,0) 25%, rgba(30,0,0,0) 75%, rgba(30,0,0,.5) 100%); }
+.xmas h2, .xmas .lead { text-shadow: 0 1px 10px rgba(30,0,0,.6); }
+@media (max-width: 760px) { .xmas::after { background: linear-gradient(180deg, rgba(62,5,5,.8) 0, rgba(62,5,5,.82) 35%, rgba(56,4,4,.92) 50%, rgba(50,4,4,.95) 100%); } .xmas > img.bg { object-position: 62% 50%; } }
+.xmas-top { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(26px, 5vw, 72px); align-items: center; }
+.xmas-top .art { width: 100%; max-width: 320px; height: auto; }
+.xmas-top .words { display: grid; gap: 14px; justify-items: start; }
+.xmas h2 { font-size: clamp(30px, 4.2vw, 48px); }
+.xmas .lead { font-size: 19px; color: rgba(255,255,255,.9); max-width: 54ch; }
+.xmas .lead b { color: #fff; font-weight: 600; }
+.xmas .row { margin-top: 6px; }
+@media (max-width: 760px) {
+  .xmas-top { grid-template-columns: minmax(0, 1fr); }
+  .xmas-top .art { max-width: 230px; margin-inline: auto; }
+  .xmas-top > a { justify-self: center; }
+  .xmas .row .btn { width: 100%; }
+}
+
+/* Christmas week takeover of the hero */
+.hero .xhero, .hero picture.xbg { display: none; }
+.hero.is-xmas picture.xbg { display: block; z-index: -2; }
+.hero.is-xmas picture.xbg img { object-position: var(--pos, 60% 55%); }
+.hero.is-xmas:not(.is-live) > picture:not(.xbg) { display: none; }
+.hero.is-xmas:not(.is-live) .eyebrow, .hero.is-xmas:not(.is-live) h1, .hero.is-xmas .legacy-chip { display: none; }
+.hero.is-xmas:not(.is-live) .xhero { display: grid; gap: 20px; justify-items: start; max-width: 560px; }
+.hero.is-xmas:not(.is-live)::after { background: linear-gradient(90deg, rgba(62,5,5,.94) 0, rgba(70,6,6,.86) 34%, rgba(84,9,9,.42) 62%, rgba(90,10,10,.12) 100%), linear-gradient(180deg, rgba(30,0,0,.5) 0, rgba(30,0,0,0) 22%, rgba(30,0,0,0) 70%, rgba(40,3,3,.75) 100%); }
+.hero.is-xmas:not(.is-live) .wrap { padding-block: clamp(44px, 6vw, 84px) clamp(48px, 6.5vw, 92px); }
+.xlogo { width: clamp(230px, 27vw, 380px); height: auto; filter: drop-shadow(0 6px 26px rgba(20,0,0,.55)); }
+.xlead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: rgba(255,255,255,.92); text-shadow: 0 1px 12px rgba(30,0,0,.7); }
+.xlead b { color: #fff; font-weight: 600; }
+body.xmas-week #christmas, body.xmas-week #times { display: none; }
+@media (max-width: 620px) {
+  .hero.is-xmas:not(.is-live)::after { background: linear-gradient(180deg, rgba(62,5,5,.5) 0, rgba(62,5,5,.18) 22%, rgba(62,5,5,.5) 46%, rgba(56,4,4,.93) 68%, rgba(50,4,4,.97) 100%); }
+  .hero.is-xmas picture.xbg img { object-position: 50% 30%; }
+  .hero.is-xmas:not(.is-live) .wrap { min-height: clamp(560px, calc(100svh - 70px), 760px); align-content: end; padding-block: 40px 34px; }
+  .hero.is-xmas:not(.is-live) .xhero { justify-items: center; text-align: center; max-width: none; gap: 16px; }
+  .xlogo { width: min(64vw, 260px); }
+  .xhero .row, .xhero .row .btn { width: 100%; }
+}
+/* Christmas times panel (mock-ups) */
+.xt { --gold: #e6c988; --cream: #f7ecd6; --hair: rgba(230,201,136,.26); color: var(--cream); display: grid; gap: 18px; }
+.xt .nw { white-space: nowrap; } .xt i { font-style: normal; color: var(--gold); opacity: .7; margin-inline: 1px; }
+.xt sup { color: var(--gold); font-size: 8px; margin-left: 2px; vertical-align: 7px; }
+.xg { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.xg th, .xg td { text-align: left; vertical-align: top; padding: 15px 16px 15px 0; border-top: 1px solid var(--hair); font-weight: 400; }
+.xg thead th { border-top: 0; padding-bottom: 18px; }
+.xg thead th:first-child, .xg tbody th { width: 17%; }
+.xg thead b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2vw, 26px); color: #fff; line-height: 1.15; }
+.xg thead span { display: block; font-size: 13px; color: rgba(247,236,214,.7); margin-top: 4px; line-height: 1.35; }
+.xg thead a, .xad a { font-size: 13px; font-weight: 600; color: var(--gold); text-decoration: none; }
+.xg thead a { display: inline-block; margin-top: 6px; }
+.xg tbody th b { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); line-height: 1.6; }
+.xg tbody th span { display: block; font-size: 13px; color: rgba(247,236,214,.7); }
+.xg td { font-size: 16.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.5; color: #fff; }
+.xg .no { color: rgba(247,236,214,.28); font-weight: 400; }
+.xg tr.eve th, .xg tr.eve td { }
+.xg tr.eve th b { color: #fff; }
+.xlist { display: none; }
+.xps { display: flex; gap: 22px; border-bottom: 1px solid var(--hair); overflow-x: auto; scrollbar-width: none; }
+.xp { font: inherit; font-family: var(--display); font-size: 18px; font-weight: 600; color: rgba(247,236,214,.6); background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 0 11px; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
+.xp[aria-pressed="true"] { color: #fff; border-bottom-color: var(--gold); }
+.xls { display: flex; align-items: flex-start; transition: height .25s ease; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -14px; overscroll-behavior-x: contain; } .xls::-webkit-scrollbar { display: none; }
+.xl { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding-inline: 14px; }
+.xr { display: grid; grid-template-columns: minmax(0, 122px) minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.xrd b { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); }
+.xrd span { display: block; font-size: 13px; color: rgba(247,236,214,.7); }
+.xrt { font-size: 17px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.xr.eve { border-bottom-color: transparent; }
+.xr.eve .xrd b { color: #fff; } .xr.eve .xrd span { color: var(--gold); font-weight: 600; }
+.xad { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 14px; margin: 14px 0 4px; background: rgba(230,201,136,.13); border-radius: 14px; }
+.xad .xph { display: none; }
+.xad svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.7; }
+.xad b { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); }
+.xad span { display: block; font-size: 14.5px; color: #fff; line-height: 1.4; }
+.xad span i { display: none; } .xad span em { font-style: normal; display: block; white-space: nowrap; }
+.xad a { border: 1px solid rgba(230,201,136,.6); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
+.xf { display: grid; gap: 4px; font-size: 13px; color: rgba(247,236,214,.7); line-height: 1.5; }
+.xt { grid-template-columns: minmax(0, 1fr); } .xt > * { min-width: 0; }
+.xrd b { white-space: nowrap; }
+@media (max-width: 620px) {
+  .xps { gap: 15px; justify-content: space-between; } .xp { font-size: 16px; }
+  .xr { grid-template-columns: 118px minmax(0, 1fr); gap: 10px; } .xrd b { font-size: 12px; letter-spacing: .1em; }
+  .xrt { font-size: 16.5px; }
+}
+@media (max-width: 620px) {
+  .hero.is-xmas.m-b picture.xbg { inset: 0 0 auto 0; height: 340px; }
+  .hero.is-xmas.m-b picture.xbg img { object-position: 50% 50% !important; }
+  .hero.is-xmas.m-b { background: #3e0505; }
+  .hero.is-xmas.m-b:not(.is-live)::after { background: linear-gradient(180deg, rgba(62,5,5,.3) 0, rgba(62,5,5,.14) 130px, rgba(62,5,5,.6) 250px, #3e0505 336px, #3e0505 100%) !important; }
+  .hero.is-xmas.m-b:not(.is-live) .wrap { min-height: 0 !important; padding-block: 210px 34px !important; }
+}
+.xmore { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px; } .xmore span { color: rgba(247,236,214,.7); font-size: 14.5px; }
+@media (max-width: 620px) { .xmore .btn { width: 100%; } .xmore { justify-content: center; } }
+.xt.list .xg { display: none; } .xt.list .xlist { display: block; }
+.xt.list { max-width: 560px; }
+@media (max-width: 900px) { .xt .xg { display: none; } .xt .xlist { display: block; } }
+@media (min-width: 901px) {
+  .xt.wide .xg { display: none; } .xt.wide .xlist { display: block; }
+  .xt.wide .xps { gap: 36px; } .xt.wide .xp { font-size: 22px; padding-bottom: 14px; }
+  .xt.wide .xls { overflow: visible; height: auto !important; margin-inline: 0; display: block; }
+  .xt.wide .xl { display: none; padding-inline: 0; } .xt.wide .xl.on { display: grid; }
+  .xt.wide .xl {  grid-template-columns: minmax(0, 330px) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 84px); align-items: start; padding-top: 26px; }
+  .xt.wide .xad { grid-column: 1; grid-row: 1 / span 12; align-self: start; margin: 0; grid-template-columns: auto minmax(0, 1fr); gap: 14px 12px; padding: 24px; align-items: start; }
+  .xt.wide .xad span { font-size: 17px; margin-top: 4px; }
+  .xt.wide .xad .xph { display: block; grid-column: 1 / -1; width: calc(100% + 48px); max-width: none; margin: -24px -24px 6px; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 14px 14px 0 0; }
+  .xt.wide .xad span i { display: none; } .xt.wide .xad span em { display: block; }
+  .xt.wide .xad a { grid-column: 1 / -1; justify-self: stretch; text-align: center; font-size: 14.5px; padding: 11px 18px; margin-top: 4px; }
+  .xt.wide .xr { grid-column: 2; grid-template-columns: 200px minmax(0, 1fr); padding: 15px 0; align-self: start; }
+  .xt.wide .xad + .xr { padding-top: 0; }
+  .xt.wide .xad { margin-top: 8px; }
+  .xt.wide .xrd b { font-size: 13.5px; } .xt.wide .xrt { font-size: 20px; }
+  .xt.wide .xf { margin-top: 10px; }
+}
+.hero .xslot { display: none; }
+.hero.is-xmas.m-a:not(.is-live) .xslot { display: block; background: rgba(46,4,4,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(230,201,136,.28); border-radius: 20px; padding: clamp(18px, 2.2vw, 28px); }
+.hero.is-xmas.m-a:not(.is-live) .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: center; gap: clamp(24px, 4vw, 64px); }
+.hero.is-xmas.m-b:not(.is-live) .xhero { justify-items: center; text-align: center; max-width: 640px; margin-inline: auto; }
+.hero.is-xmas.m-b:not(.is-live)::after { background: linear-gradient(180deg, rgba(62,5,5,.6) 0, rgba(62,5,5,.4) 38%, rgba(62,5,5,.72) 68%, rgba(62,5,5,.94) 88%, #3e0505 100%), radial-gradient(ellipse at 50% 45%, rgba(40,3,3,.5) 0, rgba(40,3,3,0) 62%); }
+.hero.is-xmas.m-b:not(.is-live) .wrap { padding-bottom: clamp(70px, 9vw, 130px); }
+.hero.is-xmas.m-b:not(.is-live) .wrap { padding-block: clamp(56px, 8vw, 120px); }
+.xbelow { background: #3e0505; padding-top: clamp(8px, 1.5vw, 20px); }
+@media (max-width: 900px) { .hero.is-xmas.m-a:not(.is-live) .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .hero.is-xmas.m-a:not(.is-live) .wrap { min-height: 0; padding-top: 200px; }
+}
+/* latest message */
+.message { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); align-items: center; }
+@media (max-width: 860px) { .message { grid-template-columns: minmax(0, 1fr); } }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+.player img, .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.player button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.45)); cursor: pointer; display: grid; place-items: center; }
+.player button span { width: 76px; height: 76px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.player button span::before { content: ""; border-left: 22px solid #0a1118; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+.message .info { display: grid; gap: 14px; justify-items: start; }
+.message h3 { font-size: clamp(28px, 3.6vw, 42px); }
+.message .by { color: var(--ink-2); font-size: 17px; }
+.message .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+/* legacy */
+.legacy { background: var(--cream); color: var(--legacy-ink); }
+.legacy .eyebrow { color: var(--copper); }
+.legacy-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+@media (max-width: 860px) { .legacy-top { grid-template-columns: minmax(0, 1fr); } }
+.legacy-top .art { width: min(100%, 520px); height: auto; }
+.legacy-top .words { display: grid; gap: 16px; justify-items: start; }
+.legacy h2 { font-size: clamp(30px, 4.2vw, 48px); color: var(--legacy-ink); }
+.legacy .lead { font-size: 19px; color: var(--legacy-ink-2); max-width: 52ch; }
+.legacy .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+@media (max-width: 520px) { .legacy .row .btn { flex: 1 1 100%; } }
+.legacy-top { align-items: start; }
+.legacy-top .words { padding-top: clamp(0px, 2vw, 24px); }
+.legacy-top .art { width: min(100%, 440px); margin-bottom: 6px; }
+.legacy.slim { padding-block: clamp(40px, 6vw, 76px); }
+.legacy.slim .legacy-top { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: center; }
+.legacy.slim .legacy-top .art { width: 100%; margin: 0; display: block; }
+.legacy.slim .legacy-top .words { padding-top: 0; }
+@media (max-width: 760px) { .legacy.slim .legacy-top { grid-template-columns: minmax(0, 1fr); } .legacy.slim .legacy-top .art { max-width: 300px; margin-inline: auto; } }
+.pastors-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: center; max-width: 980px; margin-inline: auto; }
+.pastors-grid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; border-radius: 20px; display: block; }
+.pastors-grid h2 { font-size: clamp(28px, 3.6vw, 42px); margin: 0 0 16px; }
+.pastors-grid p { font-size: 19px; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 54ch; margin: 0; }
+@media (max-width: 760px) { .pastors-grid { grid-template-columns: minmax(0, 1fr); } .pastors-grid img { max-width: none; aspect-ratio: 4 / 3; object-position: 50% 16%; } }
+.message.solo { display: block; max-width: 900px; margin-inline: auto; }
+.give-card { width: 100%; max-width: 560px; justify-self: end; scroll-margin-top: 84px; }
+@media (max-width: 860px) { .give-card { justify-self: stretch; max-width: none; } }
+#pushpay-giving-placeholder { width: 100%; min-height: 560px; }
+.give-fallback { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 40px 24px; }
+.give-fallback p { color: var(--legacy-ink-2); font-size: 16px; }
+.give-alt { font-size: 14px; color: var(--legacy-ink-2); margin-top: 12px; text-align: center; }
+.give-alt a { color: var(--blue); font-weight: 600; }
+
+/* more + footer */
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 620px) { .more { grid-template-columns: minmax(0, 1fr); } }
+.tile { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; text-decoration: none; isolation: isolate; background: var(--panel); border: 1px solid var(--line); }
+@media (max-width: 620px) { .tile { aspect-ratio: 16 / 10; } }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
+.tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,17,24,.12) 0, rgba(10,17,24,.18) 38%, rgba(10,17,24,.78) 78%, rgba(10,17,24,.94) 100%); }
+.tile:hover img { transform: scale(1.04); }
+.tile .txt { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(18px, 2.6vw, 28px); display: grid; gap: 4px; }
+.tile b { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; letter-spacing: -.015em; color: #fff; }
+.tile span { color: var(--ink-2); font-size: 15.5px; }
+.tile i { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 18px; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+@media (prefers-reduced-motion: reduce) { .tile img { transition: none; } .tile:hover img { transform: none; } }
+footer { background: var(--night-2); border-top: 1px solid var(--line); padding-block: 36px calc(36px + env(safe-area-inset-bottom, 0px)); color: var(--ink-3); font-size: 15px; }
+footer .wrap { display: grid; gap: 18px; }
+footer img { height: 22px; width: auto; }
+footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+footer a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
+footer a:hover { color: #fff; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body class="xmas-week">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Milestone Church"><img src="/_christmas/img/logo-white.png" alt="Milestone Church" width="1884" height="210"></a>
+    <nav aria-label="Sections">
+      <a class="link" href="https://www.christmas.milestonechurch.com/" rel="noopener">Christmas Service Times</a>
+      <a class="link" href="#message">Latest message</a>
+      <a class="link" href="https://www.legacy.milestonechurch.com/" rel="noopener">Legacy</a>
+      <a class="btn white small" href="/give/">Give</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero is-xmas">
+    <picture>
+      <source media="(max-width: 620px)" srcset="/_christmas/img/hero-phone.webp">
+      <source media="(max-width: 700px)" srcset="/_christmas/img/hero-900.webp">
+      <img src="/_christmas/img/hero-1920.webp" alt="A weekend service at Milestone Church" width="1920" height="1280" fetchpriority="high">
+    </picture>
+    <picture class="xbg">
+      <source media="(max-width: 620px)" srcset="/_christmas/img/xmas-hero-phone.webp">
+      <img src="/_christmas/img/xmas-hero-1920.webp" alt="Candles held up at a Christmas Candlelight service" width="1920" height="1280">
+    </picture>
+    <div class="wrap">
+      <div class="live" id="live">
+        <div class="live-tag">Live now</div>
+        <div class="live-frame" id="live-frame"></div>
+      </div>
+      <div class="xhero">
+        <img class="xlogo" src="/_christmas/img/christmas-logo.webp" alt="Christmas Candlelight Celebration 2026" width="640" height="575">
+        <p class="xlead"><b>We’d love for you to join us this Christmas!</b> Enjoy festive music, an uplifting message, Christmas photo opportunities, and a special candlelight moment for the whole family.</p>
+        <div class="row"><a class="btn white arrow" href="https://www.christmas.milestonechurch.com/" rel="noopener">More Information</a></div>
+      </div>
+      <div class="xslot" id="xslot-hero"><div class="xt" id="xt">
+          <table class="xg"><thead><tr><th></th><th scope="col"><b>Keller</b><span>201 Mount Gilead Rd</span><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+201+Mount+Gilead+Rd+Keller+TX" rel="noopener">Directions →</a></th><th scope="col"><b>Haslet</b><span>12300 US-287</span><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+12300+US-287+Haslet+TX" rel="noopener">Directions →</a></th><th scope="col"><b>Argyle</b><span>1119 US-377</span><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+1119+US-377+Argyle+TX" rel="noopener">Directions →</a></th><th scope="col"><b>McKinney</b><span>601 S Graves St</span><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+601+S+Graves+St+McKinney+TX" rel="noopener">Directions →</a></th><th scope="col"><b>Justin</b><span>Justin Elementary, 2315 W 7th St</span><a href="https://www.google.com/maps/search/?api=1&query=Justin+Elementary+2315+W+7th+St+Justin+TX" rel="noopener">Directions →</a></th></tr></thead><tbody><tr><th scope="row"><b>Wed, Dec 16</b><span></span></th><td><span class="nw es">7:00 PM<sup>◆</sup></span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr><tr><th scope="row"><b>Sat, Dec 19</b><span></span></th><td><span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 PM</span></td><td><span class="nw">5:00 PM</span></td><td><span class="nw">5:00 PM</span></td><td><span class="nw">5:00 PM</span></td><td><span class="no">—</span></td></tr><tr><th scope="row"><b>Sun, Dec 20</b><span></span></th><td><span class="nw">9:00 <i>·</i></span> <span class="nw es">11:00 AM<sup>◆</sup> <i>·</i></span> <span class="nw">5:00 PM</span></td><td><span class="nw">9:00 <i>·</i></span> <span class="nw">11:00 AM</span></td><td><span class="nw">9:00 <i>·</i></span> <span class="nw">11:00 AM</span></td><td><span class="nw">9:00 <i>·</i></span> <span class="nw">11:00 AM</span></td><td><span class="no">—</span></td></tr><tr><th scope="row"><b>Mon, Dec 21</b><span></span></th><td><span class="nw">7:00 PM</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr><tr><th scope="row"><b>Tue, Dec 22</b><span></span></th><td><span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></td><td><span class="nw">7:00 PM</span></td><td><span class="nw">7:00 PM</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr><tr><th scope="row"><b>Wed, Dec 23</b><span></span></th><td><span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></td><td><span class="nw">7:00 PM</span></td><td><span class="nw">7:00 PM</span></td><td><span class="nw">7:00 PM</span></td><td><span class="no">—</span></td></tr><tr class="eve"><th scope="row"><b>Christmas Eve</b><span>Thu, Dec 24</span></th><td><span class="nw">11:00 AM <i>·</i></span> <span class="nw">1:00 <i>·</i></span> <span class="nw es">3:00<sup>◆</sup> <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></td><td><span class="nw">1:00 <i>·</i></span> <span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></td><td><span class="nw">1:00 <i>·</i></span> <span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></td><td><span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></td><td><span class="nw">5:00 PM</span></td></tr></tbody></table>
+          <div class="xlist"><div class="xps"><button type="button" class="xp" data-c="keller" aria-pressed="true">Keller</button><button type="button" class="xp" data-c="haslet" aria-pressed="false">Haslet</button><button type="button" class="xp" data-c="argyle" aria-pressed="false">Argyle</button><button type="button" class="xp" data-c="mckinney" aria-pressed="false">McKinney</button><button type="button" class="xp" data-c="justin" aria-pressed="false">Justin</button></div><div class="xls" id="xls"><div class="xl" id="xl-keller"><div class="xad"><img class="xph" src="/_christmas/img/keller.webp" alt="Keller Campus" width="900" height="423" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Location</b><span>201 Mount Gilead Rd<i>, </i><em>Keller, TX 76248</em></span></div><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+201+Mount+Gilead+Rd+Keller+TX" rel="noopener">Directions</a></div><div class="xr"><div class="xrd"><b>Wed, Dec 16</b><span></span></div><div class="xrt"><span class="nw es">7:00 PM<sup>◆</sup></span></div></div><div class="xr"><div class="xrd"><b>Sat, Dec 19</b><span></span></div><div class="xrt"><span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Sun, Dec 20</b><span></span></div><div class="xrt"><span class="nw">9:00 <i>·</i></span> <span class="nw es">11:00 AM<sup>◆</sup> <i>·</i></span> <span class="nw">5:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Mon, Dec 21</b><span></span></div><div class="xrt"><span class="nw">7:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Tue, Dec 22</b><span></span></div><div class="xrt"><span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Wed, Dec 23</b><span></span></div><div class="xrt"><span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></div></div><div class="xr eve"><div class="xrd"><b>Thu, Dec 24</b><span>Christmas Eve</span></div><div class="xrt"><span class="nw">11:00 AM <i>·</i></span> <span class="nw">1:00 <i>·</i></span> <span class="nw es">3:00<sup>◆</sup> <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></div></div></div><div class="xl" id="xl-haslet"><div class="xad"><img class="xph" src="/_christmas/img/haslet.webp" alt="Haslet Campus" width="900" height="506" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Location</b><span>12300 US-287<i>, </i><em>Haslet, TX 76052</em></span></div><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+12300+US-287+Haslet+TX" rel="noopener">Directions</a></div><div class="xr"><div class="xrd"><b>Sat, Dec 19</b><span></span></div><div class="xrt"><span class="nw">5:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Sun, Dec 20</b><span></span></div><div class="xrt"><span class="nw">9:00 <i>·</i></span> <span class="nw">11:00 AM</span></div></div><div class="xr"><div class="xrd"><b>Tue, Dec 22</b><span></span></div><div class="xrt"><span class="nw">7:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Wed, Dec 23</b><span></span></div><div class="xrt"><span class="nw">7:00 PM</span></div></div><div class="xr eve"><div class="xrd"><b>Thu, Dec 24</b><span>Christmas Eve</span></div><div class="xrt"><span class="nw">1:00 <i>·</i></span> <span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></div></div></div><div class="xl" id="xl-argyle"><div class="xad"><img class="xph" src="/_christmas/img/argyle.webp" alt="Argyle Campus" width="900" height="506" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Location</b><span>1119 US-377<i>, </i><em>Argyle, TX 76226</em></span></div><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+1119+US-377+Argyle+TX" rel="noopener">Directions</a></div><div class="xr"><div class="xrd"><b>Sat, Dec 19</b><span></span></div><div class="xrt"><span class="nw">5:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Sun, Dec 20</b><span></span></div><div class="xrt"><span class="nw">9:00 <i>·</i></span> <span class="nw">11:00 AM</span></div></div><div class="xr"><div class="xrd"><b>Tue, Dec 22</b><span></span></div><div class="xrt"><span class="nw">7:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Wed, Dec 23</b><span></span></div><div class="xrt"><span class="nw">7:00 PM</span></div></div><div class="xr eve"><div class="xrd"><b>Thu, Dec 24</b><span>Christmas Eve</span></div><div class="xrt"><span class="nw">1:00 <i>·</i></span> <span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></div></div></div><div class="xl" id="xl-mckinney"><div class="xad"><img class="xph" src="/_christmas/img/mckinney.webp" alt="McKinney Campus" width="900" height="506" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Location</b><span>601 S Graves St<i>, </i><em>McKinney, TX 75069</em></span></div><a href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+601+S+Graves+St+McKinney+TX" rel="noopener">Directions</a></div><div class="xr"><div class="xrd"><b>Sat, Dec 19</b><span></span></div><div class="xrt"><span class="nw">5:00 PM</span></div></div><div class="xr"><div class="xrd"><b>Sun, Dec 20</b><span></span></div><div class="xrt"><span class="nw">9:00 <i>·</i></span> <span class="nw">11:00 AM</span></div></div><div class="xr"><div class="xrd"><b>Wed, Dec 23</b><span></span></div><div class="xrt"><span class="nw">7:00 PM</span></div></div><div class="xr eve"><div class="xrd"><b>Thu, Dec 24</b><span>Christmas Eve</span></div><div class="xrt"><span class="nw">3:00 <i>·</i></span> <span class="nw">5:00 <i>·</i></span> <span class="nw">7:00 PM</span></div></div></div><div class="xl" id="xl-justin"><div class="xad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Location</b><span>Justin Elementary<i>, </i><em>2315 W 7th St</em><i>, </i><em>Justin, TX 76247</em></span></div><a href="https://www.google.com/maps/search/?api=1&query=Justin+Elementary+2315+W+7th+St+Justin+TX" rel="noopener">Directions</a></div><div class="xr eve"><div class="xrd"><b>Thu, Dec 24</b><span>Christmas Eve</span></div><div class="xrt"><span class="nw">5:00 PM</span></div></div></div></div></div>
+          <div class="xf"><span><sup>◆</sup> Spanish translation available</span><span>Kid services are available for birth through 5th grade during every service. Justin: Kids service is available for kindergarten through 3rd grade during service.</span></div>
+        </div></div>
+      <div class="eyebrow">Milestone Church</div>
+      <h1>Reaching people.<br>Building lives.</h1>
+      <a class="legacy-chip" href="/give/">
+        <img src="/_christmas/img/legacy-title.webp" alt="Legacy. Generosity transforms." width="1400" height="512">
+        <div><span>December 12+13</span><b>Legacy Offering</b></div>
+        <i>Give now</i>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec xbelow" id="xbelow" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2>Service Times and Locations</h2></div>
+      <div class="xslot" id="xslot-below"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="message">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Watch</div><h2>Latest message</h2></div>
+      <div class="message solo">
+        <div class="player" id="msg-player" data-video="RLY7YeNXkBw">
+          <img id="msg-thumb" src="https://i.ytimg.com/vi/RLY7YeNXkBw/maxresdefault.jpg" alt="" loading="lazy">
+          <button type="button" aria-label="Play the latest message"><span></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="times">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Every weekend</div><h2>Service times</h2></div>
+      <div class="campuses">
+        <article class="campus">
+          <img src="/_christmas/img/keller.webp" alt="Keller Campus" width="900" height="423" loading="lazy">
+          <div class="body">
+            <h3>Keller</h3>
+            <div class="addr">201 Mount Gilead Rd, Keller, TX</div>
+            <div class="times"><div><span class="d">Sat</span><span class="t">5:00 PM</span></div><div><span class="d">Sun</span><span class="t"><span class="nw">9:15 ·</span> <span class="nw">11:00 AM ·</span> <span class="nw">12:30 PM</span></span></div></div>
+            <a class="go" href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+201+Mount+Gilead+Rd+Keller+TX" rel="noopener">Directions →</a>
+          </div>
+        </article>
+        <article class="campus">
+          <img src="/_christmas/img/mckinney.webp" alt="McKinney Campus" width="900" height="506" loading="lazy">
+          <div class="body">
+            <h3>McKinney</h3>
+            <div class="addr">601 S Graves St, McKinney, TX</div>
+            <div class="times"><div><span class="d">Sun</span><span class="t"><span class="nw">9:15 ·</span> <span class="nw">11:00 AM</span></span></div></div>
+            <a class="go" href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+601+S+Graves+St+McKinney+TX" rel="noopener">Directions →</a>
+          </div>
+        </article>
+        <article class="campus">
+          <img src="/_christmas/img/haslet.webp" alt="Haslet Campus" width="900" height="506" loading="lazy">
+          <div class="body">
+            <h3>Haslet</h3>
+            <div class="addr">12300 US-287, Haslet, TX</div>
+            <div class="times"><div><span class="d">Sun</span><span class="t"><span class="nw">8:15 ·</span> <span class="nw">9:45 ·</span> <span class="nw">11:30 AM</span></span></div></div>
+            <a class="go" href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+12300+US-287+Haslet+TX" rel="noopener">Directions →</a>
+          </div>
+        </article>
+        <article class="campus">
+          <img src="/_christmas/img/argyle.webp" alt="Argyle Campus" width="900" height="506" loading="lazy">
+          <div class="body">
+            <h3>Argyle</h3>
+            <div class="addr">1119 US-377, Argyle, TX</div>
+            <div class="times"><div><span class="d">Sun</span><span class="t"><span class="nw">9:15 ·</span> <span class="nw">11:00 AM</span></span></div></div>
+            <a class="go" href="https://www.google.com/maps/search/?api=1&query=Milestone+Church+1119+US-377+Argyle+TX" rel="noopener">Directions →</a>
+          </div>
+        </article>
+        <article class="campus">
+          <img src="/_christmas/img/online.webp" alt="Online Campus" width="900" height="506" loading="lazy">
+          <div class="body">
+            <h3>Online</h3>
+            <div class="addr">live.milestonechurch.com</div>
+            <div class="times"><div><span class="d">Sat</span><span class="t">5:00 PM</span></div><div><span class="d">Sun</span><span class="t"><span class="nw">9:15 ·</span> <span class="nw">11:00 AM</span></span></div></div>
+            <a class="go" href="https://live.milestonechurch.com/" rel="noopener">Watch live →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec xmas" id="christmas">
+    <img class="bg" src="/_christmas/img/christmas-candles.webp" alt="" width="1800" height="1200" loading="lazy">
+    <div class="wrap">
+      <div class="xmas-top">
+        <a href="https://www.christmas.milestonechurch.com/" rel="noopener"><img class="art" src="/_christmas/img/christmas-logo.webp" alt="Christmas Candlelight Celebration 2026" width="640" height="575" loading="lazy"></a>
+        <div class="words">
+          <p class="lead"><b>We’d love for you to join us this Christmas!</b> Enjoy festive music, an uplifting message, Christmas photo opportunities, and a special candlelight moment for the whole family. We look forward to celebrating with you!</p>
+          <div class="row">
+            <a class="btn white arrow" href="https://www.christmas.milestonechurch.com/" rel="noopener">Service Times and Locations</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec legacy slim" id="legacy">
+    <div class="wrap">
+      <div class="legacy-top">
+        <a href="https://www.legacy.milestonechurch.com/" rel="noopener"><img class="art" src="/_christmas/img/legacy-title.webp" alt="Legacy. Generosity transforms." width="1400" height="512" loading="lazy"></a>
+        <div class="words">
+          <p class="lead">Legacy is an opportunity to live out above-and-beyond generosity to reach more people and build more lives through the growth and expansion of the Milestone family.</p>
+          <div class="row">
+            <a class="btn blue arrow" href="/give/">Give to Legacy</a>
+            <a class="btn outline" href="https://www.legacy.milestonechurch.com/" rel="noopener">More about Legacy</a>
+            <a class="btn outline" href="https://account-media.s3.amazonaws.com/17647/uploaded/2/0e21587974_1793045419_2026-legacy-brochure-.pdf" rel="noopener">Download Brochure</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pastors" id="pastors">
+    <div class="wrap">
+      <div class="pastors-grid">
+        <img src="/_christmas/img/pastors.webp" alt="Pastor Jeff and Brandy" width="1100" height="1650" loading="lazy">
+        <div>
+          <h2>Meet Pastor Jeff and Brandy</h2>
+          <p>Pastor Jeff has been in ministry for 30 years. He planted Milestone Church with a few friends in 2002, and it continues to reach people and build lives throughout the region. Pastor Jeff and Brandy have four kids and love being "Papa" and "Honey" to their grandkids.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/_christmas/img/logo-white.png" alt="Milestone Church" width="1884" height="210" loading="lazy">
+    <div class="row">
+      <span>201 Mount Gilead Road, Keller, TX 76248</span>
+      <a href="tel:+18178123600">817-812-3600</a>
+    </div>
+    <div class="row">
+      <a href="https://www.facebook.com/milestonechurch" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/milestonechurch" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@milestonechurch" rel="noopener">YouTube</a>
+      <span>© 2026 Milestone Church</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Play a video in place when its picture is tapped.
+document.querySelectorAll('.player').forEach(function (p) {
+  var b = p.querySelector('button'); if (!b) return;
+  b.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + p.dataset.video + '?autoplay=1&rel=0';
+    f.title = 'Video'; f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    p.replaceChildren(f);
+  });
+});
+// A YouTube picture that has no full-size version falls back to the standard one.
+document.querySelectorAll('.player img').forEach(function (i) {
+  i.addEventListener('error', function () { if (i.src.indexOf('hqdefault') < 0) i.src = i.src.replace('maxresdefault', 'hqdefault'); });
+});
+// If Pushpay's form has not appeared after a few seconds, show a plain Give button in its place.
+setTimeout(function () {
+  var box = document.getElementById('pushpay-giving-placeholder'), fb = document.getElementById('give-fallback');
+  if (!box || !fb) return;
+  var slot = document.getElementById('pushpay-embedded-giving-fallback');
+  var shown = slot && (slot.shadowRoot || slot.offsetHeight > 120 || slot.children.length > 0);
+  if (!shown) { box.style.minHeight = '0'; fb.hidden = false; }
+}, 7000);
+// Keep "Latest message" current: ask our own small endpoint for the newest message on the
+// church's YouTube channel. If it can't answer, the message already on the page stays.
+Promise.reject(new Error('no /api/latest on the static site')).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+  if (!m || !m.id || !m.title) return;
+  var p = document.getElementById('msg-player'); if (!p || !p.querySelector('button') || p.dataset.video === m.id) return;
+  p.dataset.video = m.id;
+  document.getElementById('msg-thumb').src = 'https://i.ytimg.com/vi/' + m.id + '/maxresdefault.jpg';
+}).catch(function () {});
+
+// Christmas week: candlelight header with the service times below it
+(function(){
+  var q=new URLSearchParams(location.search), m='b', hero=document.querySelector('.hero');
+  var photo={a:'7',b:'6',c:'11'}[m]||'7', pos={a:'70% 50%',b:'50% 55%',c:'60% 50%'}[m];
+  var pic=hero.querySelector('picture.xbg'); pic.querySelectorAll('source').forEach(function(x){x.remove();});
+  var im=pic.querySelector('img'); if(m==='b'){ var so=document.createElement('source'); so.media='(max-width: 620px)'; so.srcset='/_christmas/img/xmas-ccc-6-phone.webp'; pic.insertBefore(so, im); } im.src='/_christmas/img/xmas-ccc-'+photo+'.webp'; im.style.setProperty('--pos', pos);
+  hero.classList.add(m==='a'?'m-a':'m-b');
+  var xt=document.getElementById('xt');
+  if(m!=='a'){ document.getElementById('xslot-below').appendChild(xt); document.getElementById('xbelow').hidden=false; }
+  else { var r=hero.querySelector('.xhero .row'); if(r) r.style.display='none'; }
+  xt.classList.add('wide');
+  var ps=xt.querySelectorAll('.xp');
+  var xls=document.getElementById('xls');
+  function mark(c){ ps.forEach(function(p){ p.setAttribute('aria-pressed', p.dataset.c===c); }); var el=document.getElementById('xl-'+c); Array.prototype.forEach.call(xls.children,function(x){ x.classList.toggle('on', x===el); }); if(el&&el.offsetHeight) xls.style.height=el.offsetHeight+'px'; }
+  function show(c, smooth){ var el=document.getElementById('xl-'+c); if(!el) return; mark(c); xls.scrollTo({left: el.offsetLeft - xls.offsetLeft, behavior: smooth?'smooth':'auto'}); }
+  ps.forEach(function(p){ p.addEventListener('click',function(){ show(p.dataset.c, true); }); });
+  var tick; xls.addEventListener('scroll',function(){ clearTimeout(tick); tick=setTimeout(function(){ if(xls.scrollWidth<=xls.clientWidth+2) return; var i=Math.round(xls.scrollLeft/xls.clientWidth); if(ps[i]){ mark(ps[i].dataset.c); ps[i].scrollIntoView({block:'nearest',inline:'nearest'}); } },60); },{passive:true});
+  show('keller');
+})();
+
+// Live takeover (Central): Sat 5:00-6:20 PM, Sun 9:00-10:20 AM and 11:00 AM-12:20 PM. Normal weeks were Sun 9:15-10:35 and 11:00-12:20.
+(function(){
+  var WINDOWS={Sat:[[17*60,18*60+20]],Sun:[[9*60,10*60+20],[11*60,12*60+20]]}, CHANNEL='UCxWb4ziG1qO4wSN7OMaDBYQ';
+  var q=new URLSearchParams(location.search), hero=document.querySelector('.hero'), frame=document.getElementById('live-frame');
+  function liveNow(){
+    if(q.get('live')==='1') return true; if(q.get('live')==='0') return false;
+    var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var m=(+p.hour%24)*60+ +p.minute; return (WINDOWS[p.weekday]||[]).some(function(w){return m>=w[0]&&m<w[1]});
+  }
+  function tick(){
+    var on=liveNow();
+    if(on && !hero.classList.contains('is-live')){
+      var src=q.get('demo')? 'https://www.youtube-nocookie.com/embed/'+q.get('demo')+'?rel=0' : 'https://www.youtube-nocookie.com/embed/live_stream?channel='+CHANNEL+'&rel=0';
+      frame.innerHTML='<iframe src="'+src+'" title="Milestone Church live" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      hero.classList.add('is-live');
+    } else if(!on && hero.classList.contains('is-live')){ hero.classList.remove('is-live'); frame.innerHTML=''; }
+  }
+  tick(); setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>

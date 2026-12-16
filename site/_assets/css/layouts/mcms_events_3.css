@@ -1,0 +1,222 @@
+
+/************************************************************************** Helper Functions - From HTML 5 Boilerplate */
+.push { clear: both; }
+
+.floatleft { float: left; }
+
+/************************************************************************** event nav */
+#content #event-nav { font-weight: 400; }
+
+#content #event-nav ul { margin: 0; padding: 0; float: right; }
+
+#content #event-nav li { list-style: none; float: left; height: 68px; line-height: 68px; padding: 0 20px; margin: 0; }
+
+#content #event-nav li.active { background: url("https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/view-arrow.png") no-repeat center bottom; }
+
+/* #content #event-nav li.featured.active { background: url("https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/view-arrow-featured.png") no-repeat center bottom; } */
+
+#content #event-nav li a { text-decoration: none; }
+
+#event-control-bar { position: relative; padding: 10px; height: 50px; }
+
+#event-control-bar h3 { margin: 0; }
+
+#event-control-bar.event-list { margin-bottom: 2em; }
+
+#event-control-bar .event-list-title { position: absolute; top: 15px; left: 30px; font-size: 1.25em; font-weight: 700; }
+
+.event-left { float: left; }
+
+.event-right { float: right; }
+
+/** Controls - Controls are separate for cal/list views because they have very different markup **/
+/* list controls */
+.list-controls { float: left; position: relative; left: 22px; top: -80px; width: 30%; width: 221px; line-height: 30px; padding-right: 50px; text-align: center; display: none; }
+
+.list-month-title { margin: 2px 25px 0 0; line-height: 40px; /* event-control-bar height */ font-weight: 400; }
+
+.list-event-prev { float: left; width: 17px; height: 17px; background: url("https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/month-arrows.png") no-repeat left top; position: absolute; right: 28px; top: 15px; }
+
+.list-event-next { float: left; width: 17px; height: 17px; background: url("https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/month-arrows.png") no-repeat right top; position: absolute; right: 12px; top: 15px; }
+
+.list-event-prev.hasPrev { background-position: left -26px; cursor: pointer; }
+
+.list-event-next.hasNext { background-position: right -26px; cursor: pointer; }
+
+/* calendar controls */
+.calendar-month { display: block; width: 221px; float: left; margin: 0 0 0 0; line-height: 40px; /* event-control-bar height */ position: relative; top: -48px; left: 10px; font-weight: 400; padding: 0; padding-right: 50px; text-align: center; *text-align: right; /*ie7 hack to make the layout at least look decent */ background: url("https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/month-arrows.png") no-repeat right 16px; }
+
+.calendar-prev { float: right; width: 17px; height: 17px; background: url("https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/month-arrows.png") no-repeat left -24px; cursor: pointer; text-indent: -999em; display: block; position: absolute; right: 16px; top: 14px; text-align: left; }
+
+.calendar-next { float: right; width: 17px; height: 17px; background: url("https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/month-arrows.png") no-repeat right -24px; cursor: pointer; text-indent: -999em; display: block; position: absolute; right: 0; top: 14px; text-align: left; }
+
+/* ---------- List ---------- */
+.list-time { width: 60px; float: left; margin-right: -80px; font-weight: 700; text-align: center; text-transform: uppercase; line-height: 1.3; }
+
+p.list-time-day, p.list-time-month { display: block; margin: 0; padding: 0; }
+
+p.list-time-day { text-transform: uppercase; font-size: 1.25em; border: 1px solid; border-top: 0; }
+
+p.list-time-month { text-transform: uppercase; font-size: 1.125em; border: 1px solid; border-bottom: 0; padding: 0; }
+
+.list-day-detail { padding-left: 80px; }
+
+.list-day h3 { font-size: 1.5em; }
+
+.list-weekday { line-height: 1.1; font-size: 1.5em; border-bottom: 1px solid rgba(0, 0, 0, 0.15); padding-bottom: 10px; margin-bottom: 10px; font-weight: 700; }
+
+@media (min-width: 1028px) { .list-weekday { font-size: 2.5em; } }
+
+.nrf-message { text-align: center; }
+
+.day-stage { margin-top: 20px; }
+
+/* -------- Calendar ------- */
+#cal-responsive { display: none; }
+
+.calendar { width: 100%; table-layout: fixed; border: 0; text-align: left; }
+
+.calendar th { text-align: left; padding: 10px; line-height: 1.1; }
+
+.calendar td { text-align: left; padding: 3px; height: 75px; /* will grow ... not sure how but it does */ border: 1px solid; border-left: 0; border-top: 0; vertical-align: top; }
+
+.calendar td:first-child { border-left: 1px solid; }
+
+.calendar td > a { /* this is the clickable number */ font-weight: 700; text-decoration: none; line-height: 1.1; display: block; padding: 3px; float: left; border-radius: 3px; margin-bottom: 5px; }
+
+#content .calendar td ul { margin: 0 0 0 1.5em; padding: 0; border: 0; }
+
+#content .calendar td ul { margin: 0 0 0 1em; padding: 0; clear: both; }
+
+#content .calendar td ul li { font-size: .875em; list-style: none; margin: 0 0 .5em 0; padding: 0; line-height: 1.1em; }
+
+#content .calendar td ul li:before { display: none; }
+
+/* Featured Events */
+#featured-events { margin: 3em 0 0; }
+
+.featured-event { float: left; width: 31.68%; margin: 0 2.4% 3em 0; }
+
+article.featured-event > *:last-child { margin-bottom: 0; }
+
+.featured-event.end { margin-right: 0; }
+
+.featured-image { position: relative; overflow: hidden; display: block; margin-bottom: 1em; text-decoration: none; width: 100%; *z-index: 0; padding-top: 56.25%; }
+
+.featured-image img { display: block; z-index: 2; width: 100%; height: auto; position: absolute; left: 0; top: 0; }
+
+.featured-description { z-index: 1; position: absolute; left: 0; top: 0; width: 92%; height: 88%; padding: 6% 4%; }
+
+#content .featured-description p { margin: 0; }
+
+.featured-event h2 { margin: .125em 0; font-size: 1.2em; font-size: 300; }
+
+@media (min-width: 1028px) { .featured-event h2 { font-size: 1.5em; } }
+
+.event-row { margin-bottom: 1em; width: 100%; }
+
+article.featured-event .dates { z-index: 4; position: absolute; left: 0; top: 0;  width: 50px; min-height: 80px; display: -webkit-box; display: flex; flex-wrap: wrap; align-content: center; flex-direction: column !important; -webkit-box-pack: center; justify-content: center; }
+
+@media (min-width: 768px) { article.featured-event .dates { width: 50px; min-height: 80px; padding: .5rem .25rem; height: auto; } }
+
+article.featured-event .dates div { position: relative; width: 100%; min-height: 1px; max-width: 100%; text-align: center; }
+
+@media (min-width: 768px) { article.featured-event .dates div { -webkit-box-flex: 0; flex: 0 0 100%; } }
+
+article.featured-event .dates div span { display: block; text-transform: uppercase; font-size: 15px; }
+
+article.featured-event .dates div span.day { font-weight: 700; }
+
+article.featured-event .dates .hyphen-divider { font-size: .75rem; line-height: 1; margin-top: -.25rem; }
+
+article.featured-event .dates div:only-of-type span.day { font-size: 24px; }
+
+article.featured-event .dates { color: #ffffff; background-color: #b7a366; }
+
+/************************************************************************** Filtering */
+/* @group Select Menus */
+#event-control-bar .ui-selectmenu-button { float: left; margin-right: 1em; }
+
+/************************************************************************** Seach field */
+#campus-selector, #category-selector, #event_categories div { float: left; }
+
+/************************************************************************** Font & Sizing */
+a { text-decoration: none; }
+
+.event h3 { margin-bottom: .25em; }
+
+#content #event-nav li { font-size: 1.25em; }
+
+.list-month-title { font-size: 1.375em; }
+
+.list-month-search h4 { margin-bottom: 1em; text-align: center; }
+
+.calendar th { font-size: 1em; }
+
+.calendar td { font-size: .875em; }
+
+.calendar td ul li { font-size: .75em; }
+
+.calendar-month { font-size: 1.375em; text-transform: none; }
+
+p.list-time-day { font-size: 1.5em; }
+
+#content .featured-description p { font-size: .875em; margin: 0 !important; }
+
+.featured-event .meta { font-size: 1em; line-height: 1.4em; }
+
+.featured-start { font-size: .875em; font-weight: 400; margin-bottom: 5px; }
+
+/************************************************************************** Fonts and Colors */
+#event-control-bar h3, #event-control-bar .event-list-title, .calendar-month, .list-month-title, .calendar td > a, .featured-start { color: #585858; }
+
+.calendar th { background-color: #585858; }
+
+#events .meta, .featured-event .meta { color: #585858; font-weight: 400; }
+
+#event-control-bar h3 span { color: #b7a366; }
+
+.calendar td > a:hover { background-color: #b7a366; }
+
+#content #event-nav li a:hover, #content #event-nav li.active a { color: #585858; }
+
+p.list-time-day { color: #585858; }
+
+p.list-time-day, p.list-time-month { border-color: #585858; }
+
+p.list-time-month { background-color: #585858; }
+
+#event-control-bar { background: #ffffff; }
+
+.calendar th, .calendar td > a:hover, .list-time-month, .featured-description:hover p { color: #ffffff; }
+
+#content #event-nav { background-color: #ebebed; }
+
+.calendar td { border-color: #585858; }
+
+.featured-description:hover { background-color: #b7a366; /* for older browsers */ background-color: rgba(183, 163, 102, 0.8); }
+
+@media (max-width: 64em) { #content #event-nav ul { float: none; }
+  #content #event-nav li { height: auto; line-height: 1.3em; text-align: center; width: 45%; padding: 2.5%; padding-top: 3%; }
+  #content #event-nav li.featured.active, #content #event-nav li.active { background: 0; }
+  #content #event-nav li a { display: inline-block; }
+  .list-controls { width: 75%; }
+  #cal-responsive { display: block; }
+  #cal-wrap { display: none; }
+  .featured-event { width: 40%; margin: 0 5% 2% 5%; }
+  .featured-event.end { margin: 0 5% 2% 5%; }
+  .featured-description { display: none; }
+  #event-control-bar { height: auto; text-align: center; }
+  .content.view-calendar #event-control-bar { display: none; }
+  #event-control-bar .event-right { float: none; width: 100%; padding-bottom: 10px; margin-bottom: 40px; }
+  #event-control-bar .ui-selectmenu-button { float: none; margin: auto; }
+  #campus-selector, #category-selector { float: none; margin: 0 auto .5rem; display: block; }
+  select.sorter { width: 80%; margin: 0 auto 1em auto; }
+  #content #event-nav li:last-child { display: none; }
+  .floatleft { float: none; margin-bottom: 10px; } }
+
+  @media (max-width: 32em) {
+    .featured-event { width: 100%; margin: 0 0 2% 0; }
+
+    .featured-event.end { width: 100%; margin: 0; }
+  }

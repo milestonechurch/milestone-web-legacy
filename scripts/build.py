@@ -1,0 +1,729 @@
+#!/usr/bin/env python3
+"""Build the static site/ from the archived milestonechurch.com HTML.
+
+One command regenerates everything in site/ plus the report files:
+    python3 scripts/build.py [--strip-analytics]
+
+--strip-analytics  remove Google Tag Manager, gtag/Google Analytics and the Facebook pixel
+                   (scripts and their <noscript> beacons). Use for previews; build WITHOUT it
+                   before going live so the church's analytics keep working.
+
+Inputs (read-only, under the parent directory, override with MILESTONE_SRC):
+    sitemap.json, archive/html/*.html, from-milestone-dev/inv/temp-home.html,
+    asset-cache/files/ (filled by scripts/fetch_assets.py),
+    asset-cache/christmas/ (filled by scripts/fetch_christmas.py)
+Outputs (in the repo): site/, vercel.json, MISSING.md, FORMS.md, BROKEN-LINKS.md, ASSETS-MISSING.md
+"""
+import argparse
+import datetime
+import html as htmlmod
+import json
+import os
+import re
+import shutil
+import sys
+from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C  # noqa: E402
+
+CONTACT_NOTE = ('<p class="form-unavailable">This form is temporarily unavailable. Please email '
+                '<a href="mailto:info@milestonechurch.com">info@milestonechurch.com</a>.</p>')
+F1_LOGIN_URL = "https://mcdfwtx.infellowship.com/UserLogin"
+CHRISTMAS_SUB = "https://christmas.milestonechurch.com/"
+TEMP_HOME = os.path.join(C.SRC, "from-milestone-dev", "inv", "temp-home.html")
+XMAS_CACHE = os.path.join(C.CACHE, "christmas")
+
+# ---------------------------------------------------------------- Wayback artifacts
+WB_PREFIX_RE = re.compile(r"(?:https?:)?//web\.archive\.org/web/\d+[a-z_]*/", re.I)
+WB_TOOLBAR_RE = re.compile(r"<!--\s*BEGIN WAYBACK TOOLBAR INSERT\s*-->.*?<!--\s*END WAYBACK TOOLBAR INSERT\s*-->", re.S | re.I)
+WB_COMMENT_RE = re.compile(r"<!--\s*(?:FILE ARCHIVED ON|playback timings).*?-->", re.S | re.I)
+WB_SCRIPT_RE = re.compile(
+    r"<script\b[^>]*>(?:(?!</script>).)*?(?:wombat|__wm\.|archive\.org/_static|web-static\.archive\.org)(?:(?!</script>).)*?</script>|"
+    r"<script\b[^>]*src=[\"'][^\"']*(?:archive\.org|wombat)[^\"']*[\"'][^>]*>\s*</script>|"
+    r"<link\b[^>]*href=[\"'][^\"']*(?:web-static\.archive\.org|archive\.org/_static)[^\"']*[\"'][^>]*>",
+    re.S | re.I)
+
+
+def strip_wayback(h):
+    h = WB_TOOLBAR_RE.sub("", h)
+    h = WB_COMMENT_RE.sub("", h)
+    h = WB_SCRIPT_RE.sub("", h)
+    h = WB_PREFIX_RE.sub("", h)
+    return h
+
+
+# ---------------------------------------------------------------- analytics
+SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
+NOSCRIPT_RE = re.compile(r"<noscript\b[^>]*>(.*?)</noscript>", re.S | re.I)
+ANALYTICS_SRC = re.compile(r"googletagmanager\.com|google-analytics\.com|connect\.facebook\.net|"
+                           r"facebook\.com/tr|static\.hotjar\.com|clarity\.ms", re.I)
+ANALYTICS_INLINE = re.compile(r"GoogleAnalyticsObject|googletagmanager\.com/gtm\.js|gtag\(\s*['\"]config['\"]|"
+                              r"gtag\(\s*['\"]js['\"]|fbq\(\s*['\"]init['\"]|connect\.facebook\.net|_gaq\.push", re.I)
+
+
+def strip_analytics(h, removed):
+    def s(m):
+        attrs, body = m.group(1), m.group(2)
+        if "ld+json" in attrs.lower():
+            return m.group(0)
+        if ANALYTICS_SRC.search(attrs) or ANALYTICS_INLINE.search(body):
+            removed.append(len(m.group(0)))
+            return ""
+        return m.group(0)
+
+    def n(m):
+        if ANALYTICS_SRC.search(m.group(1)):
+            removed.append(len(m.group(0)))
+            return ""
+        return m.group(0)
+    h = SCRIPT_RE.sub(s, h)
+    h = NOSCRIPT_RE.sub(n, h)
+    return h
+
+
+# ---------------------------------------------------------------- URL rewriting
+ATTR_RE = re.compile(r"""(\s(?:href|src|action|srcset|poster|data-[\w-]+|style)\s*=\s*)("[^"]*"|'[^']*'|[^\s>"']+)""", re.I)
+ABS_SELF_RE = re.compile(r"(?:https?:)?//(?:www\.)?milestonechurch\.com(?![\w.-])", re.I)
+PROTO_REL_RE = re.compile(r"(^|[\s,(\"'])//(?=[A-Za-z0-9])")
+STYLE_BLOCK_RE = re.compile(r"(<style\b[^>]*>)(.*?)(</style>)", re.S | re.I)
+
+
+def fix_url_text(v):
+    def abs_self(m):
+        rest = v[m.end():m.end() + 1]
+        return "" if rest in ("/",) else "/"
+    v = ABS_SELF_RE.sub(abs_self, v)
+    v = PROTO_REL_RE.sub(lambda m: m.group(1) + "https://", v)
+    return v
+
+
+def rewrite_urls(h):
+    def attr(m):
+        val = m.group(2)
+        q = val[0] if val[0] in "\"'" else ""
+        inner = val[1:-1] if q else val
+        new = fix_url_text(inner)
+        return m.group(1) + q + new + q
+    h = ATTR_RE.sub(attr, h)
+    h = STYLE_BLOCK_RE.sub(lambda m: m.group(1) + re.sub(
+        r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)",
+        lambda u: "url(" + u.group(1) + fix_url_text(u.group(2)) + u.group(1) + ")", m.group(2)) + m.group(3), h)
+    return h
+
+
+# ---------------------------------------------------------------- forms
+FORM_RE = re.compile(r"<form\b([^>]*)>(.*?)</form\s*>", re.S | re.I)
+ATTRV = lambda name: re.compile(r"""\b%s\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""" % name, re.I)  # noqa: E731
+ACTION_RE, ID_RE, METHOD_RE, CLASS_RE = ATTRV("action"), ATTRV("id"), ATTRV("method"), ATTRV("class")
+EXTERNAL_FORM_HOSTS = re.compile(r"pushpay|infellowship|docs\.google\.com|forms\.gle|list-manage\.com|mailchimp|"
+                                 r"paypal|givelify|subsplash|planningcenter|churchcenter", re.I)
+CMS_FORM_HOSTS = re.compile(r"monkcms\.com|ekklesia360\.com|monkplatform\.com", re.I)
+
+SEARCH_JS = """<script>
+/* Static site: site search goes to Google, restricted to milestonechurch.com. */
+function msSiteSearch(f){var i=f&&f.querySelector('input[name=q]');var t=i?i.value.replace(/^\\s+|\\s+$/g,''):'';
+if(i&&t===(i.getAttribute('rel')||'')){t='';}
+if(t){window.location.href='https://www.google.com/search?q='+encodeURIComponent('site:milestonechurch.com '+t).replace(/%20/g,'+');}
+return false;}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('#search_go');if(!a)return;
+var f=document.getElementById('searchForm');var i=f&&f.querySelector('input[name=q]');if(i&&i.value.replace(/\\s+/g,'')){e.preventDefault();e.stopImmediatePropagation();msSiteSearch(f);}},true);
+</script>
+"""
+
+
+def first(rx, s):
+    m = rx.search(s)
+    if not m:
+        return None
+    return next(g for g in m.groups() if g is not None)
+
+
+def process_forms(h, path, log):
+    used_search = [False]
+
+    def f(m):
+        attrs, inner = m.group(1), m.group(2)
+        action = first(ACTION_RE, attrs)
+        fid = first(ID_RE, attrs)
+        method = (first(METHOD_RE, attrs) or "get").lower()
+        label = fid or (action or "(no action)")
+        act = (action or "").strip()
+        sp = C.same_origin_path(act) if act else None
+        # 1. site search (header search box, and the 2016-era /search/ box)
+        if act and sp and sp[0] in ("/search-results/", "/search/", "/search-results", "/search"):
+            new_attrs = ACTION_RE.sub('action="https://www.google.com/search"', attrs, count=1)
+            new_attrs = METHOD_RE.sub('method="get"', new_attrs, count=1)
+            new_attrs = new_attrs.rstrip() + ' onsubmit="return msSiteSearch(this)"'
+            new_inner = re.sub(r"""name=(["'])keywords\1""", 'name="q"', inner)
+            new_inner = re.sub(r"""<input type="hidden" name="show_results" value="[^"]*"\s*/?>""",
+                               '<input type="hidden" name="as_sitesearch" value="milestonechurch.com" />', new_inner)
+            if "as_sitesearch" not in new_inner:
+                new_inner += '<input type="hidden" name="as_sitesearch" value="milestonechurch.com" />'
+            used_search[0] = True
+            log.append((path, label, act, "site search -> Google (site:milestonechurch.com)"))
+            return "<form" + new_attrs + ">" + new_inner + "</form>"
+        # 2. Fellowship One login (posted to the CMS's F1 proxy): link to Fellowship One's own login
+        if fid == "f1-login-form" or "/_lib/vendor/f1/" in act:
+            log.append((path, label, act, f"replaced with link to {F1_LOGIN_URL}"))
+            return (f'<p class="f1-login-link"><a class="submit" href="{F1_LOGIN_URL}" target="_blank" '
+                    f'rel="noopener">Log In</a></p>')
+        # 3. forms that already post to an outside service stay
+        if act and not sp and re.match(r"^https?://", act, re.I) and not CMS_FORM_HOSTS.search(act):
+            log.append((path, label, act, "kept (posts to outside service)"))
+            return m.group(0)
+        # 4. JS-only filter widgets without an action (no submission to the CMS) stay
+        if not act and fid in ("stories-filter", "module-search"):
+            log.append((path, label, "(none)", "kept (client-side filter widget; its CMS-driven results may not load)"))
+            return m.group(0)
+        # 5. anything posting to the old CMS (Monk/Ekklesia) or relative: replace with note
+        log.append((path, label, act or "(none)", "replaced with 'temporarily unavailable' note"))
+        return CONTACT_NOTE
+    h = FORM_RE.sub(f, h)
+    if used_search[0]:
+        i = h.lower().rfind("</body>")
+        h = h[:i] + SEARCH_JS + h[i:] if i >= 0 else h + SEARCH_JS
+    return h
+
+
+# ---------------------------------------------------------------- head helpers
+def canonical_url(path):
+    return C.ORIGIN + path
+
+
+def add_canonical(h, path):
+    if re.search(r"""<link[^>]+rel\s*=\s*["']?canonical""", h, re.I):
+        return h
+    tag = f'<link rel="canonical" href="{canonical_url(path)}" />'
+    m = re.search(r"</title>", h, re.I)
+    if m:
+        return h[:m.end()] + "\n" + tag + h[m.end():]
+    m = re.search(r"</head>", h, re.I)
+    return h[:m.start()] + tag + "\n" + h[m.start():]
+
+
+def is_noindex(h):
+    for m in re.finditer(r"<meta\b[^>]*>", h, re.I):
+        t = m.group(0)
+        if re.search(r"""name\s*=\s*["']robots["']""", t, re.I) and "noindex" in t.lower():
+            return True
+    return False
+
+
+CHRISTMAS_BANNER = (
+    '<div id="christmas-banner" style="position:relative;z-index:100000;background:#0a1118;color:#f2f5f7;'
+    "text-align:center;padding:9px 12px;font:14px/1.4 'proxima-nova','Helvetica Neue',Helvetica,Arial,sans-serif;"
+    'letter-spacing:.02em;">'
+    '<a href="/christmas/" style="color:#ffffff;font-weight:600;text-decoration:underline;">'
+    "Christmas at Milestone &mdash; service times &amp; info</a>"
+    '<span style="opacity:.5;margin:0 10px;">|</span>'
+    f'<a href="{CHRISTMAS_SUB}" style="color:#c9d2da;text-decoration:underline;">christmas.milestonechurch.com</a>'
+    "</div>\n")
+
+
+def insert_after_body(h, snippet):
+    m = re.search(r"<body\b[^>]*>", h, re.I)
+    return h[:m.end()] + "\n" + snippet + h[m.end():]
+
+
+def decode(raw):
+    if raw[:2] == b"\x1f\x8b":  # two captures were stored gzip-encoded
+        import gzip
+        raw = gzip.decompress(raw)
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
+REFETCH_DIR = os.path.join(C.CACHE, "html-refetch")
+
+
+def refetch_file(rec):
+    return os.path.join(REFETCH_DIR, os.path.basename(rec["html_file"]))
+
+
+def is_corrupt(raw):
+    """A few archived files are gzip bodies that were saved after a lossy UTF-8 decode."""
+    return raw[:2] == b"\x1f\xef" or (b"\x00" in raw[:2000] and b"<html" not in raw[:5000].lower())
+
+
+def read_page(rec):
+    """Raw archived HTML; corrupt files are replaced by scripts/fetch_assets.py --pages re-fetches."""
+    with open(os.path.join(C.SRC, rec["html_file"]), "rb") as f:
+        raw = f.read()
+    if is_corrupt(raw):
+        alt = refetch_file(rec)
+        if not os.path.exists(alt):
+            return None
+        with open(alt, "rb") as f:
+            raw = f.read()
+    return decode(raw)
+
+
+def out_file(path):
+    return os.path.join(C.SITE, "index.html") if path == "/" else os.path.join(C.SITE, path.strip("/"), "index.html")
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
+# ---------------------------------------------------------------- redirects for missing pages
+def redirect_target(path, live):
+    segs = [s for s in path.strip("/").split("/") if s]
+    for i in range(len(segs) - 1, 0, -1):
+        cand = "/" + "/".join(segs[:i]) + "/"
+        if cand in live:
+            return cand, f"nearest recovered ancestor ({cand})"
+    first_seg = segs[0] if segs else ""
+    rules = [
+        (first_seg in ("sermon", "sermons"), "/messages/", "/sermon/* -> /messages/"),
+        (first_seg in ("event", "events"), "/events/", "/event(s)/* -> /events/"),
+        (first_seg.startswith("staff"), "/about/our-staff/", "staff -> /about/our-staff/"),
+    ]
+    for cond, tgt, why in rules:
+        if cond and tgt in live:
+            return tgt, why
+    return "/", "no recovered ancestor or section -> /"
+
+
+# ---------------------------------------------------------------- christmas page
+def build_christmas():
+    h = open(TEMP_HOME, encoding="utf-8").read()
+    # images/fonts/favicon live under /_christmas/ on this site
+    h = re.sub(r"""(?<=["'(])/(img|fonts)/""", r"/_christmas/\1/", h)
+    h = h.replace('href="/favicon.ico"', 'href="/_christmas/favicon.ico"')
+    h = h.replace("https://milestone-onepage.vercel.app/img/", C.ORIGIN + "/_christmas/img/")
+    # in-page links that would break or bounce on this host
+    h = h.replace('href="/give"', 'href="/give/"')
+    # the temp site's own /api/latest endpoint does not exist here; the message on the page stays
+    h = h.replace("fetch('/api/latest')", "Promise.reject(new Error('no /api/latest on the static site'))")
+    h = re.sub(r"<title>.*?</title>", "<title>Christmas at Milestone Church</title>", h, count=1, flags=re.S)
+    h = add_canonical(h, "/christmas/")
+    write(os.path.join(C.SITE, "christmas", "index.html"), h)
+    # assets
+    n = 0
+    if os.path.isdir(XMAS_CACHE):
+        for root, _, files in os.walk(XMAS_CACHE):
+            for fn in files:
+                if fn.endswith(".part"):
+                    continue
+                src = os.path.join(root, fn)
+                rel = os.path.relpath(src, XMAS_CACHE)
+                dst = os.path.join(C.SITE, "_christmas", rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
+                n += 1
+    lastmod = datetime.date.fromtimestamp(os.path.getmtime(TEMP_HOME)).isoformat()
+    return n, lastmod
+
+
+# ---------------------------------------------------------------- 404
+def build_404(home_html, live):
+    h = home_html
+    h = re.sub(r"<title>.*?</title>", "<title>Page not found | Milestone Church</title>", h, count=1, flags=re.S)
+    h = re.sub(r"""<link rel="canonical"[^>]*>\n?""", "", h)
+    h = re.sub(r"""<meta (?:name|property)="(?:description|keywords|og:[\w:]+|twitter:[\w:]+)"[^>]*>\s*""", "", h)
+    h = re.sub(r"(<title>)", '<meta name="robots" content="noindex" />\n\\1', h, count=1)
+    h = h.replace(CHRISTMAS_BANNER, "")
+    h = re.sub(r'<body class="[^"]*"[^>]*>', '<body class="page-not-found">', h, count=1)
+    start = h.find('<div id="billboard-wrap">')
+    end = h.find('<footer id="footer">')
+    links = [("/", "Home"), ("/messages/", "Messages"), ("/events/", "Events"), ("/visit-milestone/", "Plan Your Visit")]
+    lis = "".join(f'<li><a href="{p}">{t}</a></li>' for p, t in links if p == "/" or p in live)
+    main = ('<div id="content">\n<div class="container">\n<div id="text">\n<h1>Page not found</h1>\n'
+            "<p>Sorry, we couldn&rsquo;t find that page.</p>\n"
+            f"<ul>{lis}</ul>\n</div>\n</div>\n</div>\n")
+    if start < 0 or end < 0:
+        raise SystemExit("404: homepage shell markers not found")
+    h = h[:start] + main + h[end:]
+    write(os.path.join(C.SITE, "404.html"), h)
+
+
+# ---------------------------------------------------------------- assets
+def copy_assets():
+    state = C.load_state()
+    present = set()
+    if os.path.isdir(C.CACHE_FILES):
+        for root, _, files in os.walk(C.CACHE_FILES):
+            for fn in files:
+                if fn.endswith((".part", ".tmp")):
+                    continue
+                src = os.path.join(root, fn)
+                rel = "/" + os.path.relpath(src, C.CACHE_FILES).replace(os.sep, "/")
+                if state.get(rel, {}).get("status") not in (None, "ok"):
+                    continue
+                dst = os.path.join(C.SITE, rel.lstrip("/"))
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
+                present.add(rel)
+    return state, present
+
+
+def asset_refs_in_built(site_html):
+    """path -> set(pages) for same-origin asset refs in built HTML."""
+    from bs4 import BeautifulSoup
+    out = defaultdict(set)
+    for page, h in site_html.items():
+        soup = BeautifulSoup(h, "lxml")
+        for p in C.asset_paths_in_html(soup):
+            out[p].add(page)
+    return out
+
+
+def wayback_refs_in_built(site_html):
+    """path -> set(pages) for Wayback fallback asset URLs in built HTML."""
+    out = defaultdict(set)
+    rx = re.compile(r"https://web\.archive\.org/web/\d+id_/https://milestonechurch\.com(/[^\"'\s?#),]*)")
+    for page, h in site_html.items():
+        for m in rx.finditer(h):
+            out[m.group(1)].add(page)
+    return out
+
+
+def write_assets_missing(state, present, refs, fallback, built):
+    rows = []
+    for p, pgs in wayback_refs_in_built(built).items():
+        refs.setdefault(p, set()).update(pgs)
+    allpaths = set(refs) | {p for p, s in state.items() if s.get("status") != "ok"} | set(fallback)
+    for p in sorted(allpaths):
+        if p in present or p.startswith("/_christmas/"):
+            continue
+        st = state.get(p)
+        pages = sorted(refs.get(p, set())) or (st or {}).get("pages", [])
+        if st is None:
+            reason = "not fetched yet (run scripts/fetch_assets.py)"
+        elif st.get("status") == "pending":
+            reason = f"pending (fetch not finished; {st.get('attempts', 0)} attempts so far)"
+        else:
+            reason = f"failed after {st.get('attempts', 0)} attempts: {st.get('reason', '')}"
+        via = ""
+        if st and st.get("css_parents"):
+            via = " (referenced from " + ", ".join(st["css_parents"]) + ")"
+        served = (f"currently served from the Wayback fallback URL {fallback[p]}" if p in fallback
+                  else "not referenced by any built page or site/ CSS")
+        rows.append((p, reason + via, served, pages))
+    n_fb = sum(1 for r in rows if r[0] in fallback)
+    lines = ["# Missing assets", "",
+             "Same-origin assets referenced by the built pages (or by fetched CSS) that are not in site/.",
+             "Every reference to them is rewritten by build.py to the Wayback raw URL",
+             "`https://web.archive.org/web/<ts>id_/https://milestonechurch.com<path>` (ts = the asset's last capture",
+             "from assets.txt, else the referencing page's capture, else the CSS file's). Once the file is fetched",
+             "into the asset cache (`scripts/fetch_assets.py --retry-failed`), re-run `scripts/build.py` and the",
+             "reference switches back to the local root-relative path.", "",
+             f"{len(rows)} missing; {n_fb} served from the Wayback fallback.", "",
+             "| asset | reason | served from | pages |", "|---|---|---|---|"]
+    for p, reason, served, pages in rows:
+        shown = " ".join(pages[:5]) + (f" (+{len(pages) - 5} more)" if len(pages) > 5 else "")
+        lines.append(f"| {p} | {reason} | {served} | {shown} |")
+    with open(os.path.join(C.REPO, "ASSETS-MISSING.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return [r[0] for r in rows]
+
+
+# ---------------------------------------------------------------- Wayback fallback for missing assets
+ASSETS_TXT = os.path.join(C.SRC, "assets.txt")
+FALLBACK_ATTR_RE = re.compile(
+    r"""(\s(?:href|src|srcset|poster|content|data-[\w-]+|style)\s*=\s*)("[^"]*"|'[^']*')""", re.I)
+CSS_URL_SUB_RE = re.compile(r"""url\(\s*(['"]?)([^'")]+?)\1\s*\)""", re.I)
+CSS_IMPORT_SUB_RE = re.compile(r"""(@import\s+)(['"])([^'"]+)\2""", re.I)
+
+
+def load_asset_ts():
+    """path -> last capture timestamp (assets.txt: path, first, last, mime)."""
+    out = {}
+    try:
+        for line in open(ASSETS_TXT, encoding="utf-8"):
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 3 and parts[0].startswith("/") and re.fullmatch(r"\d{14}", parts[2]):
+                out[parts[0]] = parts[2]
+    except OSError:
+        pass
+    return out
+
+
+class Fallback:
+    """Rewrites same-origin asset refs whose file is not in site/ to the Wayback raw (id_) URL."""
+
+    def __init__(self, present, asset_ts):
+        self.present = present
+        self.asset_ts = asset_ts
+        self.used = {}  # path -> fallback URL (first one generated)
+
+    def missing(self, path):
+        from urllib.parse import unquote
+        if path.startswith("/_christmas/") or not C.is_asset_path(path):
+            return False
+        return path not in self.present and unquote(path) not in self.present
+
+    def url_for(self, path, rest, ts_default):
+        ts = self.asset_ts.get(path) or ts_default or "2026"
+        u = f"https://web.archive.org/web/{ts}id_/{C.ORIGIN}{path}{rest}"
+        self.used.setdefault(path, u)
+        return u
+
+    def one(self, u, ts_default, base=None):
+        """Return the replacement for a single URL (or u unchanged)."""
+        raw = u.strip()
+        if not raw or raw.startswith(("data:", "#")):
+            return u
+        if base is not None and not re.match(r"^(?:[a-z][\w+.-]*:)?//", raw, re.I) and not raw.startswith("/"):
+            from urllib.parse import urljoin
+            full = urljoin(C.ORIGIN + base, raw)
+        else:
+            full = raw
+        sp = C.same_origin_path(full)
+        if not sp or not self.missing(sp[0]):
+            return u
+        s = full
+        m0 = C.SAME_ORIGIN_RE.match(s)
+        if m0:
+            s = s[m0.end():]
+        m = re.search(r"[?#]", s)
+        return self.url_for(sp[0], s[m.start():] if m else "", ts_default)
+
+    def css(self, text, ts_default, base=None):
+        text = CSS_URL_SUB_RE.sub(lambda m: "url(" + m.group(1) + self.one(m.group(2), ts_default, base)
+                                  + m.group(1) + ")", text)
+        return CSS_IMPORT_SUB_RE.sub(lambda m: m.group(1) + m.group(2) + self.one(m.group(3), ts_default, base)
+                                     + m.group(2), text)
+
+    def html(self, h, ts_default):
+        def attr(m):
+            name = m.group(1).strip().split("=")[0].strip().lower()
+            val = m.group(2)
+            q, inner = val[0], val[1:-1]
+            if name == "style":
+                new = self.css(inner, ts_default)
+            elif name in ("srcset", "data-srcset"):
+                new = ", ".join(" ".join([self.one(p.strip().split()[0], ts_default)] + p.strip().split()[1:])
+                                if p.strip() else p for p in inner.split(","))
+                if new.replace(" ", "") == inner.replace(" ", ""):
+                    new = inner
+            else:
+                new = self.one(inner, ts_default)
+            return m.group(1) + q + new + q
+        h = FALLBACK_ATTR_RE.sub(attr, h)
+        return STYLE_BLOCK_RE.sub(lambda m: m.group(1) + self.css(m.group(2), ts_default) + m.group(3), h)
+
+
+def fallback_css_files(fb, state):
+    """Rewrite url()/@import in the self-hosted CSS copied into site/."""
+    n = 0
+    for root, _, files in os.walk(C.SITE):
+        if os.path.relpath(root, C.SITE).startswith("_christmas"):
+            continue
+        for fn in files:
+            if not fn.endswith(".css"):
+                continue
+            fp = os.path.join(root, fn)
+            rel = "/" + os.path.relpath(fp, C.SITE).replace(os.sep, "/")
+            st = state.get(rel, {})
+            ts = fb.asset_ts.get(rel) or st.get("ts") or st.get("cdx_last") or "2026"
+            raw = open(fp, "rb").read()
+            txt = raw.decode("utf-8", errors="surrogateescape")
+            new = fb.css(txt, ts, base=rel)
+            if new != txt:
+                with open(fp, "wb") as f:
+                    f.write(new.encode("utf-8", errors="surrogateescape"))
+                n += 1
+    return n
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--strip-analytics", action="store_true",
+                    help="remove GTM / Google Analytics / Facebook pixel (preview builds)")
+    args = ap.parse_args()
+
+    recs = C.ok_records()
+    live = {r["path"] for r in recs}
+    none = C.none_records()
+
+    if os.path.isdir(C.SITE):
+        shutil.rmtree(C.SITE)
+    os.makedirs(C.SITE)
+
+    # assets first, so pages know which files are local and which need the Wayback fallback
+    state, present = copy_assets()
+    fb = Fallback(present, load_asset_ts())
+    n_css_fb = fallback_css_files(fb, state)
+
+    form_log, analytics_removed = [], []
+    built, noindex, lastmod = {}, set(), {}
+    unusable = []
+    home_html = None
+    for rec in sorted(recs, key=lambda r: r["path"]):
+        p = rec["path"]
+        h = read_page(rec)
+        if h is None:
+            print(f"WARNING: {p}: archived HTML is corrupt (gzip body saved after a lossy UTF-8 decode) and "
+                  f"not re-fetched; page skipped and redirected like a missing page")
+            unusable.append(rec)
+            continue
+        h = strip_wayback(h)
+        if args.strip_analytics:
+            h = strip_analytics(h, analytics_removed)
+        h = rewrite_urls(h)
+        h = process_forms(h, p, form_log)
+        h = add_canonical(h, p)
+        h = fb.html(h, rec.get("capture_used"))
+        if p == "/":
+            home_html = h
+            h = insert_after_body(h, CHRISTMAS_BANNER)
+        if is_noindex(h):
+            noindex.add(p)
+        write(out_file(p), h)
+        built[p] = h
+        lastmod[p] = f"{rec['capture_used'][:4]}-{rec['capture_used'][4:6]}-{rec['capture_used'][6:8]}"
+
+    live = set(built)  # only pages actually written count as live (redirect targets, sitemap)
+
+    # Christmas
+    n_xmas, xmas_lastmod = build_christmas()
+    live_all = live | {"/christmas/"}
+    lastmod["/christmas/"] = xmas_lastmod
+
+    # 404 from the homepage shell
+    build_404(home_html, live)
+
+    # redirects for missing pages
+    redirects = []
+    unusable_paths = {r["path"] for r in unusable}
+    for rec in sorted(none + unusable, key=lambda r: r["path"]):
+        src = rec["path"]
+        if src in live_all or (src in {r["path"] for r in recs} and src not in unusable_paths):
+            continue
+        tgt, why = redirect_target(src, live)
+        assert tgt in live, (src, tgt)
+        srcs = list(rec.get("sources") or [])
+        if src in unusable_paths:
+            srcs.append(f"capture {rec.get('capture_used')} unusable (corrupt gzip, no other copy)")
+        redirects.append((src, tgt, why, srcs))
+    lines = []
+    for src, tgt, _, _ in redirects:
+        bare = src.rstrip("/")
+        if bare and bare != src:
+            lines.append(f"{bare} {tgt} 301")
+        lines.append(f"{src} {tgt} 301")
+    assert len(lines) < 2000
+    with open(os.path.join(C.SITE, "_redirects"), "w") as f:
+        f.write("# Missing pages from the old milestonechurch.com -> nearest live page (see MISSING.md)\n")
+        f.write("\n".join(lines) + "\n")
+    vercel = {"outputDirectory": "site", "trailingSlash": True,
+              "redirects": [{"source": l.split()[0], "destination": l.split()[1], "statusCode": 301} for l in lines]}
+    with open(os.path.join(C.REPO, "vercel.json"), "w") as f:
+        json.dump(vercel, f, indent=2)
+        f.write("\n")
+    md = ["# Missing pages", "",
+          "Paths from the inventory (sitemap.json status \"none\") with no Wayback capture, plus status \"ok\"",
+          "paths whose only saved capture is unusable (gzip body stored after a lossy UTF-8 decode; the",
+          "cdx-cache copy is identical, so it cannot be recovered offline). Each gets a 301",
+          "(with and without the trailing slash) in site/_redirects and vercel.json.", "",
+          f"{len(redirects)} paths.", "", "| path | sources | redirects to | rule used |", "|---|---|---|---|"]
+    md += [f"| {s} | {', '.join(src)} | {t} | {w} |" for s, t, w, src in redirects]
+    with open(os.path.join(C.REPO, "MISSING.md"), "w") as f:
+        f.write("\n".join(md) + "\n")
+
+    # sitemap.xml / robots.txt
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    indexable = sorted((live - noindex) | {"/christmas/"})
+    for p in indexable:
+        sm.append(f"  <url><loc>{htmlmod.escape(C.ORIGIN + p)}</loc><lastmod>{lastmod[p]}</lastmod></url>")
+    sm.append("</urlset>")
+    with open(os.path.join(C.SITE, "sitemap.xml"), "w") as f:
+        f.write("\n".join(sm) + "\n")
+    with open(os.path.join(C.SITE, "robots.txt"), "w") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: https://milestonechurch.com/sitemap.xml\n")
+
+    # forms report
+    by_action = Counter((lab, act, what) for _, lab, act, what in form_log)
+    fm = ["# Forms", "",
+          "Every <form> on the recovered pages and what the static build did with it.",
+          "The old CMS (Ekklesia 360 / Monk) handled submissions server-side, which cannot work on a static host.", "",
+          "## Summary", "", "| form (id or action) | original action | what was done | pages |", "|---|---|---|---|"]
+    for (lab, act, what), n in sorted(by_action.items(), key=lambda x: -x[1]):
+        fm.append(f"| {lab} | {act} | {what} | {n} |")
+    fm += ["", "Notes:",
+           "- Header search (`#searchForm`, and the 2016-era `/search/` box): submits to "
+           "`https://www.google.com/search?q=site%3Amilestonechurch.com+<terms>` via a tiny inline script; "
+           "without JS it still goes to Google with `as_sitesearch=milestonechurch.com`. The text input's name "
+           "changed from `keywords` to `q`.",
+           f"- Fellowship One login (hidden modal; its footer link was already commented out on the old site): the form "
+           f"is replaced by a \"Log In\" link to {F1_LOGIN_URL} (the Forgot password / Sign Up links next to it already "
+           "point at mcdfwtx.infellowship.com).",
+           "- Monk CMS forms (`cms-production-backend.monkcms.com/.../Submit.php`): replaced by "
+           "\"This form is temporarily unavailable. Please email info@milestonechurch.com.\" Surrounding copy kept.",
+           "", "## Per page", "", "| page | form | original action | what was done |", "|---|---|---|---|"]
+    for page, lab, act, what in sorted(form_log):
+        if lab in ("searchForm", "f1-login-form"):
+            continue
+        fm.append(f"| {page} | {lab} | {act} | {what} |")
+    sitewide = sorted({p for p, lab, _, _ in form_log if lab == "searchForm"})
+    fm += ["", f"Site-wide header search (`searchForm`) and Fellowship One login (`f1-login-form`) appear on "
+           f"{len(sitewide)} pages: " + ", ".join(sitewide)]
+    with open(os.path.join(C.REPO, "FORMS.md"), "w") as f:
+        f.write("\n".join(fm) + "\n")
+
+    # assets (copied at the start; refs to missing ones already point at the Wayback fallback)
+    built["/404.html"] = open(os.path.join(C.SITE, "404.html"), encoding="utf-8").read()
+    refs = asset_refs_in_built(built)
+    missing_assets = write_assets_missing(state, present, refs, fb.used, built)
+
+    # broken internal links
+    redirect_srcs = {s for s, _, _, _ in redirects} | {s.rstrip("/") for s, _, _, _ in redirects}
+    counts = defaultdict(set)
+    href_re = re.compile(r"""<a\b[^>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I | re.S)
+    for page, h in built.items():
+        if page == "/404.html":
+            continue
+        for m in href_re.finditer(h):
+            v = htmlmod.unescape(m.group(1) if m.group(1) is not None else m.group(2)).strip()
+            sp = C.same_origin_path(v)
+            if not sp:
+                continue
+            path = sp[0]
+            if C.is_asset_path(path):
+                if path not in present:
+                    counts[path].add(page)
+                continue
+            norm = path if path.endswith("/") or "." in path.rsplit("/", 1)[-1] else path + "/"
+            if norm in live_all or norm in redirect_srcs or path in redirect_srcs:
+                continue
+            counts[norm].add(page)
+    bl = ["# Broken internal links", "",
+          "Internal links in the built pages whose target is neither a recovered page, /christmas/, a redirect, ",
+          "nor an asset present in site/. They will 404 (the 404 page links home). Sorted by number of linking pages.", "",
+          f"{len(counts)} distinct paths.", "", "| path | pages linking | example pages |", "|---|---|---|"]
+    for p, pg in sorted(counts.items(), key=lambda x: (-len(x[1]), x[0])):
+        bl.append(f"| {p} | {len(pg)} | {' '.join(sorted(pg)[:3])} |")
+    with open(os.path.join(C.REPO, "BROKEN-LINKS.md"), "w") as f:
+        f.write("\n".join(bl) + "\n")
+
+    # build info (lets check.py know how this was built)
+    with open(os.path.join(C.REPO, "scripts", ".last-build.json"), "w") as f:
+        json.dump({"strip_analytics": args.strip_analytics, "pages": len(built) - 1,
+                   "redirect_paths": len(redirects), "redirect_lines": len(lines),
+                   "sitemap_entries": len(indexable), "noindex": sorted(noindex),
+                   "unusable_redirected": sorted(r["path"] for r in unusable),
+                   "assets_local": len(present), "assets_wayback_fallback": len(fb.used),
+                   "css_files_with_fallback": n_css_fb}, f, indent=1)
+
+    print(f"pages built: {len(built) - 1} of {len(recs)} ok records (+ /christmas/, 404.html); noindex: {len(noindex)}")
+    print(f"redirects: {len(redirects)} missing paths -> {len(lines)} _redirects lines")
+    print(f"sitemap entries: {len(indexable)}")
+    print(f"forms handled: {len(form_log)} ({Counter(w.split(' ')[0] for *_, w in form_log)})")
+    print(f"analytics blocks removed: {len(analytics_removed)}" + ("" if args.strip_analytics else " (flag off)"))
+    print(f"assets present: {len(present)}, missing: {len(missing_assets)} "
+          f"({len(fb.used)} referenced -> Wayback fallback; {n_css_fb} CSS files rewritten); "
+          f"christmas assets: {n_xmas}")
+    print(f"unusable captures redirected: {', '.join(r['path'] for r in unusable) or 'none'}")
+    print(f"broken internal link targets: {len(counts)}")
+
+
+if __name__ == "__main__":
+    main()

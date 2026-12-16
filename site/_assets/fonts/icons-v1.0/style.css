@@ -1,0 +1,5324 @@
+@font-face {
+  font-family: 'icons';
+  src:
+    url('fonts/icons.ttf?h5a1ha') format('truetype'),
+    url('fonts/icons.woff?h5a1ha') format('woff'),
+    url('fonts/icons.svg?h5a1ha#icons') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icons' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-page-down2:before {
+  content: "\e91a";
+}
+.icon-email:before {
+  content: "\e919";
+}
+.icon-arrow-up3:before {
+  content: "\e3c1";
+}
+.icon-arrow-right3:before {
+  content: "\e3c3";
+}
+.icon-arrow-down3:before {
+  content: "\e3c5";
+}
+.icon-arrow-left3:before {
+  content: "\e3c7";
+}
+.icon-play2:before {
+  content: "\e918";
+}
+.icon-page-down:before {
+  content: "\e90a";
+}
+.icon-page-left:before {
+  content: "\e910";
+}
+.icon-page-right:before {
+  content: "\e911";
+}
+.icon-page-up:before {
+  content: "\e913";
+}
+.icon-instagram1:before {
+  content: "\e915";
+}
+.icon-plus2:before {
+  content: "\e909";
+}
+.icon-ws-static:before {
+  content: "\e912";
+}
+.icon-gt-static:before {
+  content: "\e908";
+}
+.icon-gtd1-static:before {
+  content: "\e90b";
+}
+.icon-gtdt-static:before {
+  content: "\e90c";
+}
+.icon-gtv3-static:before {
+  content: "\e90d";
+}
+.icon-search:before {
+  content: "\e90e";
+}
+.icon-sg-static:before {
+  content: "\e90f";
+}
+.icon-arrow-down:before {
+  content: "\e900";
+}
+.icon-arrow-left:before {
+  content: "\e901";
+}
+.icon-arrow-right:before {
+  content: "\e902";
+}
+.icon-arrow-up:before {
+  content: "\e903";
+}
+.icon-burger:before {
+  content: "\e905";
+}
+.icon-close:before {
+  content: "\e906";
+}
+.icon-msc:before {
+  content: "\e907";
+}
+.icon-headphones:before {
+  content: "\e040";
+}
+.icon-file:before {
+  content: "\e086";
+}
+.icon-envelop:before {
+  content: "\e0ec";
+}
+.icon-screen:before {
+  content: "\e120";
+}
+.icon-bubbles:before {
+  content: "\e151";
+}
+.icon-bubble:before {
+  content: "\e159";
+}
+.icon-bubbles2:before {
+  content: "\e161";
+}
+.icon-bubble2:before {
+  content: "\e164";
+}
+.icon-download:before {
+  content: "\e2b8";
+}
+.icon-checkmark:before {
+  content: "\e370";
+}
+.icon-minus:before {
+  content: "\e375";
+}
+.icon-plus:before {
+  content: "\e376";
+}
+.icon-arrow-up2:before {
+  content: "\e3c9";
+}
+.icon-arrow-right2:before {
+  content: "\e3cb";
+}
+.icon-arrow-down2:before {
+  content: "\e3cd";
+}
+.icon-arrow-left2:before {
+  content: "\e3cf";
+}
+.icon-menu:before {
+  content: "\e418";
+}
+.icon-menu-close:before {
+  content: "\e41a";
+}
+.icon-googleplus:before {
+  content: "\e493";
+}
+.icon-facebook:before {
+  content: "\e498";
+}
+.icon-twitter:before {
+  content: "\e49d";
+}
+.icon-feed:before {
+  content: "\e4a0";
+}
+.icon-youtube:before {
+  content: "\e4a4";
+}
+.icon-vimeo:before {
+  content: "\e4a5";
+}
+.icon-flickr:before {
+  content: "\e4aa";
+}
+.icon-flickr2:before {
+  content: "\e4ab";
+}
+.icon-blogger:before {
+  content: "\e4c0";
+}
+.icon-tumblr:before {
+  content: "\e4c2";
+}
+.icon-linkedin:before {
+  content: "\e4cf";
+}
+.icon-pinterest:before {
+  content: "\e4d7";
+}
+.icon-ekk-logo:before {
+  content: "\e904";
+}
+.icon-youtube2:before {
+  content: "\e917";
+}
+.icon-play:before {
+  content: "\e916";
+}
+.icon-sphere:before {
+  content: "\e914";
+}
+.icon-instagram:before {
+  content: "\ef4b";
+}
+.icon-home:before {
+  content: "\e91b";
+}
+.icon-home2:before {
+  content: "\e91c";
+}
+.icon-home3:before {
+  content: "\e91d";
+}
+.icon-home4:before {
+  content: "\e91e";
+}
+.icon-home5:before {
+  content: "\e91f";
+}
+.icon-home6:before {
+  content: "\e920";
+}
+.icon-home7:before {
+  content: "\e921";
+}
+.icon-home8:before {
+  content: "\e922";
+}
+.icon-home9:before {
+  content: "\e923";
+}
+.icon-office:before {
+  content: "\e924";
+}
+.icon-city:before {
+  content: "\e925";
+}
+.icon-newspaper:before {
+  content: "\e926";
+}
+.icon-magazine:before {
+  content: "\e927";
+}
+.icon-design:before {
+  content: "\e928";
+}
+.icon-pencil:before {
+  content: "\e929";
+}
+.icon-pencil2:before {
+  content: "\e92a";
+}
+.icon-pencil3:before {
+  content: "\e92b";
+}
+.icon-pencil4:before {
+  content: "\e92c";
+}
+.icon-pencil5:before {
+  content: "\e92d";
+}
+.icon-pencil6:before {
+  content: "\e92e";
+}
+.icon-pencil7:before {
+  content: "\e92f";
+}
+.icon-eraser:before {
+  content: "\e930";
+}
+.icon-eraser2:before {
+  content: "\e931";
+}
+.icon-eraser3:before {
+  content: "\e932";
+}
+.icon-quill:before {
+  content: "\e933";
+}
+.icon-quill2:before {
+  content: "\e934";
+}
+.icon-quill3:before {
+  content: "\e935";
+}
+.icon-quill4:before {
+  content: "\e936";
+}
+.icon-pen:before {
+  content: "\e937";
+}
+.icon-pen-plus:before {
+  content: "\e938";
+}
+.icon-pen-minus:before {
+  content: "\e939";
+}
+.icon-pen2:before {
+  content: "\e93a";
+}
+.icon-pen3:before {
+  content: "\e93b";
+}
+.icon-pen4:before {
+  content: "\e93c";
+}
+.icon-pen5:before {
+  content: "\e93d";
+}
+.icon-marker:before {
+  content: "\e93e";
+}
+.icon-marker2:before {
+  content: "\e93f";
+}
+.icon-blog:before {
+  content: "\e940";
+}
+.icon-blog2:before {
+  content: "\e941";
+}
+.icon-pen6:before {
+  content: "\e942";
+}
+.icon-brush:before {
+  content: "\e943";
+}
+.icon-spray:before {
+  content: "\e944";
+}
+.icon-palette:before {
+  content: "\e945";
+}
+.icon-palette2:before {
+  content: "\e946";
+}
+.icon-color-sampler:before {
+  content: "\e947";
+}
+.icon-toggle:before {
+  content: "\e948";
+}
+.icon-bucket:before {
+  content: "\e949";
+}
+.icon-bucket2:before {
+  content: "\e94a";
+}
+.icon-gradient:before {
+  content: "\e94b";
+}
+.icon-eyedropper:before {
+  content: "\e94c";
+}
+.icon-eyedropper2:before {
+  content: "\e94d";
+}
+.icon-eyedropper3:before {
+  content: "\e94e";
+}
+.icon-droplet:before {
+  content: "\e94f";
+}
+.icon-droplet2:before {
+  content: "\e950";
+}
+.icon-droplet-contrast:before {
+  content: "\e951";
+}
+.icon-color-clear:before {
+  content: "\e952";
+}
+.icon-paint-format:before {
+  content: "\e953";
+}
+.icon-stamp:before {
+  content: "\e954";
+}
+.icon-images:before {
+  content: "\e955";
+}
+.icon-image:before {
+  content: "\e956";
+}
+.icon-image2:before {
+  content: "\e957";
+}
+.icon-image-compare:before {
+  content: "\e958";
+}
+.icon-images2:before {
+  content: "\e959";
+}
+.icon-image3:before {
+  content: "\e95a";
+}
+.icon-images3:before {
+  content: "\e95b";
+}
+.icon-image4:before {
+  content: "\e95c";
+}
+.icon-image5:before {
+  content: "\e95d";
+}
+.icon-image6:before {
+  content: "\e95e";
+}
+.icon-camera:before {
+  content: "\e95f";
+}
+.icon-camera2:before {
+  content: "\e960";
+}
+.icon-camera3:before {
+  content: "\e961";
+}
+.icon-shutter:before {
+  content: "\e962";
+}
+.icon-headphones1:before {
+  content: "\e963";
+}
+.icon-headset:before {
+  content: "\e964";
+}
+.icon-music:before {
+  content: "\e965";
+}
+.icon-music2:before {
+  content: "\e966";
+}
+.icon-music3:before {
+  content: "\e967";
+}
+.icon-music4:before {
+  content: "\e968";
+}
+.icon-music5:before {
+  content: "\e969";
+}
+.icon-music6:before {
+  content: "\e96a";
+}
+.icon-album:before {
+  content: "\e96b";
+}
+.icon-cassette:before {
+  content: "\e96c";
+}
+.icon-tape:before {
+  content: "\e96d";
+}
+.icon-piano:before {
+  content: "\e96e";
+}
+.icon-guitar:before {
+  content: "\e96f";
+}
+.icon-trumpet:before {
+  content: "\e970";
+}
+.icon-speakers:before {
+  content: "\e971";
+}
+.icon-play1:before {
+  content: "\e972";
+}
+.icon-play21:before {
+  content: "\e973";
+}
+.icon-clapboard-play:before {
+  content: "\e974";
+}
+.icon-clapboard:before {
+  content: "\e975";
+}
+.icon-media:before {
+  content: "\e976";
+}
+.icon-presentation:before {
+  content: "\e977";
+}
+.icon-movie:before {
+  content: "\e978";
+}
+.icon-film:before {
+  content: "\e979";
+}
+.icon-film2:before {
+  content: "\e97a";
+}
+.icon-film3:before {
+  content: "\e97b";
+}
+.icon-film4:before {
+  content: "\e97c";
+}
+.icon-video-camera:before {
+  content: "\e97d";
+}
+.icon-video-camera2:before {
+  content: "\e97e";
+}
+.icon-video-camera-slash:before {
+  content: "\e97f";
+}
+.icon-video-camera3:before {
+  content: "\e980";
+}
+.icon-video-camera4:before {
+  content: "\e981";
+}
+.icon-video-camera-slash2:before {
+  content: "\e982";
+}
+.icon-video-camera5:before {
+  content: "\e983";
+}
+.icon-recording:before {
+  content: "\e984";
+}
+.icon-dice:before {
+  content: "\e985";
+}
+.icon-gamepad:before {
+  content: "\e986";
+}
+.icon-gamepad2:before {
+  content: "\e987";
+}
+.icon-gamepad3:before {
+  content: "\e988";
+}
+.icon-pacman:before {
+  content: "\e989";
+}
+.icon-spades:before {
+  content: "\e98a";
+}
+.icon-clubs:before {
+  content: "\e98b";
+}
+.icon-diamonds:before {
+  content: "\e98c";
+}
+.icon-chess-king:before {
+  content: "\e98d";
+}
+.icon-chess-queen:before {
+  content: "\e98e";
+}
+.icon-chess-rook:before {
+  content: "\e98f";
+}
+.icon-chess-bishop:before {
+  content: "\e990";
+}
+.icon-chess-knight:before {
+  content: "\e991";
+}
+.icon-chess-pawn:before {
+  content: "\e992";
+}
+.icon-chess:before {
+  content: "\e993";
+}
+.icon-bullhorn:before {
+  content: "\e994";
+}
+.icon-megaphone:before {
+  content: "\e995";
+}
+.icon-new:before {
+  content: "\e996";
+}
+.icon-connection:before {
+  content: "\e997";
+}
+.icon-connection2:before {
+  content: "\e998";
+}
+.icon-connection3:before {
+  content: "\e999";
+}
+.icon-connection4:before {
+  content: "\e99a";
+}
+.icon-podcast:before {
+  content: "\e99b";
+}
+.icon-station:before {
+  content: "\e99c";
+}
+.icon-station2:before {
+  content: "\e99d";
+}
+.icon-antenna:before {
+  content: "\e99e";
+}
+.icon-satellite-dish:before {
+  content: "\e99f";
+}
+.icon-satellite-dish2:before {
+  content: "\e9a0";
+}
+.icon-feed1:before {
+  content: "\e9a1";
+}
+.icon-podcast2:before {
+  content: "\e9a2";
+}
+.icon-antenna2:before {
+  content: "\e9a3";
+}
+.icon-mic:before {
+  content: "\e9a4";
+}
+.icon-mic-off:before {
+  content: "\e9a5";
+}
+.icon-mic2:before {
+  content: "\e9a6";
+}
+.icon-mic-off2:before {
+  content: "\e9a7";
+}
+.icon-mic3:before {
+  content: "\e9a8";
+}
+.icon-mic4:before {
+  content: "\e9a9";
+}
+.icon-mic5:before {
+  content: "\e9aa";
+}
+.icon-book:before {
+  content: "\e9ab";
+}
+.icon-book2:before {
+  content: "\e9ac";
+}
+.icon-book-play:before {
+  content: "\e9ad";
+}
+.icon-book3:before {
+  content: "\e9ae";
+}
+.icon-bookmark:before {
+  content: "\e9af";
+}
+.icon-books:before {
+  content: "\e9b0";
+}
+.icon-archive:before {
+  content: "\e9b1";
+}
+.icon-reading:before {
+  content: "\e9b2";
+}
+.icon-library:before {
+  content: "\e9b3";
+}
+.icon-library2:before {
+  content: "\e9b4";
+}
+.icon-graduation:before {
+  content: "\e9b5";
+}
+.icon-file-text:before {
+  content: "\e9b6";
+}
+.icon-profile:before {
+  content: "\e9b7";
+}
+.icon-file-empty:before {
+  content: "\e9b8";
+}
+.icon-file-empty2:before {
+  content: "\e9b9";
+}
+.icon-files-empty:before {
+  content: "\e9ba";
+}
+.icon-files-empty2:before {
+  content: "\e9bb";
+}
+.icon-file-plus:before {
+  content: "\e9bc";
+}
+.icon-file-plus2:before {
+  content: "\e9bd";
+}
+.icon-file-minus:before {
+  content: "\e9be";
+}
+.icon-file-minus2:before {
+  content: "\e9bf";
+}
+.icon-file-download:before {
+  content: "\e9c0";
+}
+.icon-file-download2:before {
+  content: "\e9c1";
+}
+.icon-file-upload:before {
+  content: "\e9c2";
+}
+.icon-file-upload2:before {
+  content: "\e9c3";
+}
+.icon-file-check:before {
+  content: "\e9c4";
+}
+.icon-file-check2:before {
+  content: "\e9c5";
+}
+.icon-file-eye:before {
+  content: "\e9c6";
+}
+.icon-file-eye2:before {
+  content: "\e9c7";
+}
+.icon-file-text2:before {
+  content: "\e9c8";
+}
+.icon-file-text3:before {
+  content: "\e9c9";
+}
+.icon-file-picture:before {
+  content: "\e9ca";
+}
+.icon-file-picture2:before {
+  content: "\e9cb";
+}
+.icon-file-music:before {
+  content: "\e9cc";
+}
+.icon-file-music2:before {
+  content: "\e9cd";
+}
+.icon-file-play:before {
+  content: "\e9ce";
+}
+.icon-file-play2:before {
+  content: "\e9cf";
+}
+.icon-file-video:before {
+  content: "\e9d0";
+}
+.icon-file-video2:before {
+  content: "\e9d1";
+}
+.icon-copy:before {
+  content: "\e9d2";
+}
+.icon-copy2:before {
+  content: "\e9d3";
+}
+.icon-file-zip:before {
+  content: "\e9d4";
+}
+.icon-file-zip2:before {
+  content: "\e9d5";
+}
+.icon-file-xml:before {
+  content: "\e9d6";
+}
+.icon-file-xml2:before {
+  content: "\e9d7";
+}
+.icon-file-css:before {
+  content: "\e9d8";
+}
+.icon-file-css2:before {
+  content: "\e9d9";
+}
+.icon-file-presentation:before {
+  content: "\e9da";
+}
+.icon-file-presentation2:before {
+  content: "\e9db";
+}
+.icon-file-stats:before {
+  content: "\e9dc";
+}
+.icon-file-stats2:before {
+  content: "\e9dd";
+}
+.icon-file-locked:before {
+  content: "\e9de";
+}
+.icon-file-locked2:before {
+  content: "\e9df";
+}
+.icon-file-spreadsheet:before {
+  content: "\e9e0";
+}
+.icon-file-spreadsheet2:before {
+  content: "\e9e1";
+}
+.icon-copy3:before {
+  content: "\e9e2";
+}
+.icon-copy4:before {
+  content: "\e9e3";
+}
+.icon-paste:before {
+  content: "\e9e4";
+}
+.icon-paste2:before {
+  content: "\e9e5";
+}
+.icon-paste3:before {
+  content: "\e9e6";
+}
+.icon-paste4:before {
+  content: "\e9e7";
+}
+.icon-stack:before {
+  content: "\e9e8";
+}
+.icon-stack2:before {
+  content: "\e9e9";
+}
+.icon-stack3:before {
+  content: "\e9ea";
+}
+.icon-folder:before {
+  content: "\e9eb";
+}
+.icon-folder-search:before {
+  content: "\e9ec";
+}
+.icon-folder-download:before {
+  content: "\e9ed";
+}
+.icon-folder-upload:before {
+  content: "\e9ee";
+}
+.icon-folder-plus:before {
+  content: "\e9ef";
+}
+.icon-folder-plus2:before {
+  content: "\e9f0";
+}
+.icon-folder-minus:before {
+  content: "\e9f1";
+}
+.icon-folder-minus2:before {
+  content: "\e9f2";
+}
+.icon-folder-check:before {
+  content: "\e9f3";
+}
+.icon-folder-heart:before {
+  content: "\e9f4";
+}
+.icon-folder-remove:before {
+  content: "\e9f5";
+}
+.icon-folder2:before {
+  content: "\e9f6";
+}
+.icon-folder-open:before {
+  content: "\e9f7";
+}
+.icon-folder3:before {
+  content: "\e9f8";
+}
+.icon-folder4:before {
+  content: "\e9f9";
+}
+.icon-folder-plus3:before {
+  content: "\e9fa";
+}
+.icon-folder-minus3:before {
+  content: "\e9fb";
+}
+.icon-folder-plus4:before {
+  content: "\e9fc";
+}
+.icon-folder-minus4:before {
+  content: "\e9fd";
+}
+.icon-folder-download2:before {
+  content: "\e9fe";
+}
+.icon-folder-upload2:before {
+  content: "\e9ff";
+}
+.icon-folder-download3:before {
+  content: "\ea00";
+}
+.icon-folder-upload3:before {
+  content: "\ea01";
+}
+.icon-folder5:before {
+  content: "\ea02";
+}
+.icon-folder-open2:before {
+  content: "\ea03";
+}
+.icon-folder6:before {
+  content: "\ea04";
+}
+.icon-folder-open3:before {
+  content: "\ea05";
+}
+.icon-certificate:before {
+  content: "\ea06";
+}
+.icon-cc:before {
+  content: "\ea07";
+}
+.icon-price-tag:before {
+  content: "\ea08";
+}
+.icon-price-tag2:before {
+  content: "\ea09";
+}
+.icon-price-tags:before {
+  content: "\ea0a";
+}
+.icon-price-tag3:before {
+  content: "\ea0b";
+}
+.icon-price-tags2:before {
+  content: "\ea0c";
+}
+.icon-price-tag4:before {
+  content: "\ea0d";
+}
+.icon-price-tags3:before {
+  content: "\ea0e";
+}
+.icon-price-tag5:before {
+  content: "\ea0f";
+}
+.icon-price-tags4:before {
+  content: "\ea10";
+}
+.icon-barcode:before {
+  content: "\ea11";
+}
+.icon-barcode2:before {
+  content: "\ea12";
+}
+.icon-qrcode:before {
+  content: "\ea13";
+}
+.icon-ticket:before {
+  content: "\ea14";
+}
+.icon-ticket2:before {
+  content: "\ea15";
+}
+.icon-theater:before {
+  content: "\ea16";
+}
+.icon-store:before {
+  content: "\ea17";
+}
+.icon-store2:before {
+  content: "\ea18";
+}
+.icon-cart:before {
+  content: "\ea19";
+}
+.icon-cart2:before {
+  content: "\ea1a";
+}
+.icon-cart3:before {
+  content: "\ea1b";
+}
+.icon-cart4:before {
+  content: "\ea1c";
+}
+.icon-cart5:before {
+  content: "\ea1d";
+}
+.icon-cart-add:before {
+  content: "\ea1e";
+}
+.icon-cart-add2:before {
+  content: "\ea1f";
+}
+.icon-cart-remove:before {
+  content: "\ea20";
+}
+.icon-basket:before {
+  content: "\ea21";
+}
+.icon-bag:before {
+  content: "\ea22";
+}
+.icon-bag2:before {
+  content: "\ea23";
+}
+.icon-percent:before {
+  content: "\ea24";
+}
+.icon-coins:before {
+  content: "\ea25";
+}
+.icon-coin-dollar:before {
+  content: "\ea26";
+}
+.icon-coin-euro:before {
+  content: "\ea27";
+}
+.icon-coin-pound:before {
+  content: "\ea28";
+}
+.icon-coin-yen:before {
+  content: "\ea29";
+}
+.icon-piggy-bank:before {
+  content: "\ea2a";
+}
+.icon-wallet:before {
+  content: "\ea2b";
+}
+.icon-cash:before {
+  content: "\ea2c";
+}
+.icon-cash2:before {
+  content: "\ea2d";
+}
+.icon-cash3:before {
+  content: "\ea2e";
+}
+.icon-cash4:before {
+  content: "\ea2f";
+}
+.icon-credit-card:before {
+  content: "\ea30";
+}
+.icon-credit-card2:before {
+  content: "\ea31";
+}
+.icon-calculator:before {
+  content: "\ea32";
+}
+.icon-calculator2:before {
+  content: "\ea33";
+}
+.icon-calculator3:before {
+  content: "\ea34";
+}
+.icon-chip:before {
+  content: "\ea35";
+}
+.icon-lifebuoy:before {
+  content: "\ea36";
+}
+.icon-phone:before {
+  content: "\ea37";
+}
+.icon-phone2:before {
+  content: "\ea38";
+}
+.icon-phone-slash:before {
+  content: "\ea39";
+}
+.icon-phone-wave:before {
+  content: "\ea3a";
+}
+.icon-phone-plus:before {
+  content: "\ea3b";
+}
+.icon-phone-minus:before {
+  content: "\ea3c";
+}
+.icon-phone-plus2:before {
+  content: "\ea3d";
+}
+.icon-phone-minus2:before {
+  content: "\ea3e";
+}
+.icon-phone-incoming:before {
+  content: "\ea3f";
+}
+.icon-phone-outgoing:before {
+  content: "\ea40";
+}
+.icon-phone3:before {
+  content: "\ea41";
+}
+.icon-phone-slash2:before {
+  content: "\ea42";
+}
+.icon-phone-wave2:before {
+  content: "\ea43";
+}
+.icon-phone-hang-up:before {
+  content: "\ea44";
+}
+.icon-phone-hang-up2:before {
+  content: "\ea45";
+}
+.icon-address-book:before {
+  content: "\ea46";
+}
+.icon-address-book2:before {
+  content: "\ea47";
+}
+.icon-address-book3:before {
+  content: "\ea48";
+}
+.icon-notebook:before {
+  content: "\ea49";
+}
+.icon-at-sign:before {
+  content: "\ea4a";
+}
+.icon-envelop1:before {
+  content: "\ea4b";
+}
+.icon-envelop2:before {
+  content: "\ea4c";
+}
+.icon-envelop3:before {
+  content: "\ea4d";
+}
+.icon-envelop4:before {
+  content: "\ea4e";
+}
+.icon-envelop5:before {
+  content: "\ea4f";
+}
+.icon-mailbox:before {
+  content: "\ea50";
+}
+.icon-pushpin:before {
+  content: "\ea51";
+}
+.icon-pushpin2:before {
+  content: "\ea52";
+}
+.icon-location:before {
+  content: "\ea53";
+}
+.icon-location2:before {
+  content: "\ea54";
+}
+.icon-location3:before {
+  content: "\ea55";
+}
+.icon-location4:before {
+  content: "\ea56";
+}
+.icon-location5:before {
+  content: "\ea57";
+}
+.icon-location6:before {
+  content: "\ea58";
+}
+.icon-location7:before {
+  content: "\ea59";
+}
+.icon-compass:before {
+  content: "\ea5a";
+}
+.icon-compass2:before {
+  content: "\ea5b";
+}
+.icon-compass3:before {
+  content: "\ea5c";
+}
+.icon-compass4:before {
+  content: "\ea5d";
+}
+.icon-compass5:before {
+  content: "\ea5e";
+}
+.icon-compass6:before {
+  content: "\ea5f";
+}
+.icon-map:before {
+  content: "\ea60";
+}
+.icon-map2:before {
+  content: "\ea61";
+}
+.icon-map3:before {
+  content: "\ea62";
+}
+.icon-map4:before {
+  content: "\ea63";
+}
+.icon-map5:before {
+  content: "\ea64";
+}
+.icon-direction:before {
+  content: "\ea65";
+}
+.icon-reset:before {
+  content: "\ea66";
+}
+.icon-history:before {
+  content: "\ea67";
+}
+.icon-clock:before {
+  content: "\ea68";
+}
+.icon-clock2:before {
+  content: "\ea69";
+}
+.icon-clock3:before {
+  content: "\ea6a";
+}
+.icon-clock4:before {
+  content: "\ea6b";
+}
+.icon-watch:before {
+  content: "\ea6c";
+}
+.icon-watch2:before {
+  content: "\ea6d";
+}
+.icon-alarm:before {
+  content: "\ea6e";
+}
+.icon-alarm-add:before {
+  content: "\ea6f";
+}
+.icon-alarm-check:before {
+  content: "\ea70";
+}
+.icon-alarm-cancel:before {
+  content: "\ea71";
+}
+.icon-bell:before {
+  content: "\ea72";
+}
+.icon-bell2:before {
+  content: "\ea73";
+}
+.icon-bell3:before {
+  content: "\ea74";
+}
+.icon-bell-plus:before {
+  content: "\ea75";
+}
+.icon-bell-minus:before {
+  content: "\ea76";
+}
+.icon-bell-check:before {
+  content: "\ea77";
+}
+.icon-bell-cross:before {
+  content: "\ea78";
+}
+.icon-stopwatch:before {
+  content: "\ea79";
+}
+.icon-calendar:before {
+  content: "\ea7a";
+}
+.icon-calendar2:before {
+  content: "\ea7b";
+}
+.icon-calendar3:before {
+  content: "\ea7c";
+}
+.icon-calendar4:before {
+  content: "\ea7d";
+}
+.icon-calendar5:before {
+  content: "\ea7e";
+}
+.icon-calendar-empty:before {
+  content: "\ea7f";
+}
+.icon-calendar-day:before {
+  content: "\ea80";
+}
+.icon-calendar-week:before {
+  content: "\ea81";
+}
+.icon-printer:before {
+  content: "\ea82";
+}
+.icon-printer2:before {
+  content: "\ea83";
+}
+.icon-printer3:before {
+  content: "\ea84";
+}
+.icon-printer4:before {
+  content: "\ea85";
+}
+.icon-shredder:before {
+  content: "\ea86";
+}
+.icon-mouse:before {
+  content: "\ea87";
+}
+.icon-mouse2:before {
+  content: "\ea88";
+}
+.icon-mouse-left:before {
+  content: "\ea89";
+}
+.icon-mouse-right:before {
+  content: "\ea8a";
+}
+.icon-keyboard:before {
+  content: "\ea8b";
+}
+.icon-keyboard2:before {
+  content: "\ea8c";
+}
+.icon-typewriter:before {
+  content: "\ea8d";
+}
+.icon-display:before {
+  content: "\ea8e";
+}
+.icon-display2:before {
+  content: "\ea8f";
+}
+.icon-display3:before {
+  content: "\ea90";
+}
+.icon-display4:before {
+  content: "\ea91";
+}
+.icon-laptop:before {
+  content: "\ea92";
+}
+.icon-mobile:before {
+  content: "\ea93";
+}
+.icon-mobile2:before {
+  content: "\ea94";
+}
+.icon-tablet:before {
+  content: "\ea95";
+}
+.icon-mobile3:before {
+  content: "\ea96";
+}
+.icon-tv:before {
+  content: "\ea97";
+}
+.icon-radio:before {
+  content: "\ea98";
+}
+.icon-cabinet:before {
+  content: "\ea99";
+}
+.icon-drawer:before {
+  content: "\ea9a";
+}
+.icon-drawer2:before {
+  content: "\ea9b";
+}
+.icon-drawer-out:before {
+  content: "\ea9c";
+}
+.icon-drawer-in:before {
+  content: "\ea9d";
+}
+.icon-drawer3:before {
+  content: "\ea9e";
+}
+.icon-box:before {
+  content: "\ea9f";
+}
+.icon-box-add:before {
+  content: "\eaa0";
+}
+.icon-box-remove:before {
+  content: "\eaa1";
+}
+.icon-download1:before {
+  content: "\eaa2";
+}
+.icon-upload:before {
+  content: "\eaa3";
+}
+.icon-floppy-disk:before {
+  content: "\eaa4";
+}
+.icon-floppy-disks:before {
+  content: "\eaa5";
+}
+.icon-floppy-disks2:before {
+  content: "\eaa6";
+}
+.icon-floppy-disk2:before {
+  content: "\eaa7";
+}
+.icon-floppy-disk3:before {
+  content: "\eaa8";
+}
+.icon-disk:before {
+  content: "\eaa9";
+}
+.icon-disk2:before {
+  content: "\eaaa";
+}
+.icon-usb-stick:before {
+  content: "\eaab";
+}
+.icon-drive:before {
+  content: "\eaac";
+}
+.icon-server:before {
+  content: "\eaad";
+}
+.icon-database:before {
+  content: "\eaae";
+}
+.icon-database2:before {
+  content: "\eaaf";
+}
+.icon-database3:before {
+  content: "\eab0";
+}
+.icon-database4:before {
+  content: "\eab1";
+}
+.icon-database-menu:before {
+  content: "\eab2";
+}
+.icon-database-add:before {
+  content: "\eab3";
+}
+.icon-database-remove:before {
+  content: "\eab4";
+}
+.icon-database-insert:before {
+  content: "\eab5";
+}
+.icon-database-export:before {
+  content: "\eab6";
+}
+.icon-database-upload:before {
+  content: "\eab7";
+}
+.icon-database-refresh:before {
+  content: "\eab8";
+}
+.icon-database-diff:before {
+  content: "\eab9";
+}
+.icon-database-edit:before {
+  content: "\eaba";
+}
+.icon-database-edit2:before {
+  content: "\eabb";
+}
+.icon-database-check:before {
+  content: "\eabc";
+}
+.icon-database-arrow:before {
+  content: "\eabd";
+}
+.icon-database-time:before {
+  content: "\eabe";
+}
+.icon-database-time2:before {
+  content: "\eabf";
+}
+.icon-undo:before {
+  content: "\eac0";
+}
+.icon-redo:before {
+  content: "\eac1";
+}
+.icon-rotate-ccw:before {
+  content: "\eac2";
+}
+.icon-rotate-cw:before {
+  content: "\eac3";
+}
+.icon-rotate-ccw2:before {
+  content: "\eac4";
+}
+.icon-rotate-cw2:before {
+  content: "\eac5";
+}
+.icon-rotate-ccw3:before {
+  content: "\eac6";
+}
+.icon-rotate-cw3:before {
+  content: "\eac7";
+}
+.icon-flip-vertical:before {
+  content: "\eac8";
+}
+.icon-flip-vertical2:before {
+  content: "\eac9";
+}
+.icon-flip-horizontal:before {
+  content: "\eaca";
+}
+.icon-flip-horizontal2:before {
+  content: "\eacb";
+}
+.icon-flip-vertical3:before {
+  content: "\eacc";
+}
+.icon-flip-vertical4:before {
+  content: "\eacd";
+}
+.icon-angle:before {
+  content: "\eace";
+}
+.icon-shear:before {
+  content: "\eacf";
+}
+.icon-unite:before {
+  content: "\ead0";
+}
+.icon-subtract:before {
+  content: "\ead1";
+}
+.icon-interset:before {
+  content: "\ead2";
+}
+.icon-exclude:before {
+  content: "\ead3";
+}
+.icon-align-left:before {
+  content: "\ead4";
+}
+.icon-align-center-horizontal:before {
+  content: "\ead5";
+}
+.icon-align-right:before {
+  content: "\ead6";
+}
+.icon-align-top:before {
+  content: "\ead7";
+}
+.icon-align-center-vertical:before {
+  content: "\ead8";
+}
+.icon-align-bottom:before {
+  content: "\ead9";
+}
+.icon-undo2:before {
+  content: "\eada";
+}
+.icon-redo2:before {
+  content: "\eadb";
+}
+.icon-forward:before {
+  content: "\eadc";
+}
+.icon-reply:before {
+  content: "\eadd";
+}
+.icon-reply-all:before {
+  content: "\eade";
+}
+.icon-bubble1:before {
+  content: "\eadf";
+}
+.icon-bubbles1:before {
+  content: "\eae0";
+}
+.icon-bubbles21:before {
+  content: "\eae1";
+}
+.icon-bubble21:before {
+  content: "\eae2";
+}
+.icon-bubbles3:before {
+  content: "\eae3";
+}
+.icon-bubbles4:before {
+  content: "\eae4";
+}
+.icon-bubble-notification:before {
+  content: "\eae5";
+}
+.icon-bubbles5:before {
+  content: "\eae6";
+}
+.icon-bubbles6:before {
+  content: "\eae7";
+}
+.icon-bubble3:before {
+  content: "\eae8";
+}
+.icon-bubble-dots:before {
+  content: "\eae9";
+}
+.icon-bubble-lines:before {
+  content: "\eaea";
+}
+.icon-bubble4:before {
+  content: "\eaeb";
+}
+.icon-bubble-dots2:before {
+  content: "\eaec";
+}
+.icon-bubble-lines2:before {
+  content: "\eaed";
+}
+.icon-bubble5:before {
+  content: "\eaee";
+}
+.icon-bubble6:before {
+  content: "\eaef";
+}
+.icon-bubbles7:before {
+  content: "\eaf0";
+}
+.icon-bubble7:before {
+  content: "\eaf1";
+}
+.icon-bubbles8:before {
+  content: "\eaf2";
+}
+.icon-bubble8:before {
+  content: "\eaf3";
+}
+.icon-bubble-dots3:before {
+  content: "\eaf4";
+}
+.icon-bubble-lines3:before {
+  content: "\eaf5";
+}
+.icon-bubble9:before {
+  content: "\eaf6";
+}
+.icon-bubble-dots4:before {
+  content: "\eaf7";
+}
+.icon-bubble-lines4:before {
+  content: "\eaf8";
+}
+.icon-bubbles9:before {
+  content: "\eaf9";
+}
+.icon-bubbles10:before {
+  content: "\eafa";
+}
+.icon-bubble-blocked:before {
+  content: "\eafb";
+}
+.icon-bubble-quote:before {
+  content: "\eafc";
+}
+.icon-bubble-user:before {
+  content: "\eafd";
+}
+.icon-bubble-smiley:before {
+  content: "\eafe";
+}
+.icon-bubble-check:before {
+  content: "\eaff";
+}
+.icon-bubble-video:before {
+  content: "\eb00";
+}
+.icon-bubble-link:before {
+  content: "\eb01";
+}
+.icon-bubble-lock:before {
+  content: "\eb02";
+}
+.icon-bubble-star:before {
+  content: "\eb03";
+}
+.icon-bubble-heart:before {
+  content: "\eb04";
+}
+.icon-bubble-paperclip:before {
+  content: "\eb05";
+}
+.icon-bubble-cancel:before {
+  content: "\eb06";
+}
+.icon-bubble-plus:before {
+  content: "\eb07";
+}
+.icon-bubble-minus:before {
+  content: "\eb08";
+}
+.icon-bubble-notification2:before {
+  content: "\eb09";
+}
+.icon-bubble-left:before {
+  content: "\eb0a";
+}
+.icon-bubble-right:before {
+  content: "\eb0b";
+}
+.icon-bubble-first:before {
+  content: "\eb0c";
+}
+.icon-bubble-last:before {
+  content: "\eb0d";
+}
+.icon-bubble-reply:before {
+  content: "\eb0e";
+}
+.icon-bubble-forward:before {
+  content: "\eb0f";
+}
+.icon-bubble-reply2:before {
+  content: "\eb10";
+}
+.icon-bubble-forward2:before {
+  content: "\eb11";
+}
+.icon-user:before {
+  content: "\eb12";
+}
+.icon-users:before {
+  content: "\eb13";
+}
+.icon-user-plus:before {
+  content: "\eb14";
+}
+.icon-user-minus:before {
+  content: "\eb15";
+}
+.icon-user-cancel:before {
+  content: "\eb16";
+}
+.icon-user-block:before {
+  content: "\eb17";
+}
+.icon-user-lock:before {
+  content: "\eb18";
+}
+.icon-user-check:before {
+  content: "\eb19";
+}
+.icon-users2:before {
+  content: "\eb1a";
+}
+.icon-user2:before {
+  content: "\eb1b";
+}
+.icon-users3:before {
+  content: "\eb1c";
+}
+.icon-user-plus2:before {
+  content: "\eb1d";
+}
+.icon-user-minus2:before {
+  content: "\eb1e";
+}
+.icon-user-cancel2:before {
+  content: "\eb1f";
+}
+.icon-user-block2:before {
+  content: "\eb20";
+}
+.icon-user-lock2:before {
+  content: "\eb21";
+}
+.icon-user-check2:before {
+  content: "\eb22";
+}
+.icon-user3:before {
+  content: "\eb23";
+}
+.icon-user4:before {
+  content: "\eb24";
+}
+.icon-user5:before {
+  content: "\eb25";
+}
+.icon-user6:before {
+  content: "\eb26";
+}
+.icon-users4:before {
+  content: "\eb27";
+}
+.icon-user-tie:before {
+  content: "\eb28";
+}
+.icon-user7:before {
+  content: "\eb29";
+}
+.icon-users5:before {
+  content: "\eb2a";
+}
+.icon-collaboration:before {
+  content: "\eb2b";
+}
+.icon-vcard:before {
+  content: "\eb2c";
+}
+.icon-hat:before {
+  content: "\eb2d";
+}
+.icon-bowtie:before {
+  content: "\eb2e";
+}
+.icon-tie:before {
+  content: "\eb2f";
+}
+.icon-hanger:before {
+  content: "\eb30";
+}
+.icon-tshirt:before {
+  content: "\eb31";
+}
+.icon-pants:before {
+  content: "\eb32";
+}
+.icon-shorts:before {
+  content: "\eb33";
+}
+.icon-sock:before {
+  content: "\eb34";
+}
+.icon-laundry:before {
+  content: "\eb35";
+}
+.icon-quotes-left:before {
+  content: "\eb36";
+}
+.icon-quotes-right:before {
+  content: "\eb37";
+}
+.icon-quotes-left2:before {
+  content: "\eb38";
+}
+.icon-quotes-right2:before {
+  content: "\eb39";
+}
+.icon-hour-glass:before {
+  content: "\eb3a";
+}
+.icon-hour-glass2:before {
+  content: "\eb3b";
+}
+.icon-hour-glass3:before {
+  content: "\eb3c";
+}
+.icon-spinner:before {
+  content: "\eb3d";
+}
+.icon-spinner2:before {
+  content: "\eb3e";
+}
+.icon-spinner3:before {
+  content: "\eb3f";
+}
+.icon-spinner4:before {
+  content: "\eb40";
+}
+.icon-spinner5:before {
+  content: "\eb41";
+}
+.icon-spinner6:before {
+  content: "\eb42";
+}
+.icon-spinner7:before {
+  content: "\eb43";
+}
+.icon-spinner8:before {
+  content: "\eb44";
+}
+.icon-spinner9:before {
+  content: "\eb45";
+}
+.icon-spinner10:before {
+  content: "\eb46";
+}
+.icon-spinner11:before {
+  content: "\eb47";
+}
+.icon-microscope:before {
+  content: "\eb48";
+}
+.icon-binoculars:before {
+  content: "\eb49";
+}
+.icon-binoculars2:before {
+  content: "\eb4a";
+}
+.icon-search1:before {
+  content: "\eb4b";
+}
+.icon-zoom-in:before {
+  content: "\eb4c";
+}
+.icon-zoom-out:before {
+  content: "\eb4d";
+}
+.icon-search2:before {
+  content: "\eb4e";
+}
+.icon-zoom-in2:before {
+  content: "\eb4f";
+}
+.icon-zoom-out2:before {
+  content: "\eb50";
+}
+.icon-search3:before {
+  content: "\eb51";
+}
+.icon-search4:before {
+  content: "\eb52";
+}
+.icon-zoom-in3:before {
+  content: "\eb53";
+}
+.icon-zoom-out3:before {
+  content: "\eb54";
+}
+.icon-search5:before {
+  content: "\eb55";
+}
+.icon-search6:before {
+  content: "\eb56";
+}
+.icon-enlarge:before {
+  content: "\eb57";
+}
+.icon-shrink:before {
+  content: "\eb58";
+}
+.icon-enlarge2:before {
+  content: "\eb59";
+}
+.icon-shrink2:before {
+  content: "\eb5a";
+}
+.icon-enlarge3:before {
+  content: "\eb5b";
+}
+.icon-shrink3:before {
+  content: "\eb5c";
+}
+.icon-enlarge4:before {
+  content: "\eb5d";
+}
+.icon-shrink4:before {
+  content: "\eb5e";
+}
+.icon-enlarge5:before {
+  content: "\eb5f";
+}
+.icon-shrink5:before {
+  content: "\eb60";
+}
+.icon-enlarge6:before {
+  content: "\eb61";
+}
+.icon-shrink6:before {
+  content: "\eb62";
+}
+.icon-enlarge7:before {
+  content: "\eb63";
+}
+.icon-shrink7:before {
+  content: "\eb64";
+}
+.icon-key:before {
+  content: "\eb65";
+}
+.icon-key2:before {
+  content: "\eb66";
+}
+.icon-key3:before {
+  content: "\eb67";
+}
+.icon-key4:before {
+  content: "\eb68";
+}
+.icon-key5:before {
+  content: "\eb69";
+}
+.icon-keyhole:before {
+  content: "\eb6a";
+}
+.icon-lock:before {
+  content: "\eb6b";
+}
+.icon-lock2:before {
+  content: "\eb6c";
+}
+.icon-lock3:before {
+  content: "\eb6d";
+}
+.icon-lock4:before {
+  content: "\eb6e";
+}
+.icon-unlocked:before {
+  content: "\eb6f";
+}
+.icon-lock5:before {
+  content: "\eb70";
+}
+.icon-unlocked2:before {
+  content: "\eb71";
+}
+.icon-safe:before {
+  content: "\eb72";
+}
+.icon-wrench:before {
+  content: "\eb73";
+}
+.icon-wrench2:before {
+  content: "\eb74";
+}
+.icon-wrench3:before {
+  content: "\eb75";
+}
+.icon-equalizer:before {
+  content: "\eb76";
+}
+.icon-equalizer2:before {
+  content: "\eb77";
+}
+.icon-equalizer3:before {
+  content: "\eb78";
+}
+.icon-equalizer4:before {
+  content: "\eb79";
+}
+.icon-cog:before {
+  content: "\eb7a";
+}
+.icon-cogs:before {
+  content: "\eb7b";
+}
+.icon-cog2:before {
+  content: "\eb7c";
+}
+.icon-cog3:before {
+  content: "\eb7d";
+}
+.icon-cog4:before {
+  content: "\eb7e";
+}
+.icon-cog5:before {
+  content: "\eb7f";
+}
+.icon-cog6:before {
+  content: "\eb80";
+}
+.icon-cog7:before {
+  content: "\eb81";
+}
+.icon-factory:before {
+  content: "\eb82";
+}
+.icon-hammer:before {
+  content: "\eb83";
+}
+.icon-hammer-wrench:before {
+  content: "\eb84";
+}
+.icon-knife:before {
+  content: "\eb85";
+}
+.icon-screwdriver:before {
+  content: "\eb86";
+}
+.icon-screwdriver2:before {
+  content: "\eb87";
+}
+.icon-magic-wand:before {
+  content: "\eb88";
+}
+.icon-magic-wand2:before {
+  content: "\eb89";
+}
+.icon-pulse:before {
+  content: "\eb8a";
+}
+.icon-pulse2:before {
+  content: "\eb8b";
+}
+.icon-aid-kit:before {
+  content: "\eb8c";
+}
+.icon-aid-kit2:before {
+  content: "\eb8d";
+}
+.icon-stethoscope:before {
+  content: "\eb8e";
+}
+.icon-ambulance:before {
+  content: "\eb8f";
+}
+.icon-alarm2:before {
+  content: "\eb90";
+}
+.icon-pandage:before {
+  content: "\eb91";
+}
+.icon-pandage2:before {
+  content: "\eb92";
+}
+.icon-bug:before {
+  content: "\eb93";
+}
+.icon-bug2:before {
+  content: "\eb94";
+}
+.icon-syringe:before {
+  content: "\eb95";
+}
+.icon-syringe2:before {
+  content: "\eb96";
+}
+.icon-pill:before {
+  content: "\eb97";
+}
+.icon-construction:before {
+  content: "\eb98";
+}
+.icon-traffic-cone:before {
+  content: "\eb99";
+}
+.icon-traffic-lights:before {
+  content: "\eb9a";
+}
+.icon-pie-chart:before {
+  content: "\eb9b";
+}
+.icon-pie-chart2:before {
+  content: "\eb9c";
+}
+.icon-pie-chart3:before {
+  content: "\eb9d";
+}
+.icon-pie-chart4:before {
+  content: "\eb9e";
+}
+.icon-pie-chart5:before {
+  content: "\eb9f";
+}
+.icon-pie-chart6:before {
+  content: "\eba0";
+}
+.icon-pie-chart7:before {
+  content: "\eba1";
+}
+.icon-stats-dots:before {
+  content: "\eba2";
+}
+.icon-stats-bars:before {
+  content: "\eba3";
+}
+.icon-pie-chart8:before {
+  content: "\eba4";
+}
+.icon-stats-bars2:before {
+  content: "\eba5";
+}
+.icon-stats-bars3:before {
+  content: "\eba6";
+}
+.icon-stats-bars4:before {
+  content: "\eba7";
+}
+.icon-stats-bars5:before {
+  content: "\eba8";
+}
+.icon-stats-bars6:before {
+  content: "\eba9";
+}
+.icon-chart:before {
+  content: "\ebaa";
+}
+.icon-stats-growth:before {
+  content: "\ebab";
+}
+.icon-stats-decline:before {
+  content: "\ebac";
+}
+.icon-stats-growth2:before {
+  content: "\ebad";
+}
+.icon-stats-decline2:before {
+  content: "\ebae";
+}
+.icon-stairs-up:before {
+  content: "\ebaf";
+}
+.icon-stairs-down:before {
+  content: "\ebb0";
+}
+.icon-stairs:before {
+  content: "\ebb1";
+}
+.icon-stairs2:before {
+  content: "\ebb2";
+}
+.icon-ladder:before {
+  content: "\ebb3";
+}
+.icon-rating:before {
+  content: "\ebb4";
+}
+.icon-rating2:before {
+  content: "\ebb5";
+}
+.icon-rating3:before {
+  content: "\ebb6";
+}
+.icon-cake:before {
+  content: "\ebb7";
+}
+.icon-podium:before {
+  content: "\ebb8";
+}
+.icon-stars:before {
+  content: "\ebb9";
+}
+.icon-medal-star:before {
+  content: "\ebba";
+}
+.icon-medal:before {
+  content: "\ebbb";
+}
+.icon-medal2:before {
+  content: "\ebbc";
+}
+.icon-medal-first:before {
+  content: "\ebbd";
+}
+.icon-medal-second:before {
+  content: "\ebbe";
+}
+.icon-medal-third:before {
+  content: "\ebbf";
+}
+.icon-crown:before {
+  content: "\ebc0";
+}
+.icon-trophy:before {
+  content: "\ebc1";
+}
+.icon-trophy2:before {
+  content: "\ebc2";
+}
+.icon-trophy3:before {
+  content: "\ebc3";
+}
+.icon-diamond:before {
+  content: "\ebc4";
+}
+.icon-diamond2:before {
+  content: "\ebc5";
+}
+.icon-trophy4:before {
+  content: "\ebc6";
+}
+.icon-gift:before {
+  content: "\ebc7";
+}
+.icon-gift2:before {
+  content: "\ebc8";
+}
+.icon-balloon:before {
+  content: "\ebc9";
+}
+.icon-pipe:before {
+  content: "\ebca";
+}
+.icon-mustache:before {
+  content: "\ebcb";
+}
+.icon-mustache2:before {
+  content: "\ebcc";
+}
+.icon-glass:before {
+  content: "\ebcd";
+}
+.icon-glass2:before {
+  content: "\ebce";
+}
+.icon-glass3:before {
+  content: "\ebcf";
+}
+.icon-glass4:before {
+  content: "\ebd0";
+}
+.icon-bottle:before {
+  content: "\ebd1";
+}
+.icon-bottle2:before {
+  content: "\ebd2";
+}
+.icon-bottle3:before {
+  content: "\ebd3";
+}
+.icon-bottle4:before {
+  content: "\ebd4";
+}
+.icon-mug:before {
+  content: "\ebd5";
+}
+.icon-fork-knife:before {
+  content: "\ebd6";
+}
+.icon-spoon-knife:before {
+  content: "\ebd7";
+}
+.icon-cook:before {
+  content: "\ebd8";
+}
+.icon-plate:before {
+  content: "\ebd9";
+}
+.icon-steak:before {
+  content: "\ebda";
+}
+.icon-fish:before {
+  content: "\ebdb";
+}
+.icon-chicken:before {
+  content: "\ebdc";
+}
+.icon-hamburger:before {
+  content: "\ebdd";
+}
+.icon-pizza:before {
+  content: "\ebde";
+}
+.icon-cheese:before {
+  content: "\ebdf";
+}
+.icon-bread:before {
+  content: "\ebe0";
+}
+.icon-icecream:before {
+  content: "\ebe1";
+}
+.icon-milk:before {
+  content: "\ebe2";
+}
+.icon-cup:before {
+  content: "\ebe3";
+}
+.icon-cup2:before {
+  content: "\ebe4";
+}
+.icon-coffee-bean:before {
+  content: "\ebe5";
+}
+.icon-coffee:before {
+  content: "\ebe6";
+}
+.icon-teapot:before {
+  content: "\ebe7";
+}
+.icon-leaf:before {
+  content: "\ebe8";
+}
+.icon-leaf2:before {
+  content: "\ebe9";
+}
+.icon-apple:before {
+  content: "\ebea";
+}
+.icon-grapes:before {
+  content: "\ebeb";
+}
+.icon-cherry:before {
+  content: "\ebec";
+}
+.icon-tree:before {
+  content: "\ebed";
+}
+.icon-tree2:before {
+  content: "\ebee";
+}
+.icon-tree3:before {
+  content: "\ebef";
+}
+.icon-tree4:before {
+  content: "\ebf0";
+}
+.icon-cactus:before {
+  content: "\ebf1";
+}
+.icon-mountains:before {
+  content: "\ebf2";
+}
+.icon-paw:before {
+  content: "\ebf3";
+}
+.icon-footprint:before {
+  content: "\ebf4";
+}
+.icon-tent:before {
+  content: "\ebf5";
+}
+.icon-flower:before {
+  content: "\ebf6";
+}
+.icon-flower2:before {
+  content: "\ebf7";
+}
+.icon-rocket:before {
+  content: "\ebf8";
+}
+.icon-meter:before {
+  content: "\ebf9";
+}
+.icon-meter2:before {
+  content: "\ebfa";
+}
+.icon-meter-slow:before {
+  content: "\ebfb";
+}
+.icon-meter-medium:before {
+  content: "\ebfc";
+}
+.icon-meter-fast:before {
+  content: "\ebfd";
+}
+.icon-meter3:before {
+  content: "\ebfe";
+}
+.icon-hammer2:before {
+  content: "\ebff";
+}
+.icon-balance:before {
+  content: "\ec00";
+}
+.icon-scale:before {
+  content: "\ec01";
+}
+.icon-bomb:before {
+  content: "\ec02";
+}
+.icon-fire:before {
+  content: "\ec03";
+}
+.icon-fire2:before {
+  content: "\ec04";
+}
+.icon-lab:before {
+  content: "\ec05";
+}
+.icon-atom:before {
+  content: "\ec06";
+}
+.icon-atom2:before {
+  content: "\ec07";
+}
+.icon-magnet:before {
+  content: "\ec08";
+}
+.icon-magnet2:before {
+  content: "\ec09";
+}
+.icon-dumbbell:before {
+  content: "\ec0a";
+}
+.icon-skull:before {
+  content: "\ec0b";
+}
+.icon-skull2:before {
+  content: "\ec0c";
+}
+.icon-lamp:before {
+  content: "\ec0d";
+}
+.icon-lamp2:before {
+  content: "\ec0e";
+}
+.icon-lamp3:before {
+  content: "\ec0f";
+}
+.icon-spotlight:before {
+  content: "\ec10";
+}
+.icon-lamp4:before {
+  content: "\ec11";
+}
+.icon-lamp5:before {
+  content: "\ec12";
+}
+.icon-lamp6:before {
+  content: "\ec13";
+}
+.icon-lamp7:before {
+  content: "\ec14";
+}
+.icon-lamp8:before {
+  content: "\ec15";
+}
+.icon-broom:before {
+  content: "\ec16";
+}
+.icon-toiletpaper:before {
+  content: "\ec17";
+}
+.icon-bin:before {
+  content: "\ec18";
+}
+.icon-bin2:before {
+  content: "\ec19";
+}
+.icon-bin3:before {
+  content: "\ec1a";
+}
+.icon-bin4:before {
+  content: "\ec1b";
+}
+.icon-bin5:before {
+  content: "\ec1c";
+}
+.icon-briefcase:before {
+  content: "\ec1d";
+}
+.icon-briefcase2:before {
+  content: "\ec1e";
+}
+.icon-briefcase3:before {
+  content: "\ec1f";
+}
+.icon-airplane:before {
+  content: "\ec20";
+}
+.icon-airplane2:before {
+  content: "\ec21";
+}
+.icon-airplane3:before {
+  content: "\ec22";
+}
+.icon-airplane4:before {
+  content: "\ec23";
+}
+.icon-paperplane:before {
+  content: "\ec24";
+}
+.icon-car:before {
+  content: "\ec25";
+}
+.icon-steering-wheel:before {
+  content: "\ec26";
+}
+.icon-car2:before {
+  content: "\ec27";
+}
+.icon-gas:before {
+  content: "\ec28";
+}
+.icon-bus:before {
+  content: "\ec29";
+}
+.icon-truck:before {
+  content: "\ec2a";
+}
+.icon-bike:before {
+  content: "\ec2b";
+}
+.icon-road:before {
+  content: "\ec2c";
+}
+.icon-train:before {
+  content: "\ec2d";
+}
+.icon-train2:before {
+  content: "\ec2e";
+}
+.icon-ship:before {
+  content: "\ec2f";
+}
+.icon-boat:before {
+  content: "\ec30";
+}
+.icon-chopper:before {
+  content: "\ec31";
+}
+.icon-chopper2:before {
+  content: "\ec32";
+}
+.icon-cube:before {
+  content: "\ec33";
+}
+.icon-cube2:before {
+  content: "\ec34";
+}
+.icon-cube3:before {
+  content: "\ec35";
+}
+.icon-cube4:before {
+  content: "\ec36";
+}
+.icon-pyramid:before {
+  content: "\ec37";
+}
+.icon-pyramid2:before {
+  content: "\ec38";
+}
+.icon-package:before {
+  content: "\ec39";
+}
+.icon-puzzle:before {
+  content: "\ec3a";
+}
+.icon-puzzle2:before {
+  content: "\ec3b";
+}
+.icon-puzzle3:before {
+  content: "\ec3c";
+}
+.icon-puzzle4:before {
+  content: "\ec3d";
+}
+.icon-glasses-3d:before {
+  content: "\ec3e";
+}
+.icon-glasses-3d2:before {
+  content: "\ec3f";
+}
+.icon-glasses:before {
+  content: "\ec40";
+}
+.icon-glasses2:before {
+  content: "\ec41";
+}
+.icon-brain:before {
+  content: "\ec42";
+}
+.icon-accessibility:before {
+  content: "\ec43";
+}
+.icon-accessibility2:before {
+  content: "\ec44";
+}
+.icon-strategy:before {
+  content: "\ec45";
+}
+.icon-target:before {
+  content: "\ec46";
+}
+.icon-target2:before {
+  content: "\ec47";
+}
+.icon-target3:before {
+  content: "\ec48";
+}
+.icon-ammo:before {
+  content: "\ec49";
+}
+.icon-gun:before {
+  content: "\ec4a";
+}
+.icon-gun-forbidden:before {
+  content: "\ec4b";
+}
+.icon-shield:before {
+  content: "\ec4c";
+}
+.icon-shield-check:before {
+  content: "\ec4d";
+}
+.icon-shield-notice:before {
+  content: "\ec4e";
+}
+.icon-shield2:before {
+  content: "\ec4f";
+}
+.icon-shield3:before {
+  content: "\ec50";
+}
+.icon-shield4:before {
+  content: "\ec51";
+}
+.icon-soccer:before {
+  content: "\ec52";
+}
+.icon-football:before {
+  content: "\ec53";
+}
+.icon-archery:before {
+  content: "\ec54";
+}
+.icon-bow:before {
+  content: "\ec55";
+}
+.icon-sword:before {
+  content: "\ec56";
+}
+.icon-tennis:before {
+  content: "\ec57";
+}
+.icon-pingpong:before {
+  content: "\ec58";
+}
+.icon-baseball:before {
+  content: "\ec59";
+}
+.icon-basketball:before {
+  content: "\ec5a";
+}
+.icon-golf:before {
+  content: "\ec5b";
+}
+.icon-golf2:before {
+  content: "\ec5c";
+}
+.icon-hockey:before {
+  content: "\ec5d";
+}
+.icon-racing:before {
+  content: "\ec5e";
+}
+.icon-finish:before {
+  content: "\ec5f";
+}
+.icon-eight-ball:before {
+  content: "\ec60";
+}
+.icon-bowling:before {
+  content: "\ec61";
+}
+.icon-bowling2:before {
+  content: "\ec62";
+}
+.icon-power:before {
+  content: "\ec63";
+}
+.icon-power2:before {
+  content: "\ec64";
+}
+.icon-power3:before {
+  content: "\ec65";
+}
+.icon-switch:before {
+  content: "\ec66";
+}
+.icon-switch2:before {
+  content: "\ec67";
+}
+.icon-power-cord:before {
+  content: "\ec68";
+}
+.icon-power-cord2:before {
+  content: "\ec69";
+}
+.icon-outlet:before {
+  content: "\ec6a";
+}
+.icon-clipboard:before {
+  content: "\ec6b";
+}
+.icon-clipboard2:before {
+  content: "\ec6c";
+}
+.icon-clipboard3:before {
+  content: "\ec6d";
+}
+.icon-clipboard4:before {
+  content: "\ec6e";
+}
+.icon-clipboard5:before {
+  content: "\ec6f";
+}
+.icon-clipboard6:before {
+  content: "\ec70";
+}
+.icon-playlist:before {
+  content: "\ec71";
+}
+.icon-playlist-add:before {
+  content: "\ec72";
+}
+.icon-list-numbered:before {
+  content: "\ec73";
+}
+.icon-list:before {
+  content: "\ec74";
+}
+.icon-list2:before {
+  content: "\ec75";
+}
+.icon-more:before {
+  content: "\ec76";
+}
+.icon-more2:before {
+  content: "\ec77";
+}
+.icon-grid:before {
+  content: "\ec78";
+}
+.icon-grid2:before {
+  content: "\ec79";
+}
+.icon-grid3:before {
+  content: "\ec7a";
+}
+.icon-grid4:before {
+  content: "\ec7b";
+}
+.icon-grid5:before {
+  content: "\ec7c";
+}
+.icon-grid6:before {
+  content: "\ec7d";
+}
+.icon-grid7:before {
+  content: "\ec7e";
+}
+.icon-tree5:before {
+  content: "\ec7f";
+}
+.icon-tree6:before {
+  content: "\ec80";
+}
+.icon-tree7:before {
+  content: "\ec81";
+}
+.icon-lan:before {
+  content: "\ec82";
+}
+.icon-lan2:before {
+  content: "\ec83";
+}
+.icon-lan3:before {
+  content: "\ec84";
+}
+.icon-menu1:before {
+  content: "\ec85";
+}
+.icon-circle-small:before {
+  content: "\ec86";
+}
+.icon-menu2:before {
+  content: "\ec87";
+}
+.icon-menu3:before {
+  content: "\ec88";
+}
+.icon-menu4:before {
+  content: "\ec89";
+}
+.icon-menu5:before {
+  content: "\ec8a";
+}
+.icon-menu6:before {
+  content: "\ec8b";
+}
+.icon-menu7:before {
+  content: "\ec8c";
+}
+.icon-menu8:before {
+  content: "\ec8d";
+}
+.icon-menu9:before {
+  content: "\ec8e";
+}
+.icon-menu10:before {
+  content: "\ec8f";
+}
+.icon-cloud:before {
+  content: "\ec90";
+}
+.icon-cloud-download:before {
+  content: "\ec91";
+}
+.icon-cloud-upload:before {
+  content: "\ec92";
+}
+.icon-cloud-check:before {
+  content: "\ec93";
+}
+.icon-cloud2:before {
+  content: "\ec94";
+}
+.icon-cloud-download2:before {
+  content: "\ec95";
+}
+.icon-cloud-upload2:before {
+  content: "\ec96";
+}
+.icon-cloud-check2:before {
+  content: "\ec97";
+}
+.icon-download2:before {
+  content: "\ec98";
+}
+.icon-download3:before {
+  content: "\ec99";
+}
+.icon-upload2:before {
+  content: "\ec9a";
+}
+.icon-upload3:before {
+  content: "\ec9b";
+}
+.icon-import:before {
+  content: "\ec9c";
+}
+.icon-import2:before {
+  content: "\ec9d";
+}
+.icon-download4:before {
+  content: "\ec9e";
+}
+.icon-upload4:before {
+  content: "\ec9f";
+}
+.icon-download5:before {
+  content: "\eca0";
+}
+.icon-upload5:before {
+  content: "\eca1";
+}
+.icon-download6:before {
+  content: "\eca2";
+}
+.icon-upload6:before {
+  content: "\eca3";
+}
+.icon-download7:before {
+  content: "\eca4";
+}
+.icon-upload7:before {
+  content: "\eca5";
+}
+.icon-download8:before {
+  content: "\eca6";
+}
+.icon-upload8:before {
+  content: "\eca7";
+}
+.icon-download9:before {
+  content: "\eca8";
+}
+.icon-upload9:before {
+  content: "\eca9";
+}
+.icon-download10:before {
+  content: "\ecaa";
+}
+.icon-upload10:before {
+  content: "\ecab";
+}
+.icon-sphere1:before {
+  content: "\ecac";
+}
+.icon-sphere2:before {
+  content: "\ecad";
+}
+.icon-sphere3:before {
+  content: "\ecae";
+}
+.icon-planet:before {
+  content: "\ecaf";
+}
+.icon-planet2:before {
+  content: "\ecb0";
+}
+.icon-earth:before {
+  content: "\ecb1";
+}
+.icon-earth2:before {
+  content: "\ecb2";
+}
+.icon-earth3:before {
+  content: "\ecb3";
+}
+.icon-link:before {
+  content: "\ecb4";
+}
+.icon-unlink:before {
+  content: "\ecb5";
+}
+.icon-link2:before {
+  content: "\ecb6";
+}
+.icon-unlink2:before {
+  content: "\ecb7";
+}
+.icon-link3:before {
+  content: "\ecb8";
+}
+.icon-unlink3:before {
+  content: "\ecb9";
+}
+.icon-link4:before {
+  content: "\ecba";
+}
+.icon-unlink4:before {
+  content: "\ecbb";
+}
+.icon-link5:before {
+  content: "\ecbc";
+}
+.icon-unlink5:before {
+  content: "\ecbd";
+}
+.icon-anchor:before {
+  content: "\ecbe";
+}
+.icon-flag:before {
+  content: "\ecbf";
+}
+.icon-flag2:before {
+  content: "\ecc0";
+}
+.icon-flag3:before {
+  content: "\ecc1";
+}
+.icon-flag4:before {
+  content: "\ecc2";
+}
+.icon-flag5:before {
+  content: "\ecc3";
+}
+.icon-flag6:before {
+  content: "\ecc4";
+}
+.icon-flag7:before {
+  content: "\ecc5";
+}
+.icon-flag8:before {
+  content: "\ecc6";
+}
+.icon-attachment:before {
+  content: "\ecc7";
+}
+.icon-attachment2:before {
+  content: "\ecc8";
+}
+.icon-eye:before {
+  content: "\ecc9";
+}
+.icon-eye-plus:before {
+  content: "\ecca";
+}
+.icon-eye-minus:before {
+  content: "\eccb";
+}
+.icon-eye-blocked:before {
+  content: "\eccc";
+}
+.icon-eye2:before {
+  content: "\eccd";
+}
+.icon-eye-blocked2:before {
+  content: "\ecce";
+}
+.icon-eye3:before {
+  content: "\eccf";
+}
+.icon-eye-blocked3:before {
+  content: "\ecd0";
+}
+.icon-eye4:before {
+  content: "\ecd1";
+}
+.icon-bookmark2:before {
+  content: "\ecd2";
+}
+.icon-bookmark3:before {
+  content: "\ecd3";
+}
+.icon-bookmarks:before {
+  content: "\ecd4";
+}
+.icon-bookmark4:before {
+  content: "\ecd5";
+}
+.icon-spotlight2:before {
+  content: "\ecd6";
+}
+.icon-starburst:before {
+  content: "\ecd7";
+}
+.icon-snowflake:before {
+  content: "\ecd8";
+}
+.icon-temperature:before {
+  content: "\ecd9";
+}
+.icon-temperature2:before {
+  content: "\ecda";
+}
+.icon-weather-lightning:before {
+  content: "\ecdb";
+}
+.icon-weather-lightning2:before {
+  content: "\ecdc";
+}
+.icon-weather-rain:before {
+  content: "\ecdd";
+}
+.icon-weather-rain2:before {
+  content: "\ecde";
+}
+.icon-weather-snow:before {
+  content: "\ecdf";
+}
+.icon-weather-snow2:before {
+  content: "\ece0";
+}
+.icon-weather-cloud-wind:before {
+  content: "\ece1";
+}
+.icon-weather-cloud-wind2:before {
+  content: "\ece2";
+}
+.icon-weather-cloud-sun:before {
+  content: "\ece3";
+}
+.icon-weather-cloud-sun2:before {
+  content: "\ece4";
+}
+.icon-weather-cloudy:before {
+  content: "\ece5";
+}
+.icon-weather-cloudy2:before {
+  content: "\ece6";
+}
+.icon-weather-sun-wind:before {
+  content: "\ece7";
+}
+.icon-weather-sun-wind2:before {
+  content: "\ece8";
+}
+.icon-sun:before {
+  content: "\ece9";
+}
+.icon-sun2:before {
+  content: "\ecea";
+}
+.icon-moon:before {
+  content: "\eceb";
+}
+.icon-day-night:before {
+  content: "\ecec";
+}
+.icon-day-night2:before {
+  content: "\eced";
+}
+.icon-weather-windy:before {
+  content: "\ecee";
+}
+.icon-fan:before {
+  content: "\ecef";
+}
+.icon-umbrella:before {
+  content: "\ecf0";
+}
+.icon-sun3:before {
+  content: "\ecf1";
+}
+.icon-contrast:before {
+  content: "\ecf2";
+}
+.icon-brightness-contrast:before {
+  content: "\ecf3";
+}
+.icon-brightness-high:before {
+  content: "\ecf4";
+}
+.icon-brightness-medium:before {
+  content: "\ecf5";
+}
+.icon-brightness-low:before {
+  content: "\ecf6";
+}
+.icon-bed:before {
+  content: "\ecf7";
+}
+.icon-bed2:before {
+  content: "\ecf8";
+}
+.icon-furniture:before {
+  content: "\ecf9";
+}
+.icon-chair:before {
+  content: "\ecfa";
+}
+.icon-star-empty:before {
+  content: "\ecfb";
+}
+.icon-star-empty2:before {
+  content: "\ecfc";
+}
+.icon-star-full:before {
+  content: "\ecfd";
+}
+.icon-star-empty3:before {
+  content: "\ecfe";
+}
+.icon-star-half:before {
+  content: "\ecff";
+}
+.icon-star-full2:before {
+  content: "\ed00";
+}
+.icon-star:before {
+  content: "\ed01";
+}
+.icon-heart:before {
+  content: "\ed02";
+}
+.icon-heart2:before {
+  content: "\ed03";
+}
+.icon-heart3:before {
+  content: "\ed04";
+}
+.icon-heart4:before {
+  content: "\ed05";
+}
+.icon-heart-broken:before {
+  content: "\ed06";
+}
+.icon-heart5:before {
+  content: "\ed07";
+}
+.icon-heart6:before {
+  content: "\ed08";
+}
+.icon-heart-broken2:before {
+  content: "\ed09";
+}
+.icon-heart7:before {
+  content: "\ed0a";
+}
+.icon-heart8:before {
+  content: "\ed0b";
+}
+.icon-heart-broken3:before {
+  content: "\ed0c";
+}
+.icon-lips:before {
+  content: "\ed0d";
+}
+.icon-lips2:before {
+  content: "\ed0e";
+}
+.icon-thumbs-up:before {
+  content: "\ed0f";
+}
+.icon-thumbs-up2:before {
+  content: "\ed10";
+}
+.icon-thumbs-down:before {
+  content: "\ed11";
+}
+.icon-thumbs-down2:before {
+  content: "\ed12";
+}
+.icon-thumbs-up3:before {
+  content: "\ed13";
+}
+.icon-thumbs-down3:before {
+  content: "\ed14";
+}
+.icon-height:before {
+  content: "\ed15";
+}
+.icon-man:before {
+  content: "\ed16";
+}
+.icon-woman:before {
+  content: "\ed17";
+}
+.icon-man-woman:before {
+  content: "\ed18";
+}
+.icon-male:before {
+  content: "\ed19";
+}
+.icon-female:before {
+  content: "\ed1a";
+}
+.icon-peace:before {
+  content: "\ed1b";
+}
+.icon-yin-yang:before {
+  content: "\ed1c";
+}
+.icon-happy:before {
+  content: "\ed1d";
+}
+.icon-happy2:before {
+  content: "\ed1e";
+}
+.icon-smile:before {
+  content: "\ed1f";
+}
+.icon-smile2:before {
+  content: "\ed20";
+}
+.icon-tongue:before {
+  content: "\ed21";
+}
+.icon-tongue2:before {
+  content: "\ed22";
+}
+.icon-sad:before {
+  content: "\ed23";
+}
+.icon-sad2:before {
+  content: "\ed24";
+}
+.icon-wink:before {
+  content: "\ed25";
+}
+.icon-wink2:before {
+  content: "\ed26";
+}
+.icon-grin:before {
+  content: "\ed27";
+}
+.icon-grin2:before {
+  content: "\ed28";
+}
+.icon-cool:before {
+  content: "\ed29";
+}
+.icon-cool2:before {
+  content: "\ed2a";
+}
+.icon-angry:before {
+  content: "\ed2b";
+}
+.icon-angry2:before {
+  content: "\ed2c";
+}
+.icon-evil:before {
+  content: "\ed2d";
+}
+.icon-evil2:before {
+  content: "\ed2e";
+}
+.icon-shocked:before {
+  content: "\ed2f";
+}
+.icon-shocked2:before {
+  content: "\ed30";
+}
+.icon-baffled:before {
+  content: "\ed31";
+}
+.icon-baffled2:before {
+  content: "\ed32";
+}
+.icon-confused:before {
+  content: "\ed33";
+}
+.icon-confused2:before {
+  content: "\ed34";
+}
+.icon-neutral:before {
+  content: "\ed35";
+}
+.icon-neutral2:before {
+  content: "\ed36";
+}
+.icon-hipster:before {
+  content: "\ed37";
+}
+.icon-hipster2:before {
+  content: "\ed38";
+}
+.icon-wondering:before {
+  content: "\ed39";
+}
+.icon-wondering2:before {
+  content: "\ed3a";
+}
+.icon-sleepy:before {
+  content: "\ed3b";
+}
+.icon-sleepy2:before {
+  content: "\ed3c";
+}
+.icon-frustrated:before {
+  content: "\ed3d";
+}
+.icon-frustrated2:before {
+  content: "\ed3e";
+}
+.icon-crying:before {
+  content: "\ed3f";
+}
+.icon-crying2:before {
+  content: "\ed40";
+}
+.icon-cursor:before {
+  content: "\ed41";
+}
+.icon-cursor2:before {
+  content: "\ed42";
+}
+.icon-lasso:before {
+  content: "\ed43";
+}
+.icon-lasso2:before {
+  content: "\ed44";
+}
+.icon-select:before {
+  content: "\ed45";
+}
+.icon-select2:before {
+  content: "\ed46";
+}
+.icon-point-up:before {
+  content: "\ed47";
+}
+.icon-point-right:before {
+  content: "\ed48";
+}
+.icon-point-down:before {
+  content: "\ed49";
+}
+.icon-point-left:before {
+  content: "\ed4a";
+}
+.icon-pointer:before {
+  content: "\ed4b";
+}
+.icon-reminder:before {
+  content: "\ed4c";
+}
+.icon-drag-left-right:before {
+  content: "\ed4d";
+}
+.icon-drag-left:before {
+  content: "\ed4e";
+}
+.icon-drag-right:before {
+  content: "\ed4f";
+}
+.icon-touch:before {
+  content: "\ed50";
+}
+.icon-multitouch:before {
+  content: "\ed51";
+}
+.icon-touch-zoom:before {
+  content: "\ed52";
+}
+.icon-touch-pinch:before {
+  content: "\ed53";
+}
+.icon-hand:before {
+  content: "\ed54";
+}
+.icon-grab:before {
+  content: "\ed55";
+}
+.icon-stack-empty:before {
+  content: "\ed56";
+}
+.icon-stack-plus:before {
+  content: "\ed57";
+}
+.icon-stack-minus:before {
+  content: "\ed58";
+}
+.icon-stack-star:before {
+  content: "\ed59";
+}
+.icon-stack-picture:before {
+  content: "\ed5a";
+}
+.icon-stack-down:before {
+  content: "\ed5b";
+}
+.icon-stack-up:before {
+  content: "\ed5c";
+}
+.icon-stack-cancel:before {
+  content: "\ed5d";
+}
+.icon-stack-check:before {
+  content: "\ed5e";
+}
+.icon-stack-text:before {
+  content: "\ed5f";
+}
+.icon-stack-clubs:before {
+  content: "\ed60";
+}
+.icon-stack-spades:before {
+  content: "\ed61";
+}
+.icon-stack-hearts:before {
+  content: "\ed62";
+}
+.icon-stack-diamonds:before {
+  content: "\ed63";
+}
+.icon-stack-user:before {
+  content: "\ed64";
+}
+.icon-stack4:before {
+  content: "\ed65";
+}
+.icon-stack-music:before {
+  content: "\ed66";
+}
+.icon-stack-play:before {
+  content: "\ed67";
+}
+.icon-move:before {
+  content: "\ed68";
+}
+.icon-dots:before {
+  content: "\ed69";
+}
+.icon-warning:before {
+  content: "\ed6a";
+}
+.icon-warning2:before {
+  content: "\ed6b";
+}
+.icon-notification:before {
+  content: "\ed6c";
+}
+.icon-notification2:before {
+  content: "\ed6d";
+}
+.icon-question:before {
+  content: "\ed6e";
+}
+.icon-question2:before {
+  content: "\ed6f";
+}
+.icon-question3:before {
+  content: "\ed70";
+}
+.icon-question4:before {
+  content: "\ed71";
+}
+.icon-question5:before {
+  content: "\ed72";
+}
+.icon-question6:before {
+  content: "\ed73";
+}
+.icon-plus1:before {
+  content: "\ed74";
+}
+.icon-minus1:before {
+  content: "\ed75";
+}
+.icon-plus21:before {
+  content: "\ed76";
+}
+.icon-minus2:before {
+  content: "\ed77";
+}
+.icon-plus3:before {
+  content: "\ed78";
+}
+.icon-minus3:before {
+  content: "\ed79";
+}
+.icon-plus-circle:before {
+  content: "\ed7a";
+}
+.icon-minus-circle:before {
+  content: "\ed7b";
+}
+.icon-plus-circle2:before {
+  content: "\ed7c";
+}
+.icon-minus-circle2:before {
+  content: "\ed7d";
+}
+.icon-info:before {
+  content: "\ed7e";
+}
+.icon-info2:before {
+  content: "\ed7f";
+}
+.icon-cancel-circle:before {
+  content: "\ed80";
+}
+.icon-cancel-circle2:before {
+  content: "\ed81";
+}
+.icon-blocked:before {
+  content: "\ed82";
+}
+.icon-cancel-square:before {
+  content: "\ed83";
+}
+.icon-cancel-square2:before {
+  content: "\ed84";
+}
+.icon-cancel:before {
+  content: "\ed85";
+}
+.icon-spam:before {
+  content: "\ed86";
+}
+.icon-cross:before {
+  content: "\ed87";
+}
+.icon-cross2:before {
+  content: "\ed88";
+}
+.icon-cross3:before {
+  content: "\ed89";
+}
+.icon-checkmark1:before {
+  content: "\ed8a";
+}
+.icon-checkmark2:before {
+  content: "\ed8b";
+}
+.icon-checkmark3:before {
+  content: "\ed8c";
+}
+.icon-checkmark4:before {
+  content: "\ed8d";
+}
+.icon-checkmark5:before {
+  content: "\ed8e";
+}
+.icon-spell-check:before {
+  content: "\ed8f";
+}
+.icon-spell-check2:before {
+  content: "\ed90";
+}
+.icon-enter:before {
+  content: "\ed91";
+}
+.icon-exit:before {
+  content: "\ed92";
+}
+.icon-enter2:before {
+  content: "\ed93";
+}
+.icon-exit2:before {
+  content: "\ed94";
+}
+.icon-enter3:before {
+  content: "\ed95";
+}
+.icon-exit3:before {
+  content: "\ed96";
+}
+.icon-wall:before {
+  content: "\ed97";
+}
+.icon-fence:before {
+  content: "\ed98";
+}
+.icon-play3:before {
+  content: "\ed99";
+}
+.icon-pause:before {
+  content: "\ed9a";
+}
+.icon-stop:before {
+  content: "\ed9b";
+}
+.icon-previous:before {
+  content: "\ed9c";
+}
+.icon-next:before {
+  content: "\ed9d";
+}
+.icon-backward:before {
+  content: "\ed9e";
+}
+.icon-forward2:before {
+  content: "\ed9f";
+}
+.icon-play4:before {
+  content: "\eda0";
+}
+.icon-pause2:before {
+  content: "\eda1";
+}
+.icon-stop2:before {
+  content: "\eda2";
+}
+.icon-backward2:before {
+  content: "\eda3";
+}
+.icon-forward3:before {
+  content: "\eda4";
+}
+.icon-first:before {
+  content: "\eda5";
+}
+.icon-last:before {
+  content: "\eda6";
+}
+.icon-previous2:before {
+  content: "\eda7";
+}
+.icon-next2:before {
+  content: "\eda8";
+}
+.icon-eject:before {
+  content: "\eda9";
+}
+.icon-volume-high:before {
+  content: "\edaa";
+}
+.icon-volume-medium:before {
+  content: "\edab";
+}
+.icon-volume-low:before {
+  content: "\edac";
+}
+.icon-volume-mute:before {
+  content: "\edad";
+}
+.icon-speaker-left:before {
+  content: "\edae";
+}
+.icon-speaker-right:before {
+  content: "\edaf";
+}
+.icon-volume-mute2:before {
+  content: "\edb0";
+}
+.icon-volume-increase:before {
+  content: "\edb1";
+}
+.icon-volume-decrease:before {
+  content: "\edb2";
+}
+.icon-volume-high2:before {
+  content: "\edb3";
+}
+.icon-volume-medium2:before {
+  content: "\edb4";
+}
+.icon-volume-medium3:before {
+  content: "\edb5";
+}
+.icon-volume-low2:before {
+  content: "\edb6";
+}
+.icon-volume-mute3:before {
+  content: "\edb7";
+}
+.icon-volume-increase2:before {
+  content: "\edb8";
+}
+.icon-volume-decrease2:before {
+  content: "\edb9";
+}
+.icon-volume-decrease3:before {
+  content: "\edba";
+}
+.icon-volume-5:before {
+  content: "\edbb";
+}
+.icon-volume-4:before {
+  content: "\edbc";
+}
+.icon-volume-3:before {
+  content: "\edbd";
+}
+.icon-volume-2:before {
+  content: "\edbe";
+}
+.icon-volume-1:before {
+  content: "\edbf";
+}
+.icon-volume-0:before {
+  content: "\edc0";
+}
+.icon-volume-mute4:before {
+  content: "\edc1";
+}
+.icon-volume-mute5:before {
+  content: "\edc2";
+}
+.icon-loop:before {
+  content: "\edc3";
+}
+.icon-loop2:before {
+  content: "\edc4";
+}
+.icon-loop3:before {
+  content: "\edc5";
+}
+.icon-infinite-square:before {
+  content: "\edc6";
+}
+.icon-infinite:before {
+  content: "\edc7";
+}
+.icon-infinite2:before {
+  content: "\edc8";
+}
+.icon-loop4:before {
+  content: "\edc9";
+}
+.icon-shuffle:before {
+  content: "\edca";
+}
+.icon-shuffle2:before {
+  content: "\edcb";
+}
+.icon-wave:before {
+  content: "\edcc";
+}
+.icon-wave2:before {
+  content: "\edcd";
+}
+.icon-split:before {
+  content: "\edce";
+}
+.icon-merge:before {
+  content: "\edcf";
+}
+.icon-first2:before {
+  content: "\edd0";
+}
+.icon-last2:before {
+  content: "\edd1";
+}
+.icon-arrow-up1:before {
+  content: "\edd2";
+}
+.icon-arrow-up21:before {
+  content: "\edd3";
+}
+.icon-arrow-up31:before {
+  content: "\edd4";
+}
+.icon-arrow-up4:before {
+  content: "\edd5";
+}
+.icon-arrow-right1:before {
+  content: "\edd6";
+}
+.icon-arrow-right21:before {
+  content: "\edd7";
+}
+.icon-arrow-right31:before {
+  content: "\edd8";
+}
+.icon-arrow-right4:before {
+  content: "\edd9";
+}
+.icon-arrow-down1:before {
+  content: "\edda";
+}
+.icon-arrow-down21:before {
+  content: "\eddb";
+}
+.icon-arrow-down31:before {
+  content: "\eddc";
+}
+.icon-arrow-down4:before {
+  content: "\eddd";
+}
+.icon-arrow-left1:before {
+  content: "\edde";
+}
+.icon-arrow-left21:before {
+  content: "\eddf";
+}
+.icon-arrow-left31:before {
+  content: "\ede0";
+}
+.icon-arrow-left4:before {
+  content: "\ede1";
+}
+.icon-arrow-up5:before {
+  content: "\ede2";
+}
+.icon-arrow-right5:before {
+  content: "\ede3";
+}
+.icon-arrow-down5:before {
+  content: "\ede4";
+}
+.icon-arrow-left5:before {
+  content: "\ede5";
+}
+.icon-arrow-up-left:before {
+  content: "\ede6";
+}
+.icon-arrow-up6:before {
+  content: "\ede7";
+}
+.icon-arrow-up-right:before {
+  content: "\ede8";
+}
+.icon-arrow-right6:before {
+  content: "\ede9";
+}
+.icon-arrow-down-right:before {
+  content: "\edea";
+}
+.icon-arrow-down6:before {
+  content: "\edeb";
+}
+.icon-arrow-down-left:before {
+  content: "\edec";
+}
+.icon-arrow-left6:before {
+  content: "\eded";
+}
+.icon-arrow-up-left2:before {
+  content: "\edee";
+}
+.icon-arrow-up7:before {
+  content: "\edef";
+}
+.icon-arrow-up-right2:before {
+  content: "\edf0";
+}
+.icon-arrow-right7:before {
+  content: "\edf1";
+}
+.icon-arrow-down-right2:before {
+  content: "\edf2";
+}
+.icon-arrow-down7:before {
+  content: "\edf3";
+}
+.icon-arrow-down-left2:before {
+  content: "\edf4";
+}
+.icon-arrow-left7:before {
+  content: "\edf5";
+}
+.icon-arrow-up-left3:before {
+  content: "\edf6";
+}
+.icon-arrow-up8:before {
+  content: "\edf7";
+}
+.icon-arrow-up-right3:before {
+  content: "\edf8";
+}
+.icon-arrow-right8:before {
+  content: "\edf9";
+}
+.icon-arrow-down-right3:before {
+  content: "\edfa";
+}
+.icon-arrow-down8:before {
+  content: "\edfb";
+}
+.icon-arrow-down-left3:before {
+  content: "\edfc";
+}
+.icon-arrow-left8:before {
+  content: "\edfd";
+}
+.icon-circle-up:before {
+  content: "\edfe";
+}
+.icon-circle-right:before {
+  content: "\edff";
+}
+.icon-circle-down:before {
+  content: "\ee00";
+}
+.icon-circle-left:before {
+  content: "\ee01";
+}
+.icon-circle-up2:before {
+  content: "\ee02";
+}
+.icon-circle-right2:before {
+  content: "\ee03";
+}
+.icon-circle-down2:before {
+  content: "\ee04";
+}
+.icon-circle-left2:before {
+  content: "\ee05";
+}
+.icon-circle-up-left:before {
+  content: "\ee06";
+}
+.icon-circle-up3:before {
+  content: "\ee07";
+}
+.icon-circle-up-right:before {
+  content: "\ee08";
+}
+.icon-circle-right3:before {
+  content: "\ee09";
+}
+.icon-circle-down-right:before {
+  content: "\ee0a";
+}
+.icon-circle-down3:before {
+  content: "\ee0b";
+}
+.icon-circle-down-left:before {
+  content: "\ee0c";
+}
+.icon-circle-left3:before {
+  content: "\ee0d";
+}
+.icon-circle-up-left2:before {
+  content: "\ee0e";
+}
+.icon-circle-up4:before {
+  content: "\ee0f";
+}
+.icon-circle-up-right2:before {
+  content: "\ee10";
+}
+.icon-circle-right4:before {
+  content: "\ee11";
+}
+.icon-circle-down-right2:before {
+  content: "\ee12";
+}
+.icon-circle-down4:before {
+  content: "\ee13";
+}
+.icon-circle-down-left2:before {
+  content: "\ee14";
+}
+.icon-circle-left4:before {
+  content: "\ee15";
+}
+.icon-arrow-resize:before {
+  content: "\ee16";
+}
+.icon-arrow-resize2:before {
+  content: "\ee17";
+}
+.icon-arrow-resize3:before {
+  content: "\ee18";
+}
+.icon-arrow-resize4:before {
+  content: "\ee19";
+}
+.icon-arrow-resize5:before {
+  content: "\ee1a";
+}
+.icon-arrow-resize6:before {
+  content: "\ee1b";
+}
+.icon-arrow-resize7:before {
+  content: "\ee1c";
+}
+.icon-arrow-resize8:before {
+  content: "\ee1d";
+}
+.icon-square-up-left:before {
+  content: "\ee1e";
+}
+.icon-square-up:before {
+  content: "\ee1f";
+}
+.icon-square-up-right:before {
+  content: "\ee20";
+}
+.icon-square-right:before {
+  content: "\ee21";
+}
+.icon-square-down-right:before {
+  content: "\ee22";
+}
+.icon-square-down:before {
+  content: "\ee23";
+}
+.icon-square-down-left:before {
+  content: "\ee24";
+}
+.icon-square-left:before {
+  content: "\ee25";
+}
+.icon-arrow-up9:before {
+  content: "\ee26";
+}
+.icon-arrow-right9:before {
+  content: "\ee27";
+}
+.icon-arrow-down9:before {
+  content: "\ee28";
+}
+.icon-arrow-left9:before {
+  content: "\ee29";
+}
+.icon-arrow-up10:before {
+  content: "\ee2a";
+}
+.icon-arrow-right10:before {
+  content: "\ee2b";
+}
+.icon-arrow-down10:before {
+  content: "\ee2c";
+}
+.icon-arrow-left10:before {
+  content: "\ee2d";
+}
+.icon-arrow-up-left4:before {
+  content: "\ee2e";
+}
+.icon-arrow-up11:before {
+  content: "\ee2f";
+}
+.icon-arrow-up-right4:before {
+  content: "\ee30";
+}
+.icon-arrow-right11:before {
+  content: "\ee31";
+}
+.icon-arrow-down-right4:before {
+  content: "\ee32";
+}
+.icon-arrow-down11:before {
+  content: "\ee33";
+}
+.icon-arrow-down-left4:before {
+  content: "\ee34";
+}
+.icon-arrow-left11:before {
+  content: "\ee35";
+}
+.icon-arrow-up-left5:before {
+  content: "\ee36";
+}
+.icon-arrow-up12:before {
+  content: "\ee37";
+}
+.icon-arrow-up-right5:before {
+  content: "\ee38";
+}
+.icon-arrow-right12:before {
+  content: "\ee39";
+}
+.icon-arrow-down-right5:before {
+  content: "\ee3a";
+}
+.icon-arrow-down12:before {
+  content: "\ee3b";
+}
+.icon-arrow-down-left5:before {
+  content: "\ee3c";
+}
+.icon-arrow-left12:before {
+  content: "\ee3d";
+}
+.icon-arrow-up13:before {
+  content: "\ee3e";
+}
+.icon-arrow-right13:before {
+  content: "\ee3f";
+}
+.icon-arrow-down13:before {
+  content: "\ee40";
+}
+.icon-arrow-left13:before {
+  content: "\ee41";
+}
+.icon-arrow-up14:before {
+  content: "\ee42";
+}
+.icon-arrow-right14:before {
+  content: "\ee43";
+}
+.icon-arrow-down14:before {
+  content: "\ee44";
+}
+.icon-arrow-left14:before {
+  content: "\ee45";
+}
+.icon-circle-up5:before {
+  content: "\ee46";
+}
+.icon-circle-right5:before {
+  content: "\ee47";
+}
+.icon-circle-down5:before {
+  content: "\ee48";
+}
+.icon-circle-left5:before {
+  content: "\ee49";
+}
+.icon-circle-up6:before {
+  content: "\ee4a";
+}
+.icon-circle-right6:before {
+  content: "\ee4b";
+}
+.icon-circle-down6:before {
+  content: "\ee4c";
+}
+.icon-circle-left6:before {
+  content: "\ee4d";
+}
+.icon-arrow-up15:before {
+  content: "\ee4e";
+}
+.icon-arrow-right15:before {
+  content: "\ee4f";
+}
+.icon-arrow-down15:before {
+  content: "\ee50";
+}
+.icon-arrow-left15:before {
+  content: "\ee51";
+}
+.icon-arrow-up16:before {
+  content: "\ee52";
+}
+.icon-arrow-right16:before {
+  content: "\ee53";
+}
+.icon-arrow-down16:before {
+  content: "\ee54";
+}
+.icon-arrow-left16:before {
+  content: "\ee55";
+}
+.icon-menu-open:before {
+  content: "\ee56";
+}
+.icon-menu-open2:before {
+  content: "\ee57";
+}
+.icon-menu-close1:before {
+  content: "\ee58";
+}
+.icon-menu-close2:before {
+  content: "\ee59";
+}
+.icon-enter4:before {
+  content: "\ee5a";
+}
+.icon-enter5:before {
+  content: "\ee5b";
+}
+.icon-esc:before {
+  content: "\ee5c";
+}
+.icon-enter6:before {
+  content: "\ee5d";
+}
+.icon-backspace:before {
+  content: "\ee5e";
+}
+.icon-backspace2:before {
+  content: "\ee5f";
+}
+.icon-tab:before {
+  content: "\ee60";
+}
+.icon-transmission:before {
+  content: "\ee61";
+}
+.icon-transmission2:before {
+  content: "\ee62";
+}
+.icon-sort:before {
+  content: "\ee63";
+}
+.icon-sort2:before {
+  content: "\ee64";
+}
+.icon-move-up:before {
+  content: "\ee65";
+}
+.icon-move-down:before {
+  content: "\ee66";
+}
+.icon-sort-alpha-asc:before {
+  content: "\ee67";
+}
+.icon-sort-alpha-desc:before {
+  content: "\ee68";
+}
+.icon-sort-numeric-asc:before {
+  content: "\ee69";
+}
+.icon-sort-numberic-desc:before {
+  content: "\ee6a";
+}
+.icon-sort-amount-asc:before {
+  content: "\ee6b";
+}
+.icon-sort-amount-desc:before {
+  content: "\ee6c";
+}
+.icon-sort-time-asc:before {
+  content: "\ee6d";
+}
+.icon-sort-time-desc:before {
+  content: "\ee6e";
+}
+.icon-battery-6:before {
+  content: "\ee6f";
+}
+.icon-battery-5:before {
+  content: "\ee70";
+}
+.icon-battery-4:before {
+  content: "\ee71";
+}
+.icon-battery-3:before {
+  content: "\ee72";
+}
+.icon-battery-2:before {
+  content: "\ee73";
+}
+.icon-battery-1:before {
+  content: "\ee74";
+}
+.icon-battery-0:before {
+  content: "\ee75";
+}
+.icon-battery-charging:before {
+  content: "\ee76";
+}
+.icon-key-keyboard:before {
+  content: "\ee77";
+}
+.icon-key-A:before {
+  content: "\ee78";
+}
+.icon-key-up:before {
+  content: "\ee79";
+}
+.icon-key-right:before {
+  content: "\ee7a";
+}
+.icon-key-down:before {
+  content: "\ee7b";
+}
+.icon-key-left:before {
+  content: "\ee7c";
+}
+.icon-command:before {
+  content: "\ee7d";
+}
+.icon-shift:before {
+  content: "\ee7e";
+}
+.icon-ctrl:before {
+  content: "\ee7f";
+}
+.icon-opt:before {
+  content: "\ee80";
+}
+.icon-checkbox-checked:before {
+  content: "\ee81";
+}
+.icon-checkbox-unchecked:before {
+  content: "\ee82";
+}
+.icon-checkbox-partial:before {
+  content: "\ee83";
+}
+.icon-square:before {
+  content: "\ee84";
+}
+.icon-triangle:before {
+  content: "\ee85";
+}
+.icon-triangle2:before {
+  content: "\ee86";
+}
+.icon-diamond3:before {
+  content: "\ee87";
+}
+.icon-diamond4:before {
+  content: "\ee88";
+}
+.icon-checkbox-checked2:before {
+  content: "\ee89";
+}
+.icon-checkbox-unchecked2:before {
+  content: "\ee8a";
+}
+.icon-checkbox-partial2:before {
+  content: "\ee8b";
+}
+.icon-radio-checked:before {
+  content: "\ee8c";
+}
+.icon-radio-checked2:before {
+  content: "\ee8d";
+}
+.icon-radio-unchecked:before {
+  content: "\ee8e";
+}
+.icon-toggle-on:before {
+  content: "\ee8f";
+}
+.icon-toggle-off:before {
+  content: "\ee90";
+}
+.icon-checkmark-circle:before {
+  content: "\ee91";
+}
+.icon-circle:before {
+  content: "\ee92";
+}
+.icon-circle2:before {
+  content: "\ee93";
+}
+.icon-circles:before {
+  content: "\ee94";
+}
+.icon-circles2:before {
+  content: "\ee95";
+}
+.icon-crop:before {
+  content: "\ee96";
+}
+.icon-crop2:before {
+  content: "\ee97";
+}
+.icon-make-group:before {
+  content: "\ee98";
+}
+.icon-ungroup:before {
+  content: "\ee99";
+}
+.icon-vector:before {
+  content: "\ee9a";
+}
+.icon-vector2:before {
+  content: "\ee9b";
+}
+.icon-rulers:before {
+  content: "\ee9c";
+}
+.icon-ruler:before {
+  content: "\ee9d";
+}
+.icon-pencil-ruler:before {
+  content: "\ee9e";
+}
+.icon-scissors:before {
+  content: "\ee9f";
+}
+.icon-scissors2:before {
+  content: "\eea0";
+}
+.icon-scissors3:before {
+  content: "\eea1";
+}
+.icon-haircut:before {
+  content: "\eea2";
+}
+.icon-comb:before {
+  content: "\eea3";
+}
+.icon-filter:before {
+  content: "\eea4";
+}
+.icon-filter2:before {
+  content: "\eea5";
+}
+.icon-filter3:before {
+  content: "\eea6";
+}
+.icon-filter4:before {
+  content: "\eea7";
+}
+.icon-font:before {
+  content: "\eea8";
+}
+.icon-ampersand:before {
+  content: "\eea9";
+}
+.icon-ligature:before {
+  content: "\eeaa";
+}
+.icon-ligature2:before {
+  content: "\eeab";
+}
+.icon-font-size:before {
+  content: "\eeac";
+}
+.icon-typography:before {
+  content: "\eead";
+}
+.icon-text-height:before {
+  content: "\eeae";
+}
+.icon-text-width:before {
+  content: "\eeaf";
+}
+.icon-height2:before {
+  content: "\eeb0";
+}
+.icon-width:before {
+  content: "\eeb1";
+}
+.icon-bold:before {
+  content: "\eeb2";
+}
+.icon-underline:before {
+  content: "\eeb3";
+}
+.icon-italic:before {
+  content: "\eeb4";
+}
+.icon-strikethrough:before {
+  content: "\eeb5";
+}
+.icon-strikethrough2:before {
+  content: "\eeb6";
+}
+.icon-font-size2:before {
+  content: "\eeb7";
+}
+.icon-bold2:before {
+  content: "\eeb8";
+}
+.icon-underline2:before {
+  content: "\eeb9";
+}
+.icon-italic2:before {
+  content: "\eeba";
+}
+.icon-strikethrough3:before {
+  content: "\eebb";
+}
+.icon-omega:before {
+  content: "\eebc";
+}
+.icon-sigma:before {
+  content: "\eebd";
+}
+.icon-nbsp:before {
+  content: "\eebe";
+}
+.icon-page-break:before {
+  content: "\eebf";
+}
+.icon-page-break2:before {
+  content: "\eec0";
+}
+.icon-superscript:before {
+  content: "\eec1";
+}
+.icon-subscript:before {
+  content: "\eec2";
+}
+.icon-superscript2:before {
+  content: "\eec3";
+}
+.icon-subscript2:before {
+  content: "\eec4";
+}
+.icon-text-color:before {
+  content: "\eec5";
+}
+.icon-highlight:before {
+  content: "\eec6";
+}
+.icon-pagebreak:before {
+  content: "\eec7";
+}
+.icon-clear-formatting:before {
+  content: "\eec8";
+}
+.icon-table:before {
+  content: "\eec9";
+}
+.icon-table2:before {
+  content: "\eeca";
+}
+.icon-insert-template:before {
+  content: "\eecb";
+}
+.icon-pilcrow:before {
+  content: "\eecc";
+}
+.icon-ltr:before {
+  content: "\eecd";
+}
+.icon-rtl:before {
+  content: "\eece";
+}
+.icon-ltr2:before {
+  content: "\eecf";
+}
+.icon-rtl2:before {
+  content: "\eed0";
+}
+.icon-section:before {
+  content: "\eed1";
+}
+.icon-paragraph-left:before {
+  content: "\eed2";
+}
+.icon-paragraph-center:before {
+  content: "\eed3";
+}
+.icon-paragraph-right:before {
+  content: "\eed4";
+}
+.icon-paragraph-justify:before {
+  content: "\eed5";
+}
+.icon-paragraph-left2:before {
+  content: "\eed6";
+}
+.icon-paragraph-center2:before {
+  content: "\eed7";
+}
+.icon-paragraph-right2:before {
+  content: "\eed8";
+}
+.icon-paragraph-justify2:before {
+  content: "\eed9";
+}
+.icon-indent-increase:before {
+  content: "\eeda";
+}
+.icon-indent-decrease:before {
+  content: "\eedb";
+}
+.icon-paragraph-left3:before {
+  content: "\eedc";
+}
+.icon-paragraph-center3:before {
+  content: "\eedd";
+}
+.icon-paragraph-right3:before {
+  content: "\eede";
+}
+.icon-paragraph-justify3:before {
+  content: "\eedf";
+}
+.icon-indent-increase2:before {
+  content: "\eee0";
+}
+.icon-indent-decrease2:before {
+  content: "\eee1";
+}
+.icon-share:before {
+  content: "\eee2";
+}
+.icon-share2:before {
+  content: "\eee3";
+}
+.icon-new-tab:before {
+  content: "\eee4";
+}
+.icon-new-tab2:before {
+  content: "\eee5";
+}
+.icon-popout:before {
+  content: "\eee6";
+}
+.icon-embed:before {
+  content: "\eee7";
+}
+.icon-embed2:before {
+  content: "\eee8";
+}
+.icon-markup:before {
+  content: "\eee9";
+}
+.icon-regexp:before {
+  content: "\eeea";
+}
+.icon-regexp2:before {
+  content: "\eeeb";
+}
+.icon-code:before {
+  content: "\eeec";
+}
+.icon-circle-css:before {
+  content: "\eeed";
+}
+.icon-circle-code:before {
+  content: "\eeee";
+}
+.icon-terminal:before {
+  content: "\eeef";
+}
+.icon-unicode:before {
+  content: "\eef0";
+}
+.icon-seven-segment-0:before {
+  content: "\eef1";
+}
+.icon-seven-segment-1:before {
+  content: "\eef2";
+}
+.icon-seven-segment-2:before {
+  content: "\eef3";
+}
+.icon-seven-segment-3:before {
+  content: "\eef4";
+}
+.icon-seven-segment-4:before {
+  content: "\eef5";
+}
+.icon-seven-segment-5:before {
+  content: "\eef6";
+}
+.icon-seven-segment-6:before {
+  content: "\eef7";
+}
+.icon-seven-segment-7:before {
+  content: "\eef8";
+}
+.icon-seven-segment-8:before {
+  content: "\eef9";
+}
+.icon-seven-segment-9:before {
+  content: "\eefa";
+}
+.icon-share3:before {
+  content: "\eefb";
+}
+.icon-share4:before {
+  content: "\eefc";
+}
+.icon-mail:before {
+  content: "\eefd";
+}
+.icon-mail2:before {
+  content: "\eefe";
+}
+.icon-mail3:before {
+  content: "\eeff";
+}
+.icon-mail4:before {
+  content: "\ef00";
+}
+.icon-amazon:before {
+  content: "\ef01";
+}
+.icon-google:before {
+  content: "\ef02";
+}
+.icon-google2:before {
+  content: "\ef03";
+}
+.icon-google3:before {
+  content: "\ef04";
+}
+.icon-google-plus:before {
+  content: "\ef05";
+}
+.icon-google-plus2:before {
+  content: "\ef06";
+}
+.icon-google-plus3:before {
+  content: "\ef07";
+}
+.icon-hangouts:before {
+  content: "\ef08";
+}
+.icon-google-drive:before {
+  content: "\ef09";
+}
+.icon-facebook1:before {
+  content: "\ef0a";
+}
+.icon-facebook2:before {
+  content: "\ef0b";
+}
+.icon-whatsapp:before {
+  content: "\ef0c";
+}
+.icon-spotify:before {
+  content: "\ef0d";
+}
+.icon-telegram:before {
+  content: "\ef0e";
+}
+.icon-twitter1:before {
+  content: "\ef0f";
+}
+.icon-vine:before {
+  content: "\ef10";
+}
+.icon-vk:before {
+  content: "\ef11";
+}
+.icon-renren:before {
+  content: "\ef12";
+}
+.icon-sina-weibo:before {
+  content: "\ef13";
+}
+.icon-rss:before {
+  content: "\ef14";
+}
+.icon-rss2:before {
+  content: "\ef15";
+}
+.icon-youtube1:before {
+  content: "\ef16";
+}
+.icon-youtube21:before {
+  content: "\ef17";
+}
+.icon-twitch:before {
+  content: "\ef18";
+}
+.icon-vimeo1:before {
+  content: "\ef19";
+}
+.icon-vimeo2:before {
+  content: "\ef1a";
+}
+.icon-lanyrd:before {
+  content: "\ef1b";
+}
+.icon-flickr1:before {
+  content: "\ef1c";
+}
+.icon-flickr21:before {
+  content: "\ef1d";
+}
+.icon-flickr3:before {
+  content: "\ef1e";
+}
+.icon-flickr4:before {
+  content: "\ef1f";
+}
+.icon-dribbble:before {
+  content: "\ef20";
+}
+.icon-behance:before {
+  content: "\ef21";
+}
+.icon-behance2:before {
+  content: "\ef22";
+}
+.icon-deviantart:before {
+  content: "\ef23";
+}
+.icon-500px:before {
+  content: "\ef24";
+}
+.icon-steam:before {
+  content: "\ef25";
+}
+.icon-steam2:before {
+  content: "\ef26";
+}
+.icon-dropbox:before {
+  content: "\ef27";
+}
+.icon-onedrive:before {
+  content: "\ef28";
+}
+.icon-github:before {
+  content: "\ef29";
+}
+.icon-npm:before {
+  content: "\ef2a";
+}
+.icon-basecamp:before {
+  content: "\ef2b";
+}
+.icon-trello:before {
+  content: "\ef2c";
+}
+.icon-wordpress:before {
+  content: "\ef2d";
+}
+.icon-joomla:before {
+  content: "\ef2e";
+}
+.icon-ello:before {
+  content: "\ef2f";
+}
+.icon-blogger1:before {
+  content: "\ef30";
+}
+.icon-blogger2:before {
+  content: "\ef31";
+}
+.icon-tumblr1:before {
+  content: "\ef32";
+}
+.icon-tumblr2:before {
+  content: "\ef33";
+}
+.icon-yahoo:before {
+  content: "\ef34";
+}
+.icon-yahoo2:before {
+  content: "\ef35";
+}
+.icon-tux:before {
+  content: "\ef36";
+}
+.icon-appleinc:before {
+  content: "\ef37";
+}
+.icon-finder:before {
+  content: "\ef38";
+}
+.icon-android:before {
+  content: "\ef39";
+}
+.icon-windows:before {
+  content: "\ef3a";
+}
+.icon-windows8:before {
+  content: "\ef3b";
+}
+.icon-soundcloud:before {
+  content: "\ef3c";
+}
+.icon-soundcloud2:before {
+  content: "\ef3d";
+}
+.icon-skype:before {
+  content: "\ef3e";
+}
+.icon-reddit:before {
+  content: "\ef3f";
+}
+.icon-hackernews:before {
+  content: "\ef40";
+}
+.icon-wikipedia:before {
+  content: "\ef41";
+}
+.icon-linkedin1:before {
+  content: "\ef42";
+}
+.icon-linkedin2:before {
+  content: "\ef43";
+}
+.icon-lastfm:before {
+  content: "\ef44";
+}
+.icon-lastfm2:before {
+  content: "\ef45";
+}
+.icon-delicious:before {
+  content: "\ef46";
+}
+.icon-stumbleupon:before {
+  content: "\ef47";
+}
+.icon-stumbleupon2:before {
+  content: "\ef48";
+}
+.icon-stackoverflow:before {
+  content: "\ef49";
+}
+.icon-pinterest1:before {
+  content: "\ef4a";
+}
+.icon-pinterest2:before {
+  content: "\ef4c";
+}
+.icon-xing:before {
+  content: "\ef4d";
+}
+.icon-xing2:before {
+  content: "\ef4e";
+}
+.icon-flattr:before {
+  content: "\ef4f";
+}
+.icon-foursquare:before {
+  content: "\ef50";
+}
+.icon-yelp:before {
+  content: "\ef51";
+}
+.icon-paypal:before {
+  content: "\ef52";
+}
+.icon-chrome:before {
+  content: "\ef53";
+}
+.icon-firefox:before {
+  content: "\ef54";
+}
+.icon-IE:before {
+  content: "\ef55";
+}
+.icon-edge:before {
+  content: "\ef56";
+}
+.icon-safari:before {
+  content: "\ef57";
+}
+.icon-opera:before {
+  content: "\ef58";
+}
+.icon-file-pdf:before {
+  content: "\ef59";
+}
+.icon-file-openoffice:before {
+  content: "\ef5a";
+}
+.icon-file-word:before {
+  content: "\ef5b";
+}
+.icon-file-excel:before {
+  content: "\ef5c";
+}
+.icon-libreoffice:before {
+  content: "\ef5d";
+}
+.icon-html-five:before {
+  content: "\ef5e";
+}
+.icon-html-five2:before {
+  content: "\ef5f";
+}
+.icon-css3:before {
+  content: "\ef60";
+}
+.icon-git:before {
+  content: "\ef61";
+}
+.icon-codepen:before {
+  content: "\ef62";
+}
+.icon-svg:before {
+  content: "\ef63";
+}
+.icon-IcoMoon:before {
+  content: "\ef64";
+}
+.icon-uni21:before {
+  content: "\21";
+}
+.icon-uni22:before {
+  content: "\22";
+}
+.icon-uni23:before {
+  content: "\23";
+}
+.icon-uni24:before {
+  content: "\24";
+}
+.icon-uni25:before {
+  content: "\25";
+}
+.icon-uni26:before {
+  content: "\26";
+}
+.icon-uni27:before {
+  content: "\27";
+}
+.icon-uni28:before {
+  content: "\28";
+}
+.icon-uni29:before {
+  content: "\29";
+}
+.icon-uni2A:before {
+  content: "\2a";
+}
+.icon-uni2B:before {
+  content: "\2b";
+}
+.icon-uni2C:before {
+  content: "\2c";
+}
+.icon-uni2D:before {
+  content: "\2d";
+}
+.icon-uni2E:before {
+  content: "\2e";
+}
+.icon-uni2F:before {
+  content: "\2f";
+}
+.icon-uni30:before {
+  content: "\30";
+}
+.icon-uni31:before {
+  content: "\31";
+}
+.icon-uni32:before {
+  content: "\32";
+}
+.icon-uni33:before {
+  content: "\33";
+}
+.icon-uni34:before {
+  content: "\34";
+}
+.icon-uni35:before {
+  content: "\35";
+}
+.icon-uni36:before {
+  content: "\36";
+}
+.icon-uni37:before {
+  content: "\37";
+}
+.icon-uni38:before {
+  content: "\38";
+}
+.icon-uni39:before {
+  content: "\39";
+}
+.icon-uni3A:before {
+  content: "\3a";
+}
+.icon-uni3B:before {
+  content: "\3b";
+}
+.icon-uni3C:before {
+  content: "\3c";
+}
+.icon-uni3D:before {
+  content: "\3d";
+}
+.icon-uni3E:before {
+  content: "\3e";
+}
+.icon-uni3F:before {
+  content: "\3f";
+}
+.icon-uni40:before {
+  content: "\40";
+}
+.icon-uni41:before {
+  content: "\41";
+}
+.icon-uni42:before {
+  content: "\42";
+}
+.icon-uni43:before {
+  content: "\43";
+}
+.icon-uni44:before {
+  content: "\44";
+}
+.icon-uni45:before {
+  content: "\45";
+}
+.icon-uni46:before {
+  content: "\46";
+}
+.icon-uni47:before {
+  content: "\47";
+}
+.icon-uni48:before {
+  content: "\48";
+}
+.icon-uni49:before {
+  content: "\49";
+}
+.icon-uni4A:before {
+  content: "\4a";
+}
+.icon-uni4B:before {
+  content: "\4b";
+}
+.icon-uni4C:before {
+  content: "\4c";
+}
+.icon-uni4D:before {
+  content: "\4d";
+}
+.icon-uni4E:before {
+  content: "\4e";
+}
+.icon-uni4F:before {
+  content: "\4f";
+}
+.icon-uni50:before {
+  content: "\50";
+}
+.icon-uni51:before {
+  content: "\51";
+}
+.icon-uni52:before {
+  content: "\52";
+}
+.icon-uni53:before {
+  content: "\53";
+}
+.icon-uni54:before {
+  content: "\54";
+}
+.icon-uni55:before {
+  content: "\55";
+}
+.icon-uni56:before {
+  content: "\56";
+}
+.icon-uni57:before {
+  content: "\57";
+}
+.icon-uni58:before {
+  content: "\58";
+}
+.icon-uni59:before {
+  content: "\59";
+}
+.icon-uni5A:before {
+  content: "\5a";
+}
+.icon-uni5B:before {
+  content: "\5b";
+}
+.icon-uni5C:before {
+  content: "\5c";
+}
+.icon-uni5D:before {
+  content: "\5d";
+}
+.icon-uni5E:before {
+  content: "\5e";
+}
+.icon-uni5F:before {
+  content: "\5f";
+}
+.icon-uni60:before {
+  content: "\60";
+}
+.icon-uni61:before {
+  content: "\61";
+}
+.icon-uni62:before {
+  content: "\62";
+}
+.icon-uni63:before {
+  content: "\63";
+}
+.icon-uni64:before {
+  content: "\64";
+}
+.icon-uni65:before {
+  content: "\65";
+}
+.icon-uni66:before {
+  content: "\66";
+}
+.icon-uni67:before {
+  content: "\67";
+}
+.icon-uni68:before {
+  content: "\68";
+}
+.icon-uni69:before {
+  content: "\69";
+}
+.icon-uni6A:before {
+  content: "\6a";
+}
+.icon-uni6B:before {
+  content: "\6b";
+}
+.icon-uni6C:before {
+  content: "\6c";
+}
+.icon-uni6D:before {
+  content: "\6d";
+}
+.icon-uni6E:before {
+  content: "\6e";
+}
+.icon-uni6F:before {
+  content: "\6f";
+}
+.icon-uni70:before {
+  content: "\70";
+}
+.icon-uni71:before {
+  content: "\71";
+}
+.icon-uni72:before {
+  content: "\72";
+}
+.icon-uni73:before {
+  content: "\73";
+}
+.icon-uni74:before {
+  content: "\74";
+}
+.icon-uni75:before {
+  content: "\75";
+}
+.icon-uni76:before {
+  content: "\76";
+}
+.icon-uni77:before {
+  content: "\77";
+}
+.icon-uni78:before {
+  content: "\78";
+}
+.icon-uni79:before {
+  content: "\79";
+}
+.icon-uni7A:before {
+  content: "\7a";
+}
+.icon-uni7B:before {
+  content: "\7b";
+}
+.icon-uni7C:before {
+  content: "\7c";
+}
+.icon-uni7D:before {
+  content: "\7d";
+}
+.icon-uni7E:before {
+  content: "\7e";
+}
+.icon-uniA9:before {
+  content: "\a9";
+}
