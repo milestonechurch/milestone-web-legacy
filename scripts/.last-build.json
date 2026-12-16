@@ -2,7 +2,8 @@
  "strip_analytics": true,
  "pages": 281,
  "redirect_paths": 125,
- "redirect_lines": 250,
+ "redirect_lines": 254,
+ "legacy_redirect_lines": 4,
  "sitemap_entries": 275,
  "noindex": [
   "/careers/",

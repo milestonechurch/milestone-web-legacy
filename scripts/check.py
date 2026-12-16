@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
+import legacy_redirects as LR  # noqa: E402
 
 failures, notes = [], []
 
@@ -153,8 +154,11 @@ def main():
     for w in wb_hits:
         fail(f"web.archive.org problem in site/{w}")
 
-    # 6. redirects -> built pages
+    # 6. redirects: internal targets are built pages; external targets only for the known legacy
+    #    redirects in scripts/legacy_redirects.py; no source shadows a built page; every known legacy
+    #    redirect is present with its listed destination
     live = set(built)
+    known = dict(LR.lines())
     redirects = []
     with open(os.path.join(C.SITE, "_redirects")) as f:
         for line in f:
@@ -166,10 +170,21 @@ def main():
                 fail(f"bad _redirects line: {line}")
                 continue
             redirects.append(parts)
-            if parts[1] not in live:
-                fail(f"redirect {parts[0]} -> {parts[1]}: target is not a built page")
-            if parts[0] in live or parts[0] + "/" in live and parts[0] != "/":
-                fail(f"redirect source {parts[0]} shadows a built page")
+            src, tgt = parts[0], parts[1]
+            if LR.is_external(tgt) or "://" in tgt or tgt.startswith("//"):
+                if known.get(src) != tgt:
+                    fail(f"redirect {src} -> {tgt}: external target not in scripts/legacy_redirects.py")
+            elif tgt not in live:
+                fail(f"redirect {src} -> {tgt}: target is not a built page")
+            if src in live or (src != "/" and src + "/" in live):
+                fail(f"redirect source {src} shadows a built page")
+    srcs_seen = [a for a, _, _ in redirects]
+    for dup in sorted({a for a in srcs_seen if srcs_seen.count(a) > 1}):
+        fail(f"redirect source {dup} listed more than once")
+    have = {(a, b) for a, b, _ in redirects}
+    for src, tgt in known.items():
+        if (src, tgt) not in have:
+            fail(f"known legacy redirect {src} -> {tgt} missing from _redirects")
     if len(redirects) >= 2000:
         fail(f"{len(redirects)} redirects >= Cloudflare limit 2000")
     vercel = json.load(open(os.path.join(C.REPO, "vercel.json")))
@@ -185,6 +200,14 @@ def main():
     for p in missing_paths:
         if p not in covered:
             fail(f"missing path {p} has no redirect")
+    for src, _, _ in LR.LEGACY_REDIRECTS:
+        if f"| {src} |" in missing_md:
+            fail(f"known legacy redirect {src} listed in MISSING.md (it was not a missing page)")
+    broken_md = open(os.path.join(C.REPO, "BROKEN-LINKS.md"), encoding="utf-8").read()
+    for src in covered:
+        norm = src if src.endswith("/") else src + "/"
+        if f"| {norm} |" in broken_md:
+            fail(f"BROKEN-LINKS.md lists {norm}, which is a redirect source")
 
     # 7. sitemap == indexable built pages
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -267,7 +290,9 @@ def main():
     print(f"old-CMS request shim on {n_shim} pages; campus list static on {', '.join(info.get('campus_list_pages') or [])}")
     print(f"pages built: {len(built) - 1} recovered (+ /christmas/) of {len(recs)} expected; 404.html present")
     print(f"noindex pages: {len(noindex)} ({', '.join(sorted(noindex))})")
-    print(f"redirect lines: {len(redirects)} covering {len(missing_paths)} missing paths")
+    print(f"redirect lines: {len(redirects)} covering {len(missing_paths)} missing paths + "
+          f"{len(LR.LEGACY_REDIRECTS)} known legacy paths ({len(known)} lines: "
+          + ", ".join(f"{a} -> {b}" for a, b in known.items()) + ")")
     print(f"sitemap entries: {len(locs)}")
     print(f"assets referenced by local path: {len(refs)}; present: {present}; missing: {missing} "
           f"(listed in ASSETS-MISSING.md: {len(listed)})")

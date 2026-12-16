@@ -1251,6 +1251,26 @@
       "source": "/who-we-are-video/",
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/live",
+      "destination": "https://live.milestonechurch.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/live/",
+      "destination": "https://live.milestonechurch.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mckinney",
+      "destination": "/campuses/mckinney/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mckinney/",
+      "destination": "/campuses/mckinney/",
+      "statusCode": 301
     }
   ]
 }

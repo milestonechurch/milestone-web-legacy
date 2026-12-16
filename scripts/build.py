@@ -12,6 +12,7 @@ Inputs (read-only, under the parent directory, override with MILESTONE_SRC):
     sitemap.json, archive/html/*.html, from-milestone-dev/inv/temp-home.html,
     asset-cache/files/ (filled by scripts/fetch_assets.py),
     asset-cache/christmas/ (filled by scripts/fetch_christmas.py)
+Known legacy redirects (verified destinations): scripts/legacy_redirects.py
 Outputs (in the repo): site/, vercel.json, MISSING.md, FORMS.md, DYNAMIC.md, BROKEN-LINKS.md, ASSETS-MISSING.md
 """
 import argparse
@@ -26,6 +27,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
+import legacy_redirects as LR  # noqa: E402
 
 CONTACT_NOTE = ('<p class="form-unavailable">This form is temporarily unavailable. Please email '
                 '<a href="mailto:info@milestonechurch.com">info@milestonechurch.com</a>.</p>')
@@ -777,10 +779,21 @@ def main():
         if bare and bare != src:
             lines.append(f"{bare} {tgt} 301")
         lines.append(f"{src} {tgt} 301")
+    # known legacy redirects (scripts/legacy_redirects.py; verified destinations, not missing pages)
+    missing_srcs = {l.split()[0] for l in lines}
+    legacy_lines = []
+    for src, tgt in LR.lines():
+        norm = src if src.endswith("/") else src + "/"
+        assert norm not in live_all and src not in missing_srcs, f"legacy redirect {src} shadows a page/redirect"
+        assert LR.is_external(tgt) or tgt in live, f"legacy redirect {src} -> {tgt}: target not built"
+        legacy_lines.append(f"{src} {tgt} 301")
+    lines = lines + legacy_lines
     assert len(lines) < 2000
     with open(os.path.join(C.SITE, "_redirects"), "w") as f:
         f.write("# Missing pages from the old milestonechurch.com -> nearest live page (see MISSING.md)\n")
-        f.write("\n".join(lines) + "\n")
+        f.write("\n".join(lines[:len(lines) - len(legacy_lines)]) + "\n")
+        f.write("# Known legacy redirects with verified destinations (scripts/legacy_redirects.py, README.md)\n")
+        f.write("\n".join(legacy_lines) + "\n")
     vercel = {"outputDirectory": "site", "trailingSlash": True,
               "redirects": [{"source": l.split()[0], "destination": l.split()[1], "statusCode": 301} for l in lines]}
     with open(os.path.join(C.REPO, "vercel.json"), "w") as f:
@@ -867,6 +880,7 @@ def main():
 
     # broken internal links
     redirect_srcs = {s for s, _, _, _ in redirects} | {s.rstrip("/") for s, _, _, _ in redirects}
+    redirect_srcs |= {s for s, _ in LR.lines()} | {s.rstrip("/") for s, _ in LR.lines()}
     counts = defaultdict(set)
     href_re = re.compile(r"""<a\b[^>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I | re.S)
     for page, h in built.items():
@@ -887,8 +901,8 @@ def main():
                 continue
             counts[norm].add(page)
     bl = ["# Broken internal links", "",
-          "Internal links in the built pages whose target is neither a recovered page, /christmas/, a redirect, ",
-          "nor an asset present in site/. They will 404 (the 404 page links home). Sorted by number of linking pages.", "",
+          "Internal links in the built pages whose target is neither a recovered page, /christmas/, a redirect",
+          "(missing-page or known legacy redirect), nor an asset present in site/. They will 404 (the 404 page links home). Sorted by number of linking pages.", "",
           f"{len(counts)} distinct paths.", "", "| path | pages linking | example pages |", "|---|---|---|"]
     for p, pg in sorted(counts.items(), key=lambda x: (-len(x[1]), x[0])):
         bl.append(f"| {p} | {len(pg)} | {' '.join(sorted(pg)[:3])} |")
@@ -899,6 +913,7 @@ def main():
     with open(os.path.join(C.REPO, "scripts", ".last-build.json"), "w") as f:
         json.dump({"strip_analytics": args.strip_analytics, "pages": len(built) - 1,
                    "redirect_paths": len(redirects), "redirect_lines": len(lines),
+                   "legacy_redirect_lines": len(legacy_lines),
                    "sitemap_entries": len(indexable), "noindex": sorted(noindex),
                    "unusable_redirected": sorted(r["path"] for r in unusable),
                    "assets_local": len(present), "assets_wayback_fallback": len(fb.used),
@@ -907,7 +922,8 @@ def main():
                    "getscript_fallback": [p for _, p, _ in js_patched]}, f, indent=1)
 
     print(f"pages built: {len(built) - 1} of {len(recs)} ok records (+ /christmas/, 404.html); noindex: {len(noindex)}")
-    print(f"redirects: {len(redirects)} missing paths -> {len(lines)} _redirects lines")
+    print(f"redirects: {len(redirects)} missing paths + {len(LR.LEGACY_REDIRECTS)} known legacy paths "
+          f"-> {len(lines)} _redirects lines")
     print(f"sitemap entries: {len(indexable)}")
     print(f"forms handled: {len(form_log)} ({Counter(w.split(' ')[0] for *_, w in form_log)})")
     print(f"analytics blocks removed: {len(analytics_removed)}" + ("" if args.strip_analytics else " (flag off)"))

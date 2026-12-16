@@ -1,14 +1,12 @@
 # Broken internal links
 
-Internal links in the built pages whose target is neither a recovered page, /christmas/, a redirect, 
-nor an asset present in site/. They will 404 (the 404 page links home). Sorted by number of linking pages.
+Internal links in the built pages whose target is neither a recovered page, /christmas/, a redirect
+(missing-page or known legacy redirect), nor an asset present in site/. They will 404 (the 404 page links home). Sorted by number of linking pages.
 
-181 distinct paths.
+179 distinct paths.
 
 | path | pages linking | example pages |
 |---|---|---|
-| /live/ | 272 | / /about/meet-pastor-jeff/ /about/our-staff/ |
-| /mckinney/ | 253 | / /about/meet-pastor-jeff/ /about/our-staff/ |
 | /connect/small-groups/ | 27 | /about/our-staff/member/1391083/ /about/our-staff/member/1391162/ /about/our-staff/member/1391166/ |
 | /ministries/stewardship/ | 27 | /about/our-staff/member/1391083/ /about/our-staff/member/1391162/ /about/our-staff/member/1391166/ |
 | /ministries/children/ | 22 | /about/our-staff/member/1391083/ /about/our-staff/member/1391162/ /about/our-staff/member/1391166/ |

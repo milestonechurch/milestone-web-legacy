@@ -249,3 +249,8 @@
 /water-baptism-information/ / 301
 /who-we-are-video / 301
 /who-we-are-video/ / 301
+# Known legacy redirects with verified destinations (scripts/legacy_redirects.py, README.md)
+/live https://live.milestonechurch.com/ 301
+/live/ https://live.milestonechurch.com/ 301
+/mckinney /campuses/mckinney/ 301
+/mckinney/ /campuses/mckinney/ 301

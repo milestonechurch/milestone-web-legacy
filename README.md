@@ -18,7 +18,7 @@ while the temporary Christmas one-pager stays reachable at `/christmas/`.
 | `site/christmas/` + `site/_christmas/` | Christmas 2026 page built from the temporary one-page site, with its images/fonts |
 | `site/_assets/`, `site/am-site/`, `site/am-core/` | theme CSS/JS/fonts/images fetched from Wayback |
 | `site/404.html` | "Page not found" in the old site's header/footer (noindex) |
-| `site/_redirects` | 301s for the 123 inventory paths with no capture (Cloudflare Pages format) |
+| `site/_redirects` | 301s for the inventory paths with no usable capture, plus the known legacy redirects (Cloudflare Pages format) |
 | `site/sitemap.xml`, `site/robots.txt` | indexable pages only (no redirects, no noindex pages) |
 | `vercel.json` | the same redirects for a possible later Vercel host (not used for Cloudflare) |
 | `MISSING.md` | missing path → redirect target and rule |
@@ -26,7 +26,7 @@ while the temporary Christmas one-pager stays reachable at `/christmas/`.
 | `DYNAMIC.md` | old-CMS AJAX / `monkcms.php` calls and what the static build does with each |
 | `BROKEN-LINKS.md` | internal links that will 404 (target never recovered) |
 | `ASSETS-MISSING.md` | same-origin assets that could not be fetched from Wayback |
-| `scripts/` | the pipeline (below) |
+| `scripts/` | the pipeline (below); `scripts/legacy_redirects.py` is the list of known legacy redirects |
 
 ## Rebuild
 
@@ -133,6 +133,26 @@ Each of the 123 inventory paths with no capture gets a 301 (with and without the
 slash) to its nearest recovered ancestor; if none, `/sermon/*` → `/messages/`,
 `/event(s)/*` → `/events/`, `/staff*` → `/about/our-staff/`, else `/`. Targets are always built
 pages. No redirects for the ~1,369 legacy paths or for old redirects with unknown destinations.
+
+### REDIRECTS (known legacy redirects)
+
+Separate from the missing-page redirects above (and not in `MISSING.md`, since these were never
+pages): short redirect paths of the old CMS, linked site-wide, whose destinations were not in
+the archive but have been verified by the operator. The list lives in
+`scripts/legacy_redirects.py`; `build.py` writes each as a 301, with and without the trailing
+slash, at the end of `site/_redirects` (under its own comment) and in `vercel.json`.
+
+| path | redirects to (301) | verified |
+|---|---|---|
+| `/live`, `/live/` | `https://live.milestonechurch.com/` | live site confirmed up by the operator |
+| `/mckinney`, `/mckinney/` | `/campuses/mckinney/` | recovered page |
+
+`check.py` enforces: an external (absolute URL) redirect target is allowed only for an entry in
+that list; every internal target must be a built page; no redirect source may shadow a built
+page; every listed legacy redirect must be present; none is listed in `MISSING.md`; and
+`BROKEN-LINKS.md` lists no redirect source (links to a redirected path are not broken).
+To add one, append it to `LEGACY_REDIRECTS` with a note on who verified it, add a row here,
+rebuild, and run `check.py`.
 
 ## Deploy (documentation only — nothing here has been deployed)
 
