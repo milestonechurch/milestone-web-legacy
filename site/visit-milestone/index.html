@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" xml:lang="en" class="no-js">
 <head>
+<script>
+/* Static site: old-CMS endpoints (/monkcms.php?..., /_components/ajax/*) do not exist here. Requests to
+   them are dropped (never sent, never complete); see README "Old-CMS runtime calls". */
+(function(){function dead(u){try{var p=new URL(u,location.href);return p.origin===location.origin&&
+(p.pathname==='/monkcms.php'||p.pathname.indexOf('/_components/ajax/')===0);}catch(e){return false;}}
+var X=window.XMLHttpRequest&&XMLHttpRequest.prototype;if(X){var o=X.open,s=X.send;
+X.open=function(m,u){this.__msDead=dead(String(u));return o.apply(this,arguments);};
+X.send=function(){if(this.__msDead){return;}return s.apply(this,arguments);};}
+if(window.fetch){var f=window.fetch;window.fetch=function(i){var u=typeof i==='string'?i:(i&&i.url)||String(i);
+if(dead(u)){return new Promise(function(){});}return f.apply(this,arguments);};}})();
+</script>
+<style>/* loaders of AJAX widgets whose /_components/ajax/ source is gone (see DYNAMIC.md) */
+#feat-events-rotator.loading,#managedmissions-filter.loading,#managedprofiles.loading,
+.widget-campuses-load.loading,#campuses-load.loading,#e4-featured-events-results.loading{display:none!important}</style>
+
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 
@@ -276,7 +291,24 @@ a:hover .icon-twitter-x {
         <div id="text">
         <p>&nbsp;</p>
 <div id="text">
-<div class="widget-campuses-load" id="new-visit-page"></div>
+<div class="static-campuses" style="display:flex;flex-wrap:wrap;gap:2rem;margin:1rem 0 2rem;">
+<div class='static-campus' style='flex:1 1 240px;min-width:240px;'><div class='campus-title'><h3><a href="/campuses/keller/">Keller Campus</a></h3></div><div class='campus-info'><article><div class='widget-icon icon-alarm'></div><div class='info'><h5>Times</h5><p><strong>In-Person Services</strong></p>
+<p><span style="font-weight: 400;">Sat: 5pm</span></p>
+<p class="mb-0">Sun: 9:15am, 11am, 12:30pm</p><a class='button-small-gold' href='https://my.milestonechurch.com/planmyvisit'>Plan Your Visit</a></div></article><article><div class='icon-location2 widget-icon'></div><div class='info'><h5>Location</h5><p><a href='https://www.google.com/maps/place/Milestone+Church/@32.9586843,-97.2486558,15z/data=!4m5!3m4!1s0x0:0x417590edeb0a8bd2!8m2!3d32.9586843!4d-97.2486558?sa=X&ved=2ahUKEwioi9zdwuv0AhVznGoFHbmpAOkQ_BJ6BAgeEAU&shorturl=1' target='_blank'>201 Mount Gilead Road, Keller, TX US 76248</a></p><p>817-812-3600</p><a class='button-small-gold' target='_blank' href='https://www.google.com/maps/place/Milestone+Church/@32.9586843,-97.2486558,15z/data=!4m5!3m4!1s0x0:0x417590edeb0a8bd2!8m2!3d32.9586843!4d-97.2486558?sa=X&ved=2ahUKEwioi9zdwuv0AhVznGoFHbmpAOkQ_BJ6BAgeEAU&shorturl=1' rel='noopener'>Directions</a></div></article></div></div>
+<div class='static-campus' style='flex:1 1 240px;min-width:240px;'><div class='campus-title'><h3><a href="/campuses/mckinney/">McKinney Campus</a></h3></div><div class='campus-info'><article><div class='widget-icon icon-alarm'></div><div class='info'><h5>Times</h5><p><strong>In-Person Services</strong></p>
+<p><span>Sun: 9:15am, 11am</span></p>
+<p><span></span></p></div></article><article><div class='icon-location2 widget-icon'></div><div class='info'><h5>Location</h5><p><a href='https://www.google.com/maps/place/Milestone+Church+McKinney+Campus/@33.1905525,-96.6318448,15z/data=!4m5!3m4!1s0x0:0x7ad194350ae8a4f2!8m2!3d33.1905753!4d-96.6320073?sa=X&ved=2ahUKEwjapdzyw-v0AhV4lGoFHanbCSoQ_BJ6BAgnEAU&shorturl=1' target='_blank'>601 S. Graves Street, McKinney, TX US 75069</a></p><p>972-540-6700</p><a class='button-small-gold' target='_blank' href='https://www.google.com/maps/place/Milestone+Church+McKinney+Campus/@33.1905525,-96.6318448,15z/data=!4m5!3m4!1s0x0:0x7ad194350ae8a4f2!8m2!3d33.1905753!4d-96.6320073?sa=X&ved=2ahUKEwjapdzyw-v0AhV4lGoFHanbCSoQ_BJ6BAgnEAU&shorturl=1' rel='noopener'>Directions</a></div></article></div></div>
+<div class='static-campus' style='flex:1 1 240px;min-width:240px;'><div class='campus-title'><h3><a href="/campuses/haslet/">Haslet Campus</a></h3></div><div class='campus-info'><article><div class='widget-icon icon-alarm'></div><div class='info'><h5>Times</h5><p><strong>In-Person Services</strong><span style="font-weight: 400;"></span></p>
+<p class="mb-0">Sun: 8:15am, 9:45am, 11:30am</p><a class='button-small-gold' href='https://my.milestonechurch.com/planmyvisit'>Plan Your Visit</a></div></article><article><div class='icon-location2 widget-icon'></div><div class='info'>
+<h5>Location</h5>
+<p><a href='https://www.google.com/maps/place/Milestone+Church/@32.9421767,-97.3838341,15z/data=!4m5!3m4!1s0x0:0x88ca2b53661db8f5!8m2!3d32.9421767!4d-97.3838341?sa=X&ved=2ahUKEwjQtc3_w-v0AhU3lGoFHd2qDCoQ_BJ6BAgZEAU&shorturl=1' target='_blank'>12300 US-287, Haslet, TX US 76052</a></p>
+<p>817-812-3600 </p>
+<a class='button-small-gold' target='_blank' href='https://www.google.com/maps/place/Milestone+Church/@32.9421767,-97.3838341,15z/data=!4m5!3m4!1s0x0:0x88ca2b53661db8f5!8m2!3d32.9421767!4d-97.3838341?sa=X&ved=2ahUKEwjQtc3_w-v0AhU3lGoFHd2qDCoQ_BJ6BAgZEAU&shorturl=1' rel='noopener'>Directions</a>
+</div></article><article></article></div></div>
+<div class='static-campus' style='flex:1 1 240px;min-width:240px;'><div class='campus-title'><h3><a href="/campuses/argyle/">Argyle Campus</a></h3></div><div class='campus-info'><article><div class='widget-icon icon-alarm'></div><div class='info'><h5>Times</h5><p><strong>In-Person Services</strong></p>
+<p class="mb-0">Sun: 9:15am, 11am</p><a class='button-small-gold' href='https://my.milestonechurch.com/planmyvisit'>Plan Your Visit</a></div></article><article><div class='icon-location2 widget-icon'></div><div class='info'><h5>Location</h5><p><a
+href='https://www.google.com/maps/place/Milestone+Church+Argyle+Campus/@33.0867655,-97.2029781,15z/data=!3m1!4b1!4m6!3m5!1s0x864dcf00178caf49:0xa7a5e267f09d9153!8m2!3d33.0867659!4d-97.1926784!16s%2Fg%2F11ydcy1tkb?entry=ttu&g_ep=EgoyMDI1MDcyMy4wIKXMDSoASAFQAw%3D%3D' target='_blank'>1119 US-377, Argyle, TX US 76226</a></p><p>817-812-3600</p><a class='button-small-gold' target='_blank' href='https://maps.app.goo.gl/YCJVTxASviABfzoW7' rel='noopener'>Directions</a></div></article></div></div>
+</div>
 </div>        </div><!--end #text-->
     </div>
 </div><!--end #content-->

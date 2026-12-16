@@ -23,6 +23,7 @@ while the temporary Christmas one-pager stays reachable at `/christmas/`.
 | `vercel.json` | the same redirects for a possible later Vercel host (not used for Cloudflare) |
 | `MISSING.md` | missing path → redirect target and rule |
 | `FORMS.md` | every form and what was done with it |
+| `DYNAMIC.md` | old-CMS AJAX / `monkcms.php` calls and what the static build does with each |
 | `BROKEN-LINKS.md` | internal links that will 404 (target never recovered) |
 | `ASSETS-MISSING.md` | same-origin assets that could not be fetched from Wayback |
 | `scripts/` | the pipeline (below) |
@@ -45,6 +46,9 @@ python3 scripts/build.py                             # production build (analyti
 
 # 3. offline checks (non-zero exit on failure)
 python3 scripts/check.py
+
+# 4. (optional) headless render check, fully offline (off-host requests are aborted and counted)
+python3 scripts/render_check.py / /visit-milestone/ /about/our-staff/ /messages/ /christmas/
 ```
 
 `build.py` deletes and regenerates `site/` entirely from the sources and the caches, so the
@@ -82,6 +86,29 @@ Starting from the raw archived HTML:
    "This form is temporarily unavailable. Please email info@milestonechurch.com."
 5. Homepage only: a small banner above the old header linking to `/christmas/` and
    `https://christmas.milestonechurch.com/`.
+
+6. Old-CMS runtime calls (details and per-page list in `DYNAMIC.md`): a small inline script + style is
+   inserted as the first thing in every archived page's `<head>`. It drops XHR/fetch requests to
+   `/monkcms.php` (the `?monkPopupNotification` / `?monkPwaConfiguration` calls come from the external
+   `my.ekklesia360.com/Clients/monkcms-dev.js`, which we cannot patch) and `/_components/ajax/*` (from
+   `main.js` and `layouts/*.js`): they are never sent and never complete, so there are no 404s or console
+   errors. The loaders of the widgets those calls fed (`#feat-events-rotator`, `#managedmissions-filter`, …)
+   are hidden.
+7. Campus list: the empty `<div class="widget-campuses-load">` on `/visit-milestone/`, `/visit/` and
+   `/campuses/` (filled by `ajax-campuses.php`, never archived) is replaced by the campus widget contents
+   copied verbatim from the four archived campus pages' billboards (name linking to the campus page,
+   service times, address, phone, Plan Your Visit / Directions), in nav order.
+8. Mixed content: `http://` URLs of embedded resources (`script`/`img`/`iframe`/`source`/`embed`/`video`/
+   `audio` src/srcset/poster, stylesheet `<link href>`, CSS `url()`, `data-bg`) are upgraded to `https://`
+   for hosts known to serve https (Vimeo, YouTube, AddThis, cdn.monkplatform.com, *.rackcdn.com, Google
+   Maps, Typekit, jsDelivr, …). Plain `<a href>` links are not touched. `http://img1.milestonechurch.com`
+   (a long-gone 2010 share-button image on 6 old pages) is left as-is: unknown whether it serves https.
+
+Copied theme JS: `build.py` patches `$.getScript()` targets in `site/_assets/js/**.js` that are not in
+`site/` (`monk/helpers/billboard.js`, `form.js`, `countdown.js`, `lib/lighgallery.min.js`) to their Wayback
+raw URL (`https://web.archive.org/web/<last capture from assets.txt>id_/https://milestonechurch.com<path>`),
+so they no longer get the HTML 404 page ("Unexpected token '<'"). Once fetched into the asset cache they
+are served locally again. Nothing else in the theme JS is changed.
 
 Iframes (YouTube, Vimeo, maps, Subsplash, …) and external CDN assets (`cdn.monkplatform.com`,
 `*.rackcdn.com`, Typekit, jsDelivr) stay as their original absolute URLs.

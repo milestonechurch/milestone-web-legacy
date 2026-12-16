@@ -18,6 +18,17 @@
   "/closer/"
  ],
  "assets_local": 53,
- "assets_wayback_fallback": 34,
- "css_files_with_fallback": 1
+ "assets_wayback_fallback": 38,
+ "css_files_with_fallback": 1,
+ "campus_list_pages": [
+  "/campuses/",
+  "/visit-milestone/",
+  "/visit/"
+ ],
+ "getscript_fallback": [
+  "/_assets/js/monk/helpers/billboard.js",
+  "/_assets/js/monk/helpers/form.js",
+  "/_assets/js/monk/helpers/countdown.js",
+  "/_assets/js/lib/lighgallery.min.js"
+ ]
 }

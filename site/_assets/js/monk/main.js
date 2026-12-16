@@ -67,7 +67,7 @@ function selectors(){
 
 	//billboard
 	if($('#billboard').length){
-		$.getScript('/_assets/js/monk/helpers/billboard.js')
+		$.getScript('https://web.archive.org/web/20260618105406id_/https://milestonechurch.com/_assets/js/monk/helpers/billboard.js')
 		  .done(function( script, textStatus ) {
 
 		  })
@@ -98,7 +98,7 @@ function selectors(){
 	});
 
 	//lightbox form
-	$.getScript('/_assets/js/monk/helpers/form.js')
+	$.getScript('https://web.archive.org/web/20260826122647id_/https://milestonechurch.com/_assets/js/monk/helpers/form.js')
 	  .done(function( script, textStatus ) {
 
 	  })
@@ -398,7 +398,7 @@ function selectors(){
 	if($('body').data('countdown')){
 		var countdownLink = $('body').data('countdown-link');
 		$('#header').prepend('<div id="countdown-wrap"><div id="countdown" data-link="'+countdownLink+'" /></div>');
-		$.getScript( "/_assets/js/monk/helpers/countdown.js" )
+		$.getScript( "https://web.archive.org/web/20260612072915id_/https://milestonechurch.com/_assets/js/monk/helpers/countdown.js" )
 		  .done(function( script, textStatus ) {
 
 		  })
@@ -496,7 +496,7 @@ function selectors(){
 
 	//gallery
 	if($('.insert-gallery').length) {
-		 $.getScript('/_assets/js/lib/lighgallery.min.js')
+		 $.getScript('https://web.archive.org/web/20250917225625id_/https://milestonechurch.com/_assets/js/lib/lighgallery.min.js')
 		  .done(function( script, textStatus ) {
 			  $('.insert-gallery').each(function(){
 				  var galleryID = $(this).attr('id');

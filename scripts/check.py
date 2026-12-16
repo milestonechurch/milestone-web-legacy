@@ -236,7 +236,35 @@ def main():
             if a not in listed:
                 fail(f"asset {a} neither in site/, a Wayback fallback URL, nor in ASSETS-MISSING.md")
 
+    # 9. old-CMS runtime calls: no AJAX campus loader left, shim on every archived page, theme JS
+    #    getScript targets local or Wayback fallback, no http:// embeds on https-capable hosts
+    n_shim = 0
+    https_hosts = re.compile(r"player\.vimeo\.com|(?:www\.)?vimeo\.com|s7\.addthis\.com|(?:www\.)?youtube\.com|"
+                             r"cdn\.monkplatform\.com|[\w.-]+\.rackcdn\.com|maps\.google\.com", re.I)
+    embed_http = re.compile(r"<(?:script|img|iframe|source|embed|video|audio)\b[^>]*?\s(?:src|srcset|data-src|poster)\s*=\s*"
+                            r"[\"']?http://([\w.-]+)", re.I | re.S)
+    for p, h in all_html.items():
+        if p == "/christmas/":
+            continue
+        if re.search(r"""<div class=["']widget-campuses-load""", h):
+            fail(f"{p}: AJAX campus loader (widget-campuses-load) still present")
+        if "/monkcms.php'" in h and "__msDead" in h:
+            n_shim += 1
+        else:
+            fail(f"{p}: old-CMS request shim missing")
+        for m in embed_http.finditer(h):
+            if https_hosts.fullmatch(m.group(1)):
+                fail(f"{p}: http:// embedded resource on https host {m.group(1)}")
+    for root, _, files in os.walk(os.path.join(C.SITE, "_assets", "js")):
+        for fn in files:
+            if fn.endswith(".js"):
+                txt = open(os.path.join(root, fn), encoding="utf-8", errors="replace").read()
+                for m in re.finditer(r"""\$\.getScript\(\s*['"](/[^'"]+)['"]""", txt):
+                    if not os.path.exists(os.path.join(C.SITE, m.group(1).lstrip("/"))):
+                        fail(f"{fn}: $.getScript({m.group(1)}) not in site/ and not rewritten to Wayback")
+
     print("== check.py summary ==")
+    print(f"old-CMS request shim on {n_shim} pages; campus list static on {', '.join(info.get('campus_list_pages') or [])}")
     print(f"pages built: {len(built) - 1} recovered (+ /christmas/) of {len(recs)} expected; 404.html present")
     print(f"noindex pages: {len(noindex)} ({', '.join(sorted(noindex))})")
     print(f"redirect lines: {len(redirects)} covering {len(missing_paths)} missing paths")

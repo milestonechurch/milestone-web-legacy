@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" xml:lang="en" class="no-js">
 <head>
+<script>
+/* Static site: old-CMS endpoints (/monkcms.php?..., /_components/ajax/*) do not exist here. Requests to
+   them are dropped (never sent, never complete); see README "Old-CMS runtime calls". */
+(function(){function dead(u){try{var p=new URL(u,location.href);return p.origin===location.origin&&
+(p.pathname==='/monkcms.php'||p.pathname.indexOf('/_components/ajax/')===0);}catch(e){return false;}}
+var X=window.XMLHttpRequest&&XMLHttpRequest.prototype;if(X){var o=X.open,s=X.send;
+X.open=function(m,u){this.__msDead=dead(String(u));return o.apply(this,arguments);};
+X.send=function(){if(this.__msDead){return;}return s.apply(this,arguments);};}
+if(window.fetch){var f=window.fetch;window.fetch=function(i){var u=typeof i==='string'?i:(i&&i.url)||String(i);
+if(dead(u)){return new Promise(function(){});}return f.apply(this,arguments);};}})();
+</script>
+<style>/* loaders of AJAX widgets whose /_components/ajax/ source is gone (see DYNAMIC.md) */
+#feat-events-rotator.loading,#managedmissions-filter.loading,#managedprofiles.loading,
+.widget-campuses-load.loading,#campuses-load.loading,#e4-featured-events-results.loading{display:none!important}</style>
+
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 

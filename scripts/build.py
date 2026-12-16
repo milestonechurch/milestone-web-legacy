@@ -12,7 +12,7 @@ Inputs (read-only, under the parent directory, override with MILESTONE_SRC):
     sitemap.json, archive/html/*.html, from-milestone-dev/inv/temp-home.html,
     asset-cache/files/ (filled by scripts/fetch_assets.py),
     asset-cache/christmas/ (filled by scripts/fetch_christmas.py)
-Outputs (in the repo): site/, vercel.json, MISSING.md, FORMS.md, BROKEN-LINKS.md, ASSETS-MISSING.md
+Outputs (in the repo): site/, vercel.json, MISSING.md, FORMS.md, DYNAMIC.md, BROKEN-LINKS.md, ASSETS-MISSING.md
 """
 import argparse
 import datetime
@@ -184,6 +184,151 @@ def process_forms(h, path, log):
         i = h.lower().rfind("</body>")
         h = h[:i] + SEARCH_JS + h[i:] if i >= 0 else h + SEARCH_JS
     return h
+
+
+# ---------------------------------------------------------------- old-CMS runtime calls
+# The archived pages' JS (main.js, the layouts/*.js, and the external my.ekklesia360.com monkcms-dev.js)
+# calls old-CMS endpoints that do not exist on a static host: /monkcms.php?monkPopupNotification,
+# ?monkPwaConfiguration, and /_components/ajax/*.php. monkcms-dev.js is not ours to patch, so a tiny
+# inline shim (first thing in <head>) drops XHR/fetch requests to those paths: they are never sent and
+# never complete, so no 404s and no console errors; the features they fed simply do not appear.
+CMS_SHIM = """<script>
+/* Static site: old-CMS endpoints (/monkcms.php?..., /_components/ajax/*) do not exist here. Requests to
+   them are dropped (never sent, never complete); see README "Old-CMS runtime calls". */
+(function(){function dead(u){try{var p=new URL(u,location.href);return p.origin===location.origin&&
+(p.pathname==='/monkcms.php'||p.pathname.indexOf('/_components/ajax/')===0);}catch(e){return false;}}
+var X=window.XMLHttpRequest&&XMLHttpRequest.prototype;if(X){var o=X.open,s=X.send;
+X.open=function(m,u){this.__msDead=dead(String(u));return o.apply(this,arguments);};
+X.send=function(){if(this.__msDead){return;}return s.apply(this,arguments);};}
+if(window.fetch){var f=window.fetch;window.fetch=function(i){var u=typeof i==='string'?i:(i&&i.url)||String(i);
+if(dead(u)){return new Promise(function(){});}return f.apply(this,arguments);};}})();
+</script>
+<style>/* loaders of AJAX widgets whose /_components/ajax/ source is gone (see DYNAMIC.md) */
+#feat-events-rotator.loading,#managedmissions-filter.loading,#managedprofiles.loading,
+.widget-campuses-load.loading,#campuses-load.loading,#e4-featured-events-results.loading{display:none!important}</style>
+"""
+
+# loader containers filled by /_components/ajax/ calls: (html marker, script, endpoint, what the static build does)
+DYNAMIC_WIDGETS = [
+    ("widget-campuses-load", "main.js campusLoad()", "/_components/ajax/ajax-campuses.php",
+     "replaced by static campus list copied from the four campus pages (see below)"),
+    ("feat-events-rotator", "main.js", "/_components/ajax/ajax-feat-events-rotator.php",
+     "request dropped by the shim; the empty rotator (and its spinner) is hidden"),
+    ("managedmissions-filter", "main.js monklets()", "/_components/ajax/ajax-missiontrips.php (+ ajax-missionprofiles.php)",
+     "request dropped by the shim; the empty filter (and its spinner) is hidden"),
+    ("data-locationslink", "main.js", "/_components/ajax/ajax-locationslink.php",
+     "request dropped by the shim; links keep their archived href"),
+    ("play-video-lightbox", "main.js", "/_components/ajax/ajax-video-lightbox.php", "request dropped (click does nothing)"),
+    ("slick-video", "layouts/mcms_campuses.js", "/_components/ajax/ajax-rotator-media.php", "request dropped (click does nothing)"),
+    ("e4-featured-events", "layouts/mcms_campuses.js", "/_components/ajax/events_4/ajax-e4-layout-featured.php",
+     "request dropped; results loader hidden"),
+    ("mcms_sermons", "layouts/mcms_sermons(-new).js", "/_components/ajax/ajax-sermon-media.php",
+     "request dropped (sermon media player swap on click does nothing; archived embeds stay)"),
+    ("mcms_staff", "layouts/mcms_staff.js", "/_components/ajax/ajax-staff-filter.php, ajax-staff-search.php",
+     "request dropped (staff filter/search does nothing; the archived staff list stays)"),
+    ("mcms_missions", "layouts/mcms_missions.js", "/_components/ajax/ajax-missions-local.php, ajax-missions-global.php",
+     "request dropped (missions filter does nothing; archived list stays)"),
+    ("monkcms-dev.js", "https://my.ekklesia360.com/Clients/monkcms-dev.js (external)",
+     "/monkcms.php?monkPopupNotification, /monkcms.php?monkPwaConfiguration", "request dropped by the shim"),
+]
+
+
+def insert_head_start(h, snippet):
+    m = re.search(r"<head\b[^>]*>", h, re.I)
+    return h[:m.end()] + "\n" + snippet + h[m.end():] if m else snippet + h
+
+
+CAMPUS_PAGES = ["/campuses/keller/", "/campuses/mckinney/", "/campuses/haslet/", "/campuses/argyle/"]  # nav.json order
+CAMPUS_WIDGET_RE = re.compile(r"<div class='billboard-campus-widget[^']*'>(.*?)</div><!-- end \.billboard-campus-widget -->", re.S)
+CAMPUS_LOAD_RE = re.compile(r"""<div class=["']widget-campuses-load["'][^>]*>\s*</div>""", re.I)
+
+
+def campus_list_html(pages):
+    """Static replacement for the AJAX campus list: each campus page's own archived billboard widget
+    (name, service times, address, phone, Plan Your Visit / Directions), with the name linking to the page."""
+    items = []
+    for p, h in pages:
+        m = CAMPUS_WIDGET_RE.search(h)
+        if not m:
+            raise SystemExit(f"campus list: billboard-campus-widget not found on {p}")
+        inner = re.sub(r"<div class='campus-title'><h1>(.*?)</h1></div>",
+                       lambda t: f"<div class='campus-title'><h3><a href=\"{p}\">{t.group(1)}</a></h3></div>",
+                       m.group(1), count=1)
+        if inner == m.group(1):
+            raise SystemExit(f"campus list: campus title not found on {p}")
+        items.append("<div class='static-campus' style='flex:1 1 240px;min-width:240px;'>" + inner + "</div>")
+    # the theme's .billboard-campus-widget rules are built for the billboard; a plain wrapper keeps the
+    # copied markup readable on a white page
+    return ('<div class="static-campuses" style="display:flex;flex-wrap:wrap;gap:2rem;margin:1rem 0 2rem;">\n'
+            + "\n".join(items) + "\n</div>")
+
+
+# ---------------------------------------------------------------- mixed content
+# http:// embedded resources on hosts known to serve https -> https (plain <a href> links untouched)
+HTTPS_HOSTS = re.compile(r"^(?:player\.vimeo\.com|(?:www\.)?vimeo\.com|s7\.addthis\.com|(?:www\.)?youtube\.com|"
+                         r"(?:www\.)?youtube-nocookie\.com|cdn\.monkplatform\.com|[\w.-]+\.rackcdn\.com|"
+                         r"maps\.google\.com|(?:www\.)?google\.com|maps\.googleapis\.com|fonts\.googleapis\.com|"
+                         r"use\.typekit\.net|cdn\.jsdelivr\.net|ajax\.googleapis\.com)$", re.I)
+EMBED_TAG_RE = re.compile(r"<(script|img|iframe|source|embed|video|audio|link)\b[^>]*>", re.I | re.S)
+EMBED_ATTR_RE = re.compile(r"""(\s(?:src|srcset|data-src|data-srcset|poster|href|data)\s*=\s*)("[^"]*"|'[^']*'|[^\s>"']+)""", re.I)
+
+
+def upgrade_mixed(h, log):
+    def tag(m):
+        t, name = m.group(0), m.group(1).lower()
+        if name == "link" and not re.search(r"""rel\s*=\s*["']?[^"'>]*stylesheet""", t, re.I):
+            return t
+
+        def attr(a):
+            def u(x):
+                host = x.group(1)
+                if HTTPS_HOSTS.match(host):
+                    log[host] += 1
+                    return "https://" + host
+                return x.group(0)
+            return a.group(1) + re.sub(r"http://([\w.-]+)", u, a.group(2))
+        return EMBED_ATTR_RE.sub(attr, t)
+    h = EMBED_TAG_RE.sub(tag, h)
+
+    # CSS url(...) in style attributes / <style> blocks, and lazysizes data-bg
+    def css(x):
+        if not HTTPS_HOSTS.match(x.group(2)):
+            return x.group(0)
+        log[x.group(2)] += 1
+        return x.group(1) + "https://" + x.group(2)
+    return re.sub(r"(url\(\s*['\"]?|data-bg=[\"'])http://([\w.-]+)", css, h)
+
+
+# ---------------------------------------------------------------- copied theme JS
+GETSCRIPT_RE = re.compile(r"""(\$\.getScript\(\s*)(['"])(/[^'"]+)\2""")
+
+
+def patch_theme_js(fb):
+    """$.getScript() of theme helpers that are not in site/ (billboard.js, form.js, countdown.js,
+    lighgallery.min.js) -> their Wayback raw URL (ts = last capture in assets.txt); a missing helper would
+    otherwise get the HTML 404 page and throw "Unexpected token '<'". Returns [(file, path, url)]."""
+    out = []
+    for root, _, files in os.walk(os.path.join(C.SITE, "_assets", "js")):
+        for fn in files:
+            if not fn.endswith(".js"):
+                continue
+            fp = os.path.join(root, fn)
+            txt = open(fp, encoding="utf-8", errors="surrogateescape").read()
+
+            def rep(m):
+                path = m.group(3)
+                if not fb.missing(path):
+                    return m.group(0)
+                if path not in fb.asset_ts:
+                    raise SystemExit(f"{fp}: getScript {path} missing locally and not in assets.txt")
+                u = fb.url_for(path, "", None)
+                out.append(("/" + os.path.relpath(fp, C.SITE), path, u))
+                return m.group(1) + m.group(2) + u + m.group(2)
+            new = GETSCRIPT_RE.sub(rep, txt)
+            if new != txt:
+                with open(fp, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+                    f.write(new)
+    return out
 
 
 # ---------------------------------------------------------------- head helpers
@@ -552,6 +697,20 @@ def main():
     state, present = copy_assets()
     fb = Fallback(present, load_asset_ts())
     n_css_fb = fallback_css_files(fb, state)
+    js_patched = patch_theme_js(fb)
+
+    # static campus list (replaces the AJAX-loaded one), from the archived campus pages themselves
+    by_path_rec = {r["path"]: r for r in recs}
+    campus_src = []
+    for cp in CAMPUS_PAGES:
+        ch = read_page(by_path_rec[cp]) if cp in by_path_rec else None
+        if ch is None:
+            raise SystemExit(f"campus list: {cp} not recovered")
+        campus_src.append((cp, rewrite_urls(strip_wayback(ch))))
+    campus_html = campus_list_html(campus_src)
+    campus_pages_replaced = []
+    mixed_log = Counter()
+    dynamic_pages = defaultdict(set)
 
     form_log, analytics_removed = [], []
     built, noindex, lastmod = {}, set(), {}
@@ -570,6 +729,14 @@ def main():
             h = strip_analytics(h, analytics_removed)
         h = rewrite_urls(h)
         h = process_forms(h, p, form_log)
+        for marker, *_ in DYNAMIC_WIDGETS:
+            if marker in h:
+                dynamic_pages[marker].add(p)
+        h, n_cl = CAMPUS_LOAD_RE.subn(lambda _m: campus_html, h)
+        if n_cl:
+            campus_pages_replaced.append(p)
+        h = upgrade_mixed(h, mixed_log)
+        h = insert_head_start(h, CMS_SHIM)
         h = add_canonical(h, p)
         h = fb.html(h, rec.get("capture_used"))
         if p == "/":
@@ -669,6 +836,30 @@ def main():
     with open(os.path.join(C.REPO, "FORMS.md"), "w") as f:
         f.write("\n".join(fm) + "\n")
 
+    # dynamic (old-CMS runtime) calls report
+    dm = ["# Dynamic content (old-CMS runtime calls)", "",
+          "Parts of the old site were filled at runtime from the CMS (`/_components/ajax/*.php`, `/monkcms.php?...`).",
+          "None of that exists on a static host. build.py inserts a small inline shim at the top of every archived",
+          "page's `<head>` that drops XHR/fetch requests to those paths (never sent, never complete: no 404s, no",
+          "console errors) and hides the loaders of the widgets they fed. Details per widget:", "",
+          "| marker in page | script | endpoint | what the static build does | pages |", "|---|---|---|---|---|"]
+    for marker, script, endpoint, what in DYNAMIC_WIDGETS:
+        pgs = sorted(dynamic_pages.get(marker, ()))
+        shown = " ".join(pgs[:6]) + (f" (+{len(pgs) - 6} more)" if len(pgs) > 6 else "") if pgs else "(none)"
+        dm.append(f"| `{marker}` | {script} | `{endpoint}` | {what} | {len(pgs)}: {shown} |")
+    dm += ["", "## Static campus list", "",
+           "`<div class=\"widget-campuses-load\">` (filled by `ajax-campuses.php`, never captured by Wayback) is",
+           "replaced by the campus widget contents copied verbatim from each archived campus page's billboard (name,",
+           "service times, address, phone, Plan Your Visit / Directions buttons), in nav order "
+           + ", ".join(CAMPUS_PAGES) + "; only the campus name's `<h1>` becomes an `<h3>` linking to the campus page.",
+           "", "Pages: " + ", ".join(campus_pages_replaced), "",
+           "## Theme helper scripts", "",
+           "`$.getScript()` targets missing from site/ now load from their Wayback raw URL (ts = last capture in",
+           "assets.txt) instead of getting the HTML 404 page:", ""]
+    dm += [f"- `{f}`: `{p}` -> {u}" for f, p, u in js_patched] or ["- (none)"]
+    with open(os.path.join(C.REPO, "DYNAMIC.md"), "w") as f:
+        f.write("\n".join(dm) + "\n")
+
     # assets (copied at the start; refs to missing ones already point at the Wayback fallback)
     built["/404.html"] = open(os.path.join(C.SITE, "404.html"), encoding="utf-8").read()
     refs = asset_refs_in_built(built)
@@ -711,7 +902,9 @@ def main():
                    "sitemap_entries": len(indexable), "noindex": sorted(noindex),
                    "unusable_redirected": sorted(r["path"] for r in unusable),
                    "assets_local": len(present), "assets_wayback_fallback": len(fb.used),
-                   "css_files_with_fallback": n_css_fb}, f, indent=1)
+                   "css_files_with_fallback": n_css_fb,
+                   "campus_list_pages": campus_pages_replaced,
+                   "getscript_fallback": [p for _, p, _ in js_patched]}, f, indent=1)
 
     print(f"pages built: {len(built) - 1} of {len(recs)} ok records (+ /christmas/, 404.html); noindex: {len(noindex)}")
     print(f"redirects: {len(redirects)} missing paths -> {len(lines)} _redirects lines")
@@ -723,6 +916,9 @@ def main():
           f"christmas assets: {n_xmas}")
     print(f"unusable captures redirected: {', '.join(r['path'] for r in unusable) or 'none'}")
     print(f"broken internal link targets: {len(counts)}")
+    print(f"static campus list on: {', '.join(campus_pages_replaced)}; getScript -> Wayback: "
+          f"{', '.join(p for _, p, _ in js_patched) or 'none'}")
+    print(f"http -> https (embedded resources): {dict(mixed_log)}")
 
 
 if __name__ == "__main__":

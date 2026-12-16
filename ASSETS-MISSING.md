@@ -7,7 +7,7 @@ from assets.txt, else the referencing page's capture, else the CSS file's). Once
 into the asset cache (`scripts/fetch_assets.py --retry-failed`), re-run `scripts/build.py` and the
 reference switches back to the local root-relative path.
 
-34 missing; 34 served from the Wayback fallback.
+38 missing; 38 served from the Wayback fallback.
 
 | asset | reason | served from | pages |
 |---|---|---|---|
@@ -16,6 +16,10 @@ reference switches back to the local root-relative path.
 | /_assets/img/layouts/events/view-arrow-featured.png | failed after 1 attempts: HTTP 404 (referenced from /_assets/css/layouts/mcms_events_3.css) | currently served from the Wayback fallback URL https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/view-arrow-featured.png | /argyle-campus-events/ /haslet-campus-events/ /keller-campus-events/ /mckinney-campus-events/ /mckinney-campus/mckinney-events/ |
 | /_assets/img/layouts/events/view-arrow.png | failed after 1 attempts: HTTP 404 (referenced from /_assets/css/layouts/mcms_events_3.css) | currently served from the Wayback fallback URL https://web.archive.org/web/20250820113546id_/https://milestonechurch.com/_assets/img/layouts/events/view-arrow.png | /argyle-campus-events/ /haslet-campus-events/ /keller-campus-events/ /mckinney-campus-events/ /mckinney-campus/mckinney-events/ |
 | /_assets/js/lib/js.cookie.min.js | not fetched yet (run scripts/fetch_assets.py) | currently served from the Wayback fallback URL https://web.archive.org/web/20260813085723id_/https://milestonechurch.com/_assets/js/lib/js.cookie.min.js | / /404.html |
+| /_assets/js/lib/lighgallery.min.js | not fetched yet (run scripts/fetch_assets.py) | currently served from the Wayback fallback URL https://web.archive.org/web/20250917225625id_/https://milestonechurch.com/_assets/js/lib/lighgallery.min.js |  |
+| /_assets/js/monk/helpers/billboard.js | not fetched yet (run scripts/fetch_assets.py) | currently served from the Wayback fallback URL https://web.archive.org/web/20260618105406id_/https://milestonechurch.com/_assets/js/monk/helpers/billboard.js |  |
+| /_assets/js/monk/helpers/countdown.js | not fetched yet (run scripts/fetch_assets.py) | currently served from the Wayback fallback URL https://web.archive.org/web/20260612072915id_/https://milestonechurch.com/_assets/js/monk/helpers/countdown.js |  |
+| /_assets/js/monk/helpers/form.js | not fetched yet (run scripts/fetch_assets.py) | currently served from the Wayback fallback URL https://web.archive.org/web/20260826122647id_/https://milestonechurch.com/_assets/js/monk/helpers/form.js |  |
 | /_assets/js/monk/layouts/mcms_stories.js | failed after 5 attempts: HTTP 404 | currently served from the Wayback fallback URL https://web.archive.org/web/20260514102915id_/https://milestonechurch.com/_assets/js/monk/layouts/mcms_stories.js | /stories/ |
 | /am-site/media/11-and-12.jpg | failed after 1 attempts: HTTP 404 | currently served from the Wayback fallback URL https://web.archive.org/web/20161107002743id_/https://milestonechurch.com/am-site/media/11-and-12.jpg | /elevate/ |
 | /am-site/media/7-and-8.jpg | failed after 1 attempts: HTTP 404 | currently served from the Wayback fallback URL https://web.archive.org/web/20161107002743id_/https://milestonechurch.com/am-site/media/7-and-8.jpg | /elevate/ |

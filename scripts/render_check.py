@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Local render check: serve site/ with http.server and load key pages in headless Chromium
-(Playwright). Reports same-origin 404s and whether the theme stylesheet applied, and saves
-screenshots (outside the repo by default).
+(Playwright). Reports same-origin 404s, failed requests, console errors and whether the theme
+stylesheet applied, and saves screenshots (outside the repo by default). Fully offline: every request
+that is not to the local server (CDNs, embeds, Wayback fallback URLs) is aborted and only counted.
 
     python3 scripts/render_check.py [--out ../screenshots-local] [paths...]
 """
@@ -15,7 +16,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 
-DEFAULT_PATHS = ["/", "/about/our-staff/", "/visit-milestone/", "/messages/", "/christmas/", "/nonexistent-page/"]
+DEFAULT_PATHS = ["/", "/visit-milestone/", "/about/our-staff/", "/messages/", "/christmas/", "/nonexistent-page/"]
 
 
 def free_port():
@@ -51,10 +52,21 @@ def main():
                 browser = pw.chromium.launch(executable_path=exe)
             for path in args.paths:
                 page = browser.new_page(viewport={"width": 1366, "height": 900})
-                local_bad, errors, wb_blocked = [], [], []
-                # never hit web.archive.org from the check: Wayback fallback asset URLs are aborted and counted
-                page.route("**://web.archive.org/**",
-                           lambda route: (wb_blocked.append(route.request.url), route.abort()))
+                local_bad, errors, wb_blocked, ext_blocked, console_err, failed = [], [], [], [], [], []
+
+                # offline: never leave 127.0.0.1. Wayback fallback URLs and other hosts are aborted and counted
+                def route(r, _req=None, wb=wb_blocked, ext=ext_blocked):
+                    u = r.request.url
+                    if u.startswith(base) or u.startswith("data:"):
+                        return r.continue_()
+                    (wb if "web.archive.org" in u else ext).append(u)
+                    return r.abort()
+                page.route("**/*", route)
+                cms_reqs = []
+                page.on("request", lambda r: cms_reqs.append(r.url[len(base):]) if r.url.startswith(base) and
+                        ("/monkcms.php" in r.url or "/_components/ajax/" in r.url) else None)
+                page.on("console", lambda m: console_err.append(m.text[:160]) if m.type == "error" else None)
+                page.on("requestfailed", lambda r: failed.append(r.url[len(base):]) if r.url.startswith(base) else None)
                 page.on("response", lambda r: local_bad.append(f"{r.status} {r.url[len(base):]}")
                         if r.url.startswith(base) and r.status >= 400 else None)
                 page.on("pageerror", lambda e: errors.append(str(e)[:160]))
@@ -77,6 +89,14 @@ def main():
                             bodyFont: getComputedStyle(document.body).fontFamily.slice(0, 60),
                             h1: (document.querySelector('h1') || {}).innerText || null};
                 }""")
+                # shim self-test: what monkcms-dev.js / main.js would request must never reach the server
+                if path != "/christmas/":  # the Christmas page is not an old-CMS page (no shim, no CMS calls)
+                    page.evaluate("""() => { const x = new XMLHttpRequest(); x.open('GET', '/monkcms.php?monkPopupNotification');
+                        x.send(); if (window.fetch) fetch('/monkcms.php?monkPwaConfiguration');
+                        if (window.jQuery) jQuery.get('/_components/ajax/ajax-campuses.php'); }""")
+                page.wait_for_timeout(500)
+                spinners = page.evaluate("""() => [...document.querySelectorAll('.loading')].filter(e => {
+                    const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map(e => e.id || e.className)""")
                 shot = os.path.join(args.out, (path.strip("/").replace("/", "_") or "home") + ".png")
                 page.screenshot(path=shot, full_page=False)
                 status = resp.status if resp else None
@@ -86,11 +106,19 @@ def main():
                       f"nav-li-list-style={info['navListStyle']} body-font={info['bodyFont']!r}")
                 for b in bad:
                     print(f"   local {b}")
+                print(f"   old-CMS requests that reached the server: {len(cms_reqs)}; visible .loading elements: {spinners}")
+                for b in failed:
+                    print(f"   local request failed: {b}")
                 if wb_blocked:
                     print(f"   wayback fallback requests blocked (not fetched): {len(wb_blocked)}")
-                for e in errors[:5]:
+                if ext_blocked:
+                    hosts = sorted({u.split('/')[2] for u in ext_blocked if '//' in u})
+                    print(f"   external requests blocked (offline check): {len(ext_blocked)} ({', '.join(hosts)})")
+                for e in errors[:8]:
                     print(f"   js error: {e}")
-                if bad:
+                for e in [c for c in console_err if 'net::ERR_FAILED' not in c][:8]:
+                    print(f"   console error: {e}")
+                if bad or failed or cms_reqs or spinners:
                     problems += 1
                 page.close()
             browser.close()
